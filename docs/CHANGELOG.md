@@ -6,6 +6,7 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 31/12/2026 16:28 | `docs` | `rules` | Criação das regras `03` a `10` em PT-BR adaptadas à stack do Negan | Concluído |
 | 31/12/2026 16:20 | `docs` | `rules` | Padronização de `rule-01` (`src/proxy.ts`) e `rule-02` (limite e exceções) em PT-BR | Concluído |
 | 31/12/2026 16:02 | `refactor` | `components,rules` | Rule 01 de segurança em PT-BR, `src/types/ui.ts` e `src/components/` por domínio | Concluído |
 | 31/12/2026 15:52 | `refactor` | `ui,rules` | Modularização de `negan-shell.tsx` e `globals.css` (< 500 linhas) + rule `file-size-limit` | Concluído |
@@ -14,6 +15,21 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2026-12-31 16:28 UTC-3] Conjunto completo de regras do Negan (`docs` · `rules`)
+
+- **O quê:** Criadas as regras `rule-03` a `rule-10` em `.agents/rules/`, todas em português, enxutas e adaptadas à arquitetura e stack reais do Negan (Electron, Next.js com `src/proxy.ts`, Prisma/Supabase, Auth.js JWT, Vitest, Guard, Redator, Docker/ACP e Windows Credential Manager).
+- **Quando:** 31/12/2026 às 16:28 (UTC-3).
+- **Como:**
+  - `.agents/rules/rule-03-async-performance.md` *(criado)* — async/await, timeouts e cancelamento limpo em ACP/Docker/Editor Host.
+  - `.agents/rules/rule-04-secrets-vault.md` *(criado)* — Credential Manager (`VaultPort`), Redator e exclusão de sensíveis da cópia.
+  - `.agents/rules/rule-05-session-hardening.md` *(criado)* — cookies, `src/proxy.ts`, `sessionVersion` e vinculação segura (`ADR-011`).
+  - `.agents/rules/rule-06-clean-architecture.md` *(criado)* — camadas `domain/application/infrastructure/presentation` e Guard único.
+  - `.agents/rules/rule-07-credentials-hygiene.md` *(criado)* — `bcryptjs` custo 12 (12 chars / 72 bytes) e `crypto.getRandomValues`.
+  - `.agents/rules/rule-08-error-handling.md` *(criado)* — contrato `{ code, cause, action }` em PT-BR e falha fechada.
+  - `.agents/rules/rule-09-test-first.md` *(criado)* — testes unitários com Vitest para módulos críticos.
+  - `.agents/rules/rule-10-commit-discipline.md` *(criado)* — Conventional Commits, varredura de segredos e isolamento de ambiente.
+- **Resultado:** `Concluído` — conjunto `rule-01` a `rule-10` completo em `.agents/rules/`.
 
 ### [2026-12-31 16:20 UTC-3] Padronização das regras de segurança e tamanho (`docs` · `rules`)
 

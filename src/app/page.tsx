@@ -1,5 +1,5 @@
-const page = () => {
-  return <div>page</div>;
-};
+import { NeganShell } from "@/components/negan-shell";
 
-export default page;
+export default function HomePage() {
+  return <NeganShell />;
+}

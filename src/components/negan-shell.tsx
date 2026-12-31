@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NavIcon, type NavIconName } from "./NavIcon";
+import { NavIcon, type NavIconName } from "./nav-icon";
 
 type ViewId = "chat" | "codigo" | "logs" | "codeburn" | "vault" | "settings" | "soon";
 type ExecutionState = "idle" | "running" | "awaiting";
@@ -95,7 +95,7 @@ export function NeganShell() {
       <section className="login-shell" aria-label="Autenticação">
         <div className="login-card">
           <div className="login-brand">
-            <img src="/negan-logo.webp" alt="Logo do Negan" className="login-logo" />
+            <img src="/logo/negan-logo.webp" alt="Logo do Negan" className="login-logo" />
             <h1>Negan</h1>
             <p>Ambiente pessoal de engenharia com agente isolado, revisão de diff e controle de custo.</p>
           </div>
@@ -167,7 +167,7 @@ export function NeganShell() {
       <aside className="sidebar" aria-label="Navegação principal">
         <div className="sidebar-header">
           <div className="brand-row">
-            <img src="/negan-logo.webp" alt="Negan" className="brand-logo-sm" />
+            <img src="/logo/negan-logo.webp" alt="Negan" className="brand-logo-sm" />
             <span className="brand-name">Negan</span>
           </div>
           <button className="btn btn-ghost btn-sm" type="button" onClick={() => setShowProjectModal(true)}>
@@ -305,7 +305,7 @@ export function NeganShell() {
               {isWelcomeChat ? (
                 <div className="chat-welcome">
                   <div className="welcome-logo-box">
-                    <img src="/negan-logo.webp" alt="Logo Negan" />
+                    <img src="/logo/negan-logo.webp" alt="Logo Negan" />
                   </div>
                   <h2>Negan</h2>
                   <p>
@@ -512,35 +512,149 @@ export function NeganShell() {
             </div>
 
             <div className="composer-wrap">
-              <div className="composer-box">
-                <div className="composer-input-row">
+              <div className="composer-inner">
+                <div className="composer-box">
+                  <button className="composer-icon-btn" type="button" title="Anexar arquivo" aria-label="Anexar arquivo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg>
+                  </button>
+                  <button className="composer-icon-btn" type="button" title="Modo voz" aria-label="Modo voz">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2 10v3" />
+                      <path d="M6 6v11" />
+                      <path d="M10 3v18" />
+                      <path d="M14 8v7" />
+                      <path d="M18 5v13" />
+                      <path d="M22 10v3" />
+                    </svg>
+                  </button>
+
                   <textarea
                     className="composer-textarea"
                     rows={1}
-                    placeholder="Peça uma tarefa ao agente..."
+                    placeholder="Mensagem..."
                     value={composerText}
                     onChange={(e) => setComposerText(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        handleSendTask();
+                      }
+                    }}
                   />
+
                   {execState === "running" ? (
                     <button
-                      className="btn btn-danger btn-sm"
+                      className="composer-stop-btn"
                       type="button"
+                      title="Interromper (Esc)"
+                      aria-label="Interromper execução"
                       onClick={() => setExecState("idle")}
                     >
-                      Interromper (Esc)
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="5" y="5" width="14" height="14" rx="2" />
+                      </svg>
                     </button>
                   ) : (
-                    <button className="btn btn-primary btn-sm" type="button" onClick={handleSendTask}>
-                      Enviar
+                    <button
+                      className="composer-send-btn"
+                      type="button"
+                      title="Enviar"
+                      aria-label="Enviar mensagem"
+                      onClick={handleSendTask}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m22 2-7 20-4-9-9-4Z" />
+                        <path d="M22 2 11 13" />
+                      </svg>
                     </button>
                   )}
+
+                  <button className="composer-icon-btn" type="button" title="Gravar áudio" aria-label="Gravar áudio">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" y1="19" x2="12" y2="22" />
+                    </svg>
+                  </button>
                 </div>
-                <div className="composer-footer">
+
+                <div className="composer-bottom-bar">
                   <div className="composer-chips">
-                    <span className="badge badge-muted">Sensíveis bloqueados: .env, *.pem</span>
-                    <span className="badge badge-muted">1 execução ativa por computador</span>
+                    <button className="composer-chip amber" type="button">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                        <line x1="1" y1="1" x2="23" y2="23" />
+                      </svg>
+                      <span>Ignorar permissões</span>
+                    </button>
+
+                    <button className="composer-chip blue" type="button">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m22 2-7 20-4-9-9-4Z" />
+                        <path d="M22 2 11 13" />
+                      </svg>
+                      <span>Telegram</span>
+                    </button>
+
+                    <button className="composer-chip composer-chip-icon-only" type="button" title="Subagentes">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="3" y="3" width="6" height="6" rx="1" />
+                        <rect x="15" y="15" width="6" height="6" rx="1" />
+                        <rect x="3" y="15" width="6" height="6" rx="1" />
+                        <path d="M6 9v6" />
+                        <path d="M9 18h6" />
+                      </svg>
+                    </button>
+
+                    <button className="composer-chip" type="button" onClick={() => setShowProjectModal(true)}>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                      </svg>
+                      <span>Repo</span>
+                    </button>
+
+                    <button
+                      className="composer-chip"
+                      type="button"
+                      onClick={() => {
+                        setSoonTarget(SOON_ITEMS.find((i) => i.id === "pipeline") || SOON_ITEMS[0]);
+                        setActiveView("soon");
+                      }}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="6" y1="3" x2="6" y2="15" />
+                        <circle cx="18" cy="6" r="3" />
+                        <circle cx="6" cy="18" r="3" />
+                        <path d="M18 9a9 9 0 0 1-9 9" />
+                      </svg>
+                      <span>Pipeline</span>
+                    </button>
+
+                    <button
+                      className="composer-chip"
+                      type="button"
+                      onClick={() => {
+                        setSoonTarget(SOON_ITEMS.find((i) => i.id === "workflows") || SOON_ITEMS[0]);
+                        setActiveView("soon");
+                      }}
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                      </svg>
+                      <span>Workflows</span>
+                    </button>
                   </div>
-                  <span className="mono">Esc para interromper</span>
+
+                  <button className="composer-model-btn" type="button" title="Selecionar modelo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e58a08" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="4" y="4" width="16" height="16" rx="3" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>Opus 4.8</span>
+                  </button>
                 </div>
               </div>
             </div>

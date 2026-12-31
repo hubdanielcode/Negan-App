@@ -6,22 +6,21 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 31/12/2026 01:05 | `feat` | `poc-ui` | Protótipo interativo da interface do Negan com paleta das referências | Concluído |
+| 31/12/2026 15:08 | `feat` | `ui,docs` | Interface Negan em Next.js, ADRs (0001-0013) e docs de arquitetura | Concluído |
 
 ---
 
 ## Histórico de Alterações
 
-### [2026-12-31 01:05 UTC-3] Protótipo interativo da interface do Negan (`feat` · `poc-ui`)
+### [2026-12-31 15:08 UTC-3] Interface Negan, ADRs e documentação de arquitetura (`feat` · `ui,docs`)
 
-- **O quê:** Criado protótipo descartável de alta fidelidade da interface do Negan em `poc/ui/` com a paleta escura e âmbar das imagens em `references/`, a logo do projeto e todas as telas do MVP + itens "Em breve" (`RF23`), além da padronização dos comentários em bloco para linha única em `poc/ui/index.html`.
-- **Quando:** 31/12/2026 às 01:05 (UTC-3).
+- **O quê:** Estruturada a interface do Negan em Next.js + React + TypeScript (`src/app/` e `src/components/`), com a paleta escura/âmbar de `public/references/`, composer fiel à referência, todas as telas do MVP + "Em breve" (`RF23`), e documentadas as decisões arquiteturais em `docs/adr/` e a arquitetura em `docs/architecture/`.
+- **Quando:** 31/12/2026 às 15:08 (UTC-3).
 - **Como:**
-  - Implementação em HTML, CSS e JavaScript puros (zero dependências) para respeitar a fase de PoC descrita no `GEMINI.md`.
-  - `poc/ui/assets/negan-logo.webp` *(criado)* — logo oficial do Negan usada no login, sidebar e tela inicial do chat.
-  - `poc/ui/styles.css` *(criado)* — design system dark (`#0d0d0d`/`#141414`/`#1a1a1a`) com acento âmbar (`#e58a08`/`#f59e0b`) e cores semânticas de status e diff.
-  - `poc/ui/index.html` *(criado e alterado)* — telas de Login, Chat + Diff/Atividade, Código (VS Code embutido), Logs, Codeburn, Vault, Settings e Em breve; comentários ajustados para linha única (`<!-- ... -->`).
-  - `poc/ui/app.js` *(criado)* — navegação entre telas, simulador de estados de execução, fluxo de aprovação com segunda confirmação de alto risco (`RF27`) e rejeição com comentário (`RF26`).
-  - `poc/ui/README.md` *(criado)* — documentação do protótipo da PoC (escopo, resultados e limitações).
-- **Resultado:** `Concluído` — `git status -s` limpo apenas com `poc/` e `CHANGELOG.md`; validação via `node --check poc/ui/app.js` bloqueada pelo sandbox ao tentar ler `C:\Users\Login\package.json`.
-- **Retomada:** Abrir `poc/ui/index.html` no navegador para revisão visual ou seguir para os protótipos técnicos da PoC listados em `GEMINI.md` (`agy` via ACP em Docker, OAuth PKCE, `openvscode-server`, Prisma/Supabase, proxy).
+  - `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css` *(alterados)* — App Router único e design system dark com acento âmbar.
+  - `src/components/negan-shell.tsx`, `src/components/nav-icon.tsx` *(criados)* — telas de Login, Chat + Diff/Atividade, Código, Logs, Codeburn, Vault, Settings e Em breve, com ícones SVG monocromáticos e composer idêntico à referência.
+  - `package.json`, `tsconfig.json`, `next.config.ts` *(alterados)* — `next@15.3.2`, `react@19.1.0`, `typescript@5.8.3`, `strict: true`, servidor local em `127.0.0.1:3000`.
+  - `docs/adr/0001` a `0013` *(criados)* — registro e revisão de todas as ADRs do projeto.
+  - `docs/architecture/` *(criados)* — `system-overview.md`, `dependency-rules.md`, `module-boundaries.md`, `file-structure.md`, `how-it-works.md` e `layering.md`.
+- **Resultado:** `Concluído` — `npm run typecheck` OK (`tsc --noEmit` sem erros).
+- **Retomada:** Rodar `npm run dev` (`http://127.0.0.1:3000`), instalar Tailwind CSS + `lucide-react` (`ADR-013`) ou iniciar os testes técnicos da PoC (`agy` via ACP em Docker).

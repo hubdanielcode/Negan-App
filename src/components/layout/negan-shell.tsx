@@ -1,0 +1,159 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { LoginScreen } from "@/components/auth/login-screen";
+import { ChatView } from "@/components/chat/chat-view";
+import { HighRiskModal } from "@/components/chat/high-risk-modal";
+import { CodeView } from "@/components/code/code-view";
+import { CodeburnView } from "@/components/codeburn/codeburn-view";
+import { ActivityPanel } from "@/components/layout/activity-panel";
+import { ProjectModal } from "@/components/layout/project-modal";
+import { Sidebar } from "@/components/layout/sidebar";
+import { LogsView } from "@/components/logs/logs-view";
+import { SettingsView } from "@/components/settings/settings-view";
+import { SoonView } from "@/components/ui/soon-view";
+import { VaultView } from "@/components/vault/vault-view";
+import {
+  SOON_ITEMS,
+  VIEW_TITLES,
+  type DiffDecision,
+  type EditorState,
+  type ExecutionState,
+  type SoonItem,
+  type ViewId,
+} from "@/types/ui";
+
+export function NeganShell() {
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [activeView, setActiveView] = useState<ViewId>("chat");
+  const [soonTarget, setSoonTarget] = useState<SoonItem>(SOON_ITEMS[0]);
+  const [showActivity, setShowActivity] = useState(true);
+
+  const [isWelcomeChat, setIsWelcomeChat] = useState(false);
+  const [execState, setExecState] = useState<ExecutionState>("awaiting");
+  const [diffDecision, setDiffDecision] = useState<DiffDecision>("pending");
+  const [rejectComment, setRejectComment] = useState("");
+  const [submittedRejectComment, setSubmittedRejectComment] = useState("");
+  const [showHighRiskModal, setShowHighRiskModal] = useState(false);
+
+  const [composerText, setComposerText] = useState("");
+  const [extraMessages, setExtraMessages] = useState<string[]>([]);
+
+  const [editorState, setEditorState] = useState<EditorState>("ready");
+  const [vaultConnected, setVaultConnected] = useState(true);
+  const [showProjectModal, setShowProjectModal] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && execState === "running") {
+        setExecState("idle");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [execState]);
+
+  if (!isAuthenticated) {
+    return <LoginScreen onSuccess={() => setIsAuthenticated(true)} />;
+  }
+
+  const topbarTitle = activeView === "soon" ? soonTarget.label : VIEW_TITLES[activeView];
+
+  const handleSendTask = () => {
+    const trimmed = composerText.trim();
+    if (!trimmed) return;
+    setIsWelcomeChat(false);
+    setExtraMessages((prev) => [...prev, trimmed]);
+    setComposerText("");
+    setExecState("running");
+  };
+
+  return (
+    <div className="app-shell">
+      <Sidebar
+        activeView={activeView}
+        soonTarget={soonTarget}
+        isWelcomeChat={isWelcomeChat}
+        diffDecision={diffDecision}
+        onSelectView={setActiveView}
+        onSelectSoon={(item) => {
+          setSoonTarget(item);
+          setActiveView("soon");
+        }}
+        onNewChat={() => {
+          setActiveView("chat");
+          setIsWelcomeChat(true);
+          setExecState("idle");
+        }}
+        onSelectRecentChat={(welcome) => {
+          setActiveView("chat");
+          setIsWelcomeChat(welcome);
+        }}
+        onOpenProjectModal={() => setShowProjectModal(true)}
+        onLogout={() => setIsAuthenticated(false)}
+      />
+
+      <main className="main-area">
+        <header className="topbar">
+          <div className="topbar-left">
+            <span className="topbar-title">{topbarTitle}</span>
+          </div>
+          <div className="topbar-right">
+            <button className="btn btn-sm" type="button" onClick={() => setShowActivity((v) => !v)}>
+              Atividade
+            </button>
+          </div>
+        </header>
+
+        {activeView === "chat" && (
+          <ChatView
+            isWelcomeChat={isWelcomeChat}
+            execState={execState}
+            diffDecision={diffDecision}
+            rejectComment={rejectComment}
+            submittedRejectComment={submittedRejectComment}
+            composerText={composerText}
+            extraMessages={extraMessages}
+            onComposerChange={setComposerText}
+            onSendTask={handleSendTask}
+            onInterrupt={() => setExecState("idle")}
+            onRejectCommentChange={setRejectComment}
+            onRejectDiff={() => {
+              setSubmittedRejectComment(rejectComment.trim());
+              setDiffDecision("rejected");
+              setExecState("idle");
+            }}
+            onRequestApproveDiff={() => setShowHighRiskModal(true)}
+            onOpenProjectModal={() => setShowProjectModal(true)}
+            onNavigateSoon={(item) => {
+              setSoonTarget(item);
+              setActiveView("soon");
+            }}
+          />
+        )}
+
+        {activeView === "codigo" && <CodeView editorState={editorState} onChangeState={setEditorState} />}
+        {activeView === "logs" && <LogsView />}
+        {activeView === "codeburn" && <CodeburnView />}
+        {activeView === "vault" && <VaultView connected={vaultConnected} onToggle={setVaultConnected} />}
+        {activeView === "settings" && <SettingsView />}
+        {activeView === "soon" && <SoonView target={soonTarget} onBack={() => setActiveView("chat")} />}
+      </main>
+
+      {showActivity && <ActivityPanel execState={execState} onClose={() => setShowActivity(false)} />}
+
+      {showHighRiskModal && (
+        <HighRiskModal
+          onCancel={() => setShowHighRiskModal(false)}
+          onConfirm={() => {
+            setShowHighRiskModal(false);
+            setDiffDecision("approved");
+            setExecState("idle");
+          }}
+        />
+      )}
+
+      {showProjectModal && <ProjectModal onClose={() => setShowProjectModal(false)} />}
+    </div>
+  );
+}

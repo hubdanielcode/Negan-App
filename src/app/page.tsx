@@ -1,4 +1,4 @@
-import { NeganShell } from "@/components/negan-shell";
+import { NeganShell } from "@/components/layout/negan-shell";
 
 export default function HomePage() {
   return <NeganShell />;

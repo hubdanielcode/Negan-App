@@ -18,7 +18,8 @@ Negan/
 │   └── references/             # Imagens de referência visual
 ├── src/
 │   ├── app/                    # Ponto de entrada único do Next.js App Router
-│   ├── components/             # Componentes de interface (kebab-case)
+│   ├── components/             # Componentes por domínio (auth, layout, chat, code, logs, codeburn, vault, settings, ui)
+│   ├── types/                  # Tipos e contratos compartilhados de UI/domínio
 │   ├── core/                   # (MVP) Casos de uso, máquina de estados, custos
 │   ├── ports/                  # (MVP) Interfaces de portas do Core
 │   ├── adapters/               # (MVP) Adaptadores concretos (ACP, Docker, Prisma, Vault, Editor)

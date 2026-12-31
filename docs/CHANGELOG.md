@@ -6,11 +6,44 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 31/12/2026 16:20 | `docs` | `rules` | Padronização de `rule-01` (`src/proxy.ts`) e `rule-02` (limite e exceções) em PT-BR | Concluído |
+| 31/12/2026 16:02 | `refactor` | `components,rules` | Rule 01 de segurança em PT-BR, `src/types/ui.ts` e `src/components/` por domínio | Concluído |
+| 31/12/2026 15:52 | `refactor` | `ui,rules` | Modularização de `negan-shell.tsx` e `globals.css` (< 500 linhas) + rule `file-size-limit` | Concluído |
 | 31/12/2026 15:08 | `feat` | `ui,docs` | Interface Negan em Next.js, ADRs (0001-0013) e docs de arquitetura | Concluído |
 
 ---
 
 ## Histórico de Alterações
+
+### [2026-12-31 16:20 UTC-3] Padronização das regras de segurança e tamanho (`docs` · `rules`)
+
+- **O quê:** Padronizadas as regras em `.agents/rules/` para português (`Regra`), atualizando `middleware` para `src/proxy.ts` na Regra 01 e reestruturando a Regra 02 (`rule-02-file-size-limit.md`) com exceções explícitas para `CHANGELOG.md`, `docs/` e `poc/`.
+- **Quando:** 31/12/2026 às 16:20 (UTC-3).
+- **Como:**
+  - `.agents/rules/rule-01-security-isolation.md` *(alterado)* — uso de `Regra` e `src/proxy.ts`.
+  - `.agents/rules/rule-02-file-size-limit.md` *(criado em substituição a `file-size-limit.md`)* — estrutura completa em PT-BR e exceção explícita para `CHANGELOG.md`.
+- **Resultado:** `Concluído` — `npm run typecheck` OK.
+
+### [2026-12-31 16:02 UTC-3] Rule 01 de segurança e `src/components/` por domínio (`refactor` · `components,rules`)
+
+- **O quê:** Criada a `Rule 01 - Isolamento de Segurança` em português no padrão completo de auditoria, isentadas rules e docs do limite de 500 linhas, movido `types.ts` para `src/types/ui.ts` e reorganizado `src/components/` em subpastas por domínio (`auth`, `layout`, `chat`, `code`, `logs`, `codeburn`, `vault`, `settings`, `ui`).
+- **Quando:** 31/12/2026 às 16:02 (UTC-3).
+- **Como:**
+  - `.agents/rules/rule-01-security-isolation.md` *(criado)* — fronteiras de segurança, restrições e checklist de auditoria para a stack do Negan.
+  - `.agents/rules/file-size-limit.md` *(alterado)* — isenta `.agents/rules/*.md` e `docs/` do limite de 500 linhas.
+  - `src/types/ui.ts` *(movido de `src/components/types.ts`)* e `src/components/{auth,layout,chat,code,logs,codeburn,vault,settings,ui}/` *(reorganizados)*.
+  - `src/app/page.tsx` e `docs/architecture/file-structure.md` *(alterados)*.
+- **Resultado:** `Concluído` — `npm run typecheck` OK; `npm run build` OK.
+
+### [2026-12-31 15:52 UTC-3] Modularização abaixo de 500 linhas e rule permanente (`refactor` · `ui,rules`)
+
+- **O quê:** Criada a rule permanente `file-size-limit.md` limitando arquivos em `src/` a no máximo 500 linhas, e refatorados `src/components/negan-shell.tsx` (de 1030 para 152 linhas) e `src/app/globals.css` (de 1463 para 4 linhas + 4 parciais) em módulos menores em `kebab-case`.
+- **Quando:** 31/12/2026 às 15:52 (UTC-3).
+- **Como:**
+  - `.agents/rules/file-size-limit.md` *(criado)* — rule `always_on` proibindo arquivos acima de 500 linhas em `src/`.
+  - `src/components/` *(criados/alterados)* — `types.ts` (44), `login-screen.tsx` (79), `activity-panel.tsx` (98), `sidebar.tsx` (131), `negan-shell.tsx` (152), `secondary-views.tsx` (298), `chat-view.tsx` (331).
+  - `src/app/styles/` *(criados)* — `base-and-login.css` (330), `layout.css` (301), `chat.css` (432), `views-and-modals.css` (400), importados em `src/app/globals.css` (4).
+- **Resultado:** `Concluído` — todos os arquivos em `src/` abaixo de 500 linhas; `npm run typecheck` OK; `npm run build` OK.
 
 ### [2026-12-31 15:08 UTC-3] Interface Negan, ADRs e documentação de arquitetura (`feat` · `ui,docs`)
 

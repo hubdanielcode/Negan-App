@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import type { ExecutionState } from "@/types/ui";
 
 export function ActivityPanel({
@@ -13,8 +14,8 @@ export function ActivityPanel({
     <aside className="activity-panel" aria-label="Atividade da execução">
       <div className="activity-header">
         <span>Atividade</span>
-        <button className="btn btn-ghost btn-sm" type="button" onClick={onClose}>
-          ✕
+        <button className="btn btn-ghost btn-sm" type="button" onClick={onClose} aria-label="Fechar painel">
+          <X size={15} strokeWidth={1.75} />
         </button>
       </div>
       <div className="activity-body">

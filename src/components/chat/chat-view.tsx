@@ -1,5 +1,6 @@
 "use client";
 
+import { AudioLines, Cpu, EyeOff, Folder, GitBranch, GitFork, Mic, Paperclip, Send, Square, Zap } from "lucide-react";
 import { SOON_ITEMS, type DiffDecision, type ExecutionState, type SoonItem } from "@/types/ui";
 
 interface ChatViewProps {
@@ -238,14 +239,10 @@ export function ChatView({
         <div className="composer-inner">
           <div className="composer-box">
             <button className="composer-icon-btn" type="button" title="Anexar arquivo" aria-label="Anexar arquivo">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-              </svg>
+              <Paperclip size={16} strokeWidth={1.75} />
             </button>
             <button className="composer-icon-btn" type="button" title="Modo voz" aria-label="Modo voz">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" />
-              </svg>
+              <AudioLines size={16} strokeWidth={1.75} />
             </button>
 
             <textarea
@@ -264,63 +261,48 @@ export function ChatView({
 
             {execState === "running" ? (
               <button className="composer-stop-btn" type="button" title="Interromper (Esc)" aria-label="Interromper execução" onClick={onInterrupt}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                  <rect x="5" y="5" width="14" height="14" rx="2" />
-                </svg>
+                <Square size={14} fill="currentColor" />
               </button>
             ) : (
               <button className="composer-send-btn" type="button" title="Enviar" aria-label="Enviar mensagem" onClick={onSendTask}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" />
-                </svg>
+                <Send size={16} strokeWidth={1.75} />
               </button>
             )}
 
             <button className="composer-icon-btn" type="button" title="Gravar áudio" aria-label="Gravar áudio">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" />
-              </svg>
+              <Mic size={16} strokeWidth={1.75} />
             </button>
           </div>
 
           <div className="composer-bottom-bar">
             <div className="composer-chips">
               <button className="composer-chip amber" type="button">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-                  <line x1="1" y1="1" x2="23" y2="23" />
-                </svg>
+                <EyeOff size={12} strokeWidth={2} />
                 <span>Ignorar permissões</span>
               </button>
               <button className="composer-chip blue" type="button">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" />
-                </svg>
+                <Send size={12} strokeWidth={2} />
                 <span>Telegram</span>
               </button>
               <button className="composer-chip composer-chip-icon-only" type="button" title="Subagentes">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="3" width="6" height="6" rx="1" /><rect x="15" y="15" width="6" height="6" rx="1" />
-                  <rect x="3" y="15" width="6" height="6" rx="1" /><path d="M6 9v6" /><path d="M9 18h6" />
-                </svg>
+                <GitFork size={14} strokeWidth={1.75} />
               </button>
               <button className="composer-chip" type="button" onClick={onOpenProjectModal}>
+                <Folder size={12} strokeWidth={1.75} />
                 <span>Repo</span>
               </button>
               <button className="composer-chip" type="button" onClick={() => onNavigateSoon(SOON_ITEMS.find((i) => i.id === "pipeline") || SOON_ITEMS[0])}>
+                <GitBranch size={12} strokeWidth={1.75} />
                 <span>Pipeline</span>
               </button>
               <button className="composer-chip" type="button" onClick={() => onNavigateSoon(SOON_ITEMS.find((i) => i.id === "workflows") || SOON_ITEMS[0])}>
+                <Zap size={12} strokeWidth={1.75} />
                 <span>Workflows</span>
               </button>
             </div>
 
             <button className="composer-model-btn" type="button" title="Selecionar modelo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e58a08" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="3" /><circle cx="12" cy="12" r="3" />
-              </svg>
+              <Cpu size={14} strokeWidth={1.75} className="text-[#e58a08]" />
               <span>Opus 4.8</span>
             </button>
           </div>

@@ -6,6 +6,8 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 31/12/2026 19:51 | `skill` | `code-review` | Criação da skill `code-review` com subagente revisor independente (Regras 01–10) | Concluído |
+| 31/12/2026 17:18 | `feat` | `ui,deps` | Aplicação de Tailwind CSS `4.3.5` e `lucide-react` `1.98.0` (ADR-013) | Concluído |
 | 31/12/2026 16:28 | `docs` | `rules` | Criação das regras `03` a `10` em PT-BR adaptadas à stack do Negan | Concluído |
 | 31/12/2026 16:20 | `docs` | `rules` | Padronização de `rule-01` (`src/proxy.ts`) e `rule-02` (limite e exceções) em PT-BR | Concluído |
 | 31/12/2026 16:02 | `refactor` | `components,rules` | Rule 01 de segurança em PT-BR, `src/types/ui.ts` e `src/components/` por domínio | Concluído |
@@ -15,6 +17,24 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2026-12-31 19:51 UTC-3] Skill `code-review` com subagente revisor (`skill` · `code-review`)
+
+- **O quê:** Criada a skill `.agents/skills/code-review/SKILL.md` para acionar um subagente independente (somente leitura) que audita alterações em `src/` contra as Regras 01–10, `GEMINI.md` e `npm run typecheck`/`npm test`.
+- **Quando:** 31/12/2026 às 19:51 (UTC-3).
+- **Como:**
+  - `.agents/skills/code-review/SKILL.md` *(criado)* — fluxo Maker / Checker com `invoke_subagent` e checklist completo das Regras 01–10.
+- **Resultado:** `Concluído`.
+
+### [2026-12-31 17:18 UTC-3] Tailwind CSS e `lucide-react` na interface (`feat` · `ui,deps`)
+
+- **O quê:** Aplicada a ADR-013 com instalação de Tailwind CSS v4 e `lucide-react` em versões exatas fixadas, configurando PostCSS e substituindo os SVGs manuais da sidebar, composer e painel Atividade por ícones do `lucide-react`.
+- **Quando:** 31/12/2026 às 17:18 (UTC-3).
+- **Como:**
+  - `package.json` *(alterado)* — `lucide-react@1.98.0` (ISC), `tailwindcss@4.3.5` (MIT), `@tailwindcss/postcss@4.3.5` (MIT).
+  - `postcss.config.mjs` e `src/app/globals.css` *(criado/alterado)* — integração `@tailwindcss/postcss` e `@import "tailwindcss";`.
+  - `src/components/ui/nav-icon.tsx`, `src/components/chat/chat-view.tsx`, `src/components/layout/activity-panel.tsx` *(alterados)* — ícones `lucide-react`.
+- **Resultado:** `Concluído` — `npm run typecheck` OK; `npm run build` OK.
 
 ### [2026-12-31 16:28 UTC-3] Conjunto completo de regras do Negan (`docs` · `rules`)
 

@@ -46,6 +46,7 @@ export interface PathValidationResult {
 }
 
 // Garante que o caminho relativo fique estritamente dentro da pasta do projeto e fora do .git (RN02).
+
 export function validateRelativePath(rawPath: string): PathValidationResult {
   if (typeof rawPath !== "string" || rawPath.trim().length === 0) {
     return { valid: false, normalizedPath: "", reason: "EMPTY_PATH" };
@@ -117,6 +118,7 @@ export interface CopyFilterResult {
 }
 
 // Decide quais arquivos entram na cópia de trabalho do contêiner (RF20, RN02, RN07).
+
 export function filterWorkspaceCopyEntries(input: CopyFilterInput): CopyFilterResult {
   const grants = new Set(
     (input.pathGrants ?? [])
@@ -137,6 +139,7 @@ export function filterWorkspaceCopyEntries(input: CopyFilterInput): CopyFilterRe
     const pathCheck = validateRelativePath(entry.relativePath);
 
     // Links simbólicos, traversal e .git são recusados sempre, mesmo com pathGrants.
+
     if (!pathCheck.valid || entry.isSymlink) {
       rejectedUnsafe.push(entry.relativePath);
       continue;
@@ -165,6 +168,7 @@ export function filterWorkspaceCopyEntries(input: CopyFilterInput): CopyFilterRe
 /* - Classificação de Alto Risco - */
 
 // Sinaliza arquivos de alto risco no diff (CI, scripts, config do editor ou executáveis).
+
 export function isHighRiskDiffPath(
   relativePath: string,
   isExecutable = false,

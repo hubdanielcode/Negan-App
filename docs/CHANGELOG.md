@@ -6,7 +6,7 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 01/01/2027 02:28 | `style` | `src,rules` | Criação da `rule-11-code-formatting.md` e padronização de espaçamento e comentários (`/* - - */` e `//`) em todo o `src/` | Concluído |
+| 01/01/2027 02:42 | `style` | `src,rules,ui` | Regra 11 (`/* - ... - */`, espaçamento antes/depois de comentários `//` de "porquê") e modularização de `chat-view.tsx` | Concluído |
 | 01/01/2027 02:01 | `refactor` | `modules` | Padronização dos módulos (`execution`, `guard`, `redactor`) com `domain/`, `application/`, `presentation/` e `README.md` | Concluído |
 | 01/01/2027 01:51 | `refactor` | `architecture` | Migração para monólito modular (`src/modules/<contexto>/` + `src/shared/`) e atualização de `GEMINI.md`, regras e skills | Concluído |
 | 01/01/2027 01:44 | `skill` | `agents` | Adaptação das 7 skills importadas (`add-unit-test`, `pre-commit-check`, `setup-auth`, `add-crud-feature`, `generate-changelog`, `nextjs-prisma7-setup`, `shadcn-select-with-icon`) para as regras e stack do Negan | Concluído |
@@ -23,13 +23,14 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 ## Histórico de Alterações
 
-### [2027-01-01 02:28 UTC-3] Padronização de espaçamento e comentários (`style` · `src,rules`)
+### [2027-01-01 02:42 UTC-3] Padronização de espaçamento, comentários e modularização do Chat (`style` · `src,rules,ui`)
 
-- **O quê:** Criada a Regra 11 de formatação e reescritos os arquivos em `src/` com blocos espaçados, separadores de seção `/* - - ... - - */` e comentários explicativos `// ...`.
-- **Quando:** 01/01/2027 às 02:28 (UTC-3).
+- **O quê:** Atualizada a Regra 11 e padronizado todo o `src/` com espaçamento antes e depois de comentários, separadores `/* - ... - */`, comentários `//` focados no "porquê" e extração de subcomponentes do `ChatView`.
+- **Quando:** 01/01/2027 às 02:42 (UTC-3).
 - **Como:**
-  - `.agents/rules/rule-11-code-formatting.md` *(criado)* — regra permanente de espaçamento entre blocos/JSX e padrão de comentários.
-  - `src/shared/*`, `src/types/ui.ts`, `src/modules/*`, `src/components/*` e `src/app/*` *(alterados)* — aplicados espaçamentos e comentários no padrão definido, respeitando o limite de 500 linhas por arquivo (`Regra 02`).
+  - `.agents/rules/rule-11-code-formatting.md` *(criado/atualizado)* — espaçamento antes e depois de comentários, separador `/* - ... - */` e comentários explicando o porquê.
+  - `src/components/chat/diff-card.tsx` e `src/components/chat/chat-composer.tsx` *(criados)* — extraídos de `src/components/chat/chat-view.tsx` para manter cada arquivo bem abaixo de 500 linhas (`Regra 02`).
+  - `src/shared/*`, `src/types/ui.ts`, `src/modules/*`, `src/components/*` e `src/app/*` *(alterados)* — aplicados espaçamentos e comentários no padrão definido.
 - **Resultado:** `Concluído` (`pre-commit-check.ps1` passou com `ALL CHECKS PASSED`).
 
 ### [2027-01-01 02:01 UTC-3] Padronização das camadas nos módulos (`refactor` · `modules`)

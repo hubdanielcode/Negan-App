@@ -18,6 +18,7 @@ import { SOON_ITEMS, VIEW_TITLES, type DiffDecision, type EditorState, type Exec
 /* - Casca Principal da Aplicação - */
 
 export function NeganShell() {
+
   /* - Estado de Navegação e Sessão - */
 
   const [isAuthenticated, setIsAuthenticated] = useState(true);
@@ -44,6 +45,7 @@ export function NeganShell() {
   const [showProjectModal, setShowProjectModal] = useState(false);
 
   // Atalho Esc para interromper execução em andamento (RF11).
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && execState === "running") {

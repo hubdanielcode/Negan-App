@@ -26,6 +26,7 @@ export interface ExecutionUsageEvaluation {
 /* - Caso de Uso - */
 
 // Avalia consumo do provedor, calcula custo em USD e confere limites da execução (RF12, RF13).
+
 export function evaluateExecutionUsage(
   input: EvaluateExecutionUsageInput,
 ): Result<ExecutionUsageEvaluation> {

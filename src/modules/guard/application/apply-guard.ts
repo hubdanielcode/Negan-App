@@ -28,6 +28,7 @@ export type ApplyGuardDecision = ApplyGuardApproval | ApplyGuardDenial;
 /* - Verificação Pré-Aplicação (Falha Fechada) - */
 
 // Confere cada arquivo tocado pelo diff antes de gravar no projeto real (RF09, RF10, RN01).
+
 export async function verifyDiffBeforeApply(
   request: ApplyGuardRequest,
 ): Promise<Result<ApplyGuardDecision>> {

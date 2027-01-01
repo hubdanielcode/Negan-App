@@ -31,6 +31,7 @@ export type LimitCheckResult =
 /* - Avaliação de Limites - */
 
 // Verifica limites (RF12, RF13, RN03); iterações e tempo ativo valem mesmo sem contagem de tokens.
+
 export function checkExecutionLimits(
   limits: ExecutionLimits,
   consumption: ExecutionConsumption,

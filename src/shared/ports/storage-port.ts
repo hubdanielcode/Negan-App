@@ -19,13 +19,16 @@ export interface ExecutionEventInput {
   readonly executionId: string;
   readonly seq: number;
   readonly type: string;
+
   // Exige conteúdo já redigido para evitar gravação acidental de segredos no banco.
+
   readonly redactedPayload: string;
 }
 
 /* - Porta de Armazenamento - */
 
 // Toda operação recebe userId da sessão do servidor para impedir acesso cruzado (IDOR).
+
 export interface StoragePort {
   createExecution(input: { readonly projectId: string; readonly userId: string; readonly prompt: string }): Promise<Result<ExecutionSummary>>;
 

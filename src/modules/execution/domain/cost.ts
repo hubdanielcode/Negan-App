@@ -24,6 +24,7 @@ export interface ModelPricing {
 /* - Validação e Cálculo de Custo - */
 
 // Valida os dados de consumo vindos do provedor antes de calcular custo.
+
 export function parseTokenUsage(raw: unknown): Result<TokenUsage> {
   const parsed = tokenUsageSchema.safeParse(raw);
 
@@ -41,6 +42,7 @@ export function parseTokenUsage(raw: unknown): Result<TokenUsage> {
 }
 
 // Calcula o custo da execução em USD a partir do uso de tokens informado pelo provedor (RF12).
+
 export function calculateExecutionCostUsd(usage: TokenUsage, pricing: ModelPricing): number {
   const perMillion = 1_000_000;
   const inputCost = (usage.inputTokens / perMillion) * pricing.inputPer1MUsd;

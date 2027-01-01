@@ -58,6 +58,7 @@ export interface RedactResult {
 }
 
 // Mascara segredos reconhecíveis de saídas do agente antes de gravar, logar ou exibir (RF14, RN05).
+
 export function redactWithStats(input: string): RedactResult {
   if (typeof input !== "string" || input.length === 0) {
     return { text: "", redactionCount: 0 };
@@ -82,6 +83,7 @@ export function redactWithStats(input: string): RedactResult {
 }
 
 // Atalho para obter apenas o texto já redigido.
+
 export function redactText(input: string): string {
   return redactWithStats(input).text;
 }

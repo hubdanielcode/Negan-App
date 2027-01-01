@@ -1,4 +1,5 @@
 /* - Layout Principal (Sidebar | Main | Atividade) - */
+
 .app-shell {
   display: flex;
   height: 100vh;
@@ -7,6 +8,7 @@
 }
 
 /* - Sidebar - */
+
 .sidebar {
   width: 244px;
   min-width: 244px;
@@ -222,6 +224,7 @@
 }
 
 /* - Área Principal - */
+
 .main-area {
   flex: 1;
   min-width: 0;

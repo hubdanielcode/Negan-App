@@ -18,6 +18,7 @@ Sempre ativa para qualquer arquivo `.ts`, `.tsx`, `.js`, `.jsx` ou `.css` em `sr
 ### 2. Padrão de Comentários
 
 - **Separador de seção:** use um hífen só de cada lado: `/* - Nome da Seção - */` (nunca `/* - - ... - - */`).
+- **Espaçamento ao redor de comentários:** deixe sempre uma linha em branco **antes e depois** de qualquer comentário (`/* - ... - */` ou `// ...`), exceto na primeira ou última linha do arquivo.
 - **Comentário explicativo (`//`):** explique **o porquê** (decisão arquitetural, restrição de segurança, motivo de negócio não óbvio), nunca repita **o quê** o código ou o nome da função já diz claramente.
 - Não use blocos `/** ... */` ou `/*\n * ...\n */`.
 

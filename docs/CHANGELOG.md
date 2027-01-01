@@ -31,7 +31,7 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 - **O quê:** Aumentado o tamanho da logo do Negan na tela de login, boas-vindas do chat e barra lateral, e ajustada a expressão do gatinho para ficar mais alegre.
 - **Quando:** 01/01/2027 às 15:19 (UTC-3).
 - **Como:**
-  - `public/logo/negan-logo.webp` *(alterado)* — expressão do gatinho atualizada (olhos mais brilhantes e sorriso sutil `:3`) com fundo transparente em WebP `512x512` e margens aparadas.
+  - `public/logo/negan-logo.webp` *(alterado)* — expressão do gatinho atualizada (olhos mais brilhantes e sorriso sutil `:3`), fundo transparente em WebP `512x512` com máscara erodida para preservar pelos e bigodes brancos sem vazamento, e margens aparadas.
   - `src/app/styles/base-and-login.css` *(alterado)* — `.login-logo` ampliada de `72px` para `96px`.
   - `src/app/styles/chat.css` *(alterado)* — `.welcome-logo-box` ampliada de `68px` para `92px` (`border-radius: 20px`).
   - `src/app/styles/layout.css` *(alterado)* — `.brand-logo-small` ampliada de `26px` para `32px` (`border-radius: 7px`).

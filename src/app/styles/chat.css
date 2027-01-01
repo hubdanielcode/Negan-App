@@ -20,9 +20,9 @@
 }
 
 .welcome-logo-box {
-  width: 92px;
-  height: 92px;
-  border-radius: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
   background: var(--background-card);
   border: 1px solid var(--accent-border);
   display: flex;

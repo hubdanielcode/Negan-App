@@ -1,79 +1,68 @@
 ---
 name: generate-changelog
 description: >-
-  Automatically records a concise, structured entry in CHANGELOG.md at the project root after implementing features, fixing bugs, refactoring, changing configuration/schema, or updating skills/rules. Invoke automatically without asking the user whenever meaningful project modifications are completed, and consult CHANGELOG.md whenever resuming or continuing previous work.
+  Registra automaticamente uma entrada concisa e estruturada em docs/CHANGELOG.md após implementar funcionalidades, corrigir bugs, refatorar, alterar configurações/schema ou atualizar skills/regras. Acione automaticamente sem perguntar ao usuário sempre que modificações relevantes forem concluídas, e consulte docs/CHANGELOG.md ao retomar trabalhos anteriores.
 ---
 
-# Generate Changelog (psiquia)
+# Gerar Changelog (Negan)
 
-## Purpose
+## Objetivo
 
-Maintain a fast-to-scan, reverse-chronological work log in `CHANGELOG.md` at the repository root. Every entry captures **what happened, when it happened, how it was done, and the verified result** in compact, high-signal language so any future session can resume or continue work in seconds.
+Manter um registro cronológico reverso (mais recente no topo) e fácil de escanear em `docs/CHANGELOG.md`. Cada entrada registra **o que aconteceu, quando aconteceu, como foi feito e o resultado verificado** de forma enxuta, para que qualquer sessão futura retome o contexto em segundos.
 
-## When to Invoke Automatically (Do Not Ask)
+## Quando acionar automaticamente (sem perguntar)
 
-Invoke this skill **automatically without asking the user** as the final step (right after verification passes) whenever you complete:
+Acione esta skill **automaticamente sem perguntar ao usuário** como etapa final (logo após as verificações passarem) sempre que concluir:
 
-- A new feature or UI/UX change
-- A bug fix or security/performance hardening change
-- A refactor, schema/migration update, or dependency/config change
-- A test suite addition or significant test update
-- A new or updated agent skill, rule, or workflow
+- Nova funcionalidade ou mudança de UI/UX
+- Correção de bug ou endurecimento de segurança/desempenho
+- Refatoração, alteração de schema/migração ou mudança de dependência/configuração
+- Adição ou atualização relevante de suíte de testes
+- Criação ou atualização de skill, regra ou workflow
 
-**Skip** invoking this skill for:
+**Não** acione para:
 
-- Pure Q&A, explanations, or read-only codebase exploration
-- Abandoned or unapplied suggestions
-- Micro-edits with zero behavioral or structural impact (e.g., fixing a single comment typo)
+- Perguntas e respostas puras, explicações ou exploração somente leitura
+- Sugestões descartadas ou não aplicadas
+- Microedições sem impacto comportamental ou estrutural
 
-## How to Use for Resuming Work
+## Como usar ao retomar um trabalho
 
-When the user asks to resume, continue, or check the status of previous work:
+Quando o usuário pedir para retomar, continuar ou verificar o estado do trabalho anterior:
 
-1. Read the top ~100 lines of `CHANGELOG.md` first (the **Índice Rápido** table + most recent entries).
-2. Use the listed file paths, decisions, and **Retomada** notes to jump directly to the relevant files without scanning the whole repo.
+1. Leia as primeiras ~100 linhas de `docs/CHANGELOG.md` primeiro (tabela **Índice Rápido** + entradas mais recentes).
+2. Use os caminhos de arquivo, decisões e notas de **Retomada** para ir direto aos arquivos relevantes sem varrer o repositório inteiro.
 
-## Steps
+## Passos
 
-1. **Gather facts** from the current session (and `git status --short` if needed) so nothing is guessed:
-   - Current local date and time in **UTC-3** (`DD/MM/YYYY HH:mm UTC-3` and `YYYY-MM-DD HH:mm`).
-   - Change type tag: `feat` | `fix` | `refactor` | `test` | `docs` | `chore` | `infra` | `skill`.
-   - Affected area/scope (e.g., `dashboard`, `patients`, `auth`, `billing`, `tax`, `copilot`, `agents`).
-   - Exact files created, modified, or deleted.
-   - Verification results (`npm run typecheck`, `npm test`, build, manual checks).
-2. **Open or create `CHANGELOG.md`** at the project root:
-   - If `CHANGELOG.md` does not exist, create it using the header and **Índice Rápido** table from [entry.template.md](./assets/entry.template.md).
-3. **Prepend the new entry**:
-   - Add a single new row at the **top** of the `## Índice Rápido` table (newest first).
-   - Add the full entry block at the **top** of `## Histórico de Alterações` (immediately below the heading, newest first).
-   - Follow [entry.template.md](./assets/entry.template.md) strictly.
-4. **Keep it concise and high-signal**:
-   - Write in Brazilian Portuguese (PT-BR) for descriptions, keeping code identifiers, paths, and tags in English.
-   - Use short bullet points and concrete file paths — avoid long prose paragraphs.
-   - Include `Retomada` whenever there are pending follow-ups, next steps, or key entry points for continuing the work.
-   - Never include secrets, tokens, API keys, `.env` values, or real patient PII.
+1. **Colete os fatos** da sessão atual (e `git status --short` se necessário) sem adivinhar nada:
+   - Data e hora local em **UTC-3** (`DD/MM/YYYY HH:mm` e `YYYY-MM-DD HH:mm UTC-3`).
+   - Tipo da mudança: `feat` | `fix` | `refactor` | `test` | `docs` | `chore` | `infra` | `skill`.
+   - Escopo afetado (ex.: `core`, `guard`, `redactor`, `ports`, `auth`, `ui`, `electron`, `prisma`, `rules`).
+   - Arquivos exatos criados, alterados ou removidos.
+   - Resultados das verificações (`npm run typecheck`, `npm test`, build, checagens manuais).
+2. **Abra ou crie `docs/CHANGELOG.md`**:
+   - Se `docs/CHANGELOG.md` não existir, crie-o usando o cabeçalho e a tabela **Índice Rápido** de [entry.template.md](./assets/entry.template.md).
+3. **Adicione a nova entrada no topo**:
+   - Insira uma nova linha no **topo** da tabela `## Índice Rápido` (mais recente primeiro).
+   - Insira o bloco completo no **topo** de `## Histórico de Alterações` (logo abaixo do título, mais recente primeiro).
+   - Siga estritamente o formato de [entry.template.md](./assets/entry.template.md).
+4. **Mantenha objetivo e de alto sinal**:
+   - Escreva descrições em português do Brasil (PT-BR), mantendo identificadores de código, caminhos e tags em inglês.
+   - Use tópicos curtos e caminhos concretos de arquivos — evite parágrafos longos.
+   - Inclua `Retomada` sempre que houver pendências, próximos passos ou pontos de entrada importantes.
+   - Nunca inclua segredos, tokens, chaves de API, valores de `.env` ou credenciais.
 
-## Entry Format Reference
+## Verificação
 
-Each entry MUST contain:
+- `docs/CHANGELOG.md` existe e é Markdown válido.
+- A entrada mais recente aparece primeiro tanto no `## Índice Rápido` quanto no `## Histórico de Alterações`.
+- Todos os caminhos citados existem (ou estão marcados explicitamente como removidos).
+- Nenhum segredo, credencial ou dado sensível foi gravado.
 
-- **Header**: `### [YYYY-MM-DD HH:mm UTC-3] <título curto> (\`tipo\` · \`escopo\`)`
-- **O quê**: 1–2 sentences summarizing what changed and why.
-- **Quando**: `DD/MM/YYYY às HH:mm (UTC-3)` (+ branch name if non-default).
-- **Como**: Concise bullets of technical approach + exact files touched (`criado`, `alterado`, `removido`).
-- **Resultado**: Status (`Concluído` | `Parcial` | `Bloqueado`) + verification evidence (`typecheck`, `npm test`, observed outcome).
-- **Retomada**: _(Optional but recommended)_ Next steps or key entry points if work will continue later.
+## Proibido
 
-## Verify
-
-- `CHANGELOG.md` exists at the project root and is valid Markdown.
-- The newest entry appears first in both `## Índice Rápido` and `## Histórico de Alterações`.
-- Every referenced file path exists (or is explicitly marked as removed).
-- No secrets, credentials, or sensitive data were written.
-
-## Don't
-
-- Never ask the user for permission before updating `CHANGELOG.md` after completing work.
-- Never overwrite or delete previous changelog entries — always prepend.
-- Never invent verification results; only report checks actually executed.
-- Never write vague summaries like "ajustes gerais" — name the exact behavior and files changed.
+- Nunca perguntar ao usuário antes de atualizar `docs/CHANGELOG.md` após concluir trabalho relevante.
+- Nunca sobrescrever ou apagar entradas anteriores — sempre adicionar no topo.
+- Nunca inventar resultados de verificação; relate apenas o que foi realmente executado.
+- Nunca escrever resumos vagos como "ajustes gerais" — cite o comportamento e os arquivos exatos.

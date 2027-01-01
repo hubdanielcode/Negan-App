@@ -1,4 +1,4 @@
-/* Negan — Design System & UI Styles */
+/* - Negan: Design System e Variáveis Base - */
 
 :root {
   --bg-base: #0d0d0d;
@@ -96,25 +96,27 @@ select:focus-visible,
   font-family: var(--font-mono);
 }
 
-/* Scrollbars */
+/* - Scrollbars - */
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #2e2e2e;
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #404040;
 }
 
-/* ==========================================================================
-   Login View (RF21, RF22)
-   ========================================================================== */
+/* - Tela de Login (RF21, RF22) - */
 .login-shell {
   min-height: 100vh;
   display: flex;

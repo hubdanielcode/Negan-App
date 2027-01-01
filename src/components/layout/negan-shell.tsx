@@ -13,21 +13,19 @@ import { LogsView } from "@/components/logs/logs-view";
 import { SettingsView } from "@/components/settings/settings-view";
 import { SoonView } from "@/components/ui/soon-view";
 import { VaultView } from "@/components/vault/vault-view";
-import {
-  SOON_ITEMS,
-  VIEW_TITLES,
-  type DiffDecision,
-  type EditorState,
-  type ExecutionState,
-  type SoonItem,
-  type ViewId,
-} from "@/types/ui";
+import { SOON_ITEMS, VIEW_TITLES, type DiffDecision, type EditorState, type ExecutionState, type SoonItem, type ViewId } from "@/types/ui";
+
+/* - Casca Principal da Aplicação - */
 
 export function NeganShell() {
+  /* - Estado de Navegação e Sessão - */
+
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [activeView, setActiveView] = useState<ViewId>("chat");
   const [soonTarget, setSoonTarget] = useState<SoonItem>(SOON_ITEMS[0]);
   const [showActivity, setShowActivity] = useState(true);
+
+  /* - Estado do Chat e Aprovação - */
 
   const [isWelcomeChat, setIsWelcomeChat] = useState(false);
   const [execState, setExecState] = useState<ExecutionState>("awaiting");
@@ -39,17 +37,22 @@ export function NeganShell() {
   const [composerText, setComposerText] = useState("");
   const [extraMessages, setExtraMessages] = useState<string[]>([]);
 
+  /* - Estado de Editor, Cofre e Modais - */
+
   const [editorState, setEditorState] = useState<EditorState>("ready");
   const [vaultConnected, setVaultConnected] = useState(true);
   const [showProjectModal, setShowProjectModal] = useState(false);
 
+  // Atalho Esc para interromper execução em andamento (RF11).
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && execState === "running") {
         setExecState("idle");
       }
     };
+
     window.addEventListener("keydown", onKeyDown);
+
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [execState]);
 
@@ -61,7 +64,11 @@ export function NeganShell() {
 
   const handleSendTask = () => {
     const trimmed = composerText.trim();
-    if (!trimmed) return;
+
+    if (!trimmed) {
+      return;
+    }
+
     setIsWelcomeChat(false);
     setExtraMessages((prev) => [...prev, trimmed]);
     setComposerText("");
@@ -98,8 +105,13 @@ export function NeganShell() {
           <div className="topbar-left">
             <span className="topbar-title">{topbarTitle}</span>
           </div>
+
           <div className="topbar-right">
-            <button className="btn btn-sm" type="button" onClick={() => setShowActivity((v) => !v)}>
+            <button
+              className="btn btn-sm"
+              type="button"
+              onClick={() => setShowActivity((v) => !v)}
+            >
               Atividade
             </button>
           </div>
@@ -132,15 +144,40 @@ export function NeganShell() {
           />
         )}
 
-        {activeView === "codigo" && <CodeView editorState={editorState} onChangeState={setEditorState} />}
+        {activeView === "codigo" && (
+          <CodeView
+            editorState={editorState}
+            onChangeState={setEditorState}
+          />
+        )}
+
         {activeView === "logs" && <LogsView />}
+
         {activeView === "codeburn" && <CodeburnView />}
-        {activeView === "vault" && <VaultView connected={vaultConnected} onToggle={setVaultConnected} />}
+
+        {activeView === "vault" && (
+          <VaultView
+            connected={vaultConnected}
+            onToggle={setVaultConnected}
+          />
+        )}
+
         {activeView === "settings" && <SettingsView />}
-        {activeView === "soon" && <SoonView target={soonTarget} onBack={() => setActiveView("chat")} />}
+
+        {activeView === "soon" && (
+          <SoonView
+            target={soonTarget}
+            onBack={() => setActiveView("chat")}
+          />
+        )}
       </main>
 
-      {showActivity && <ActivityPanel execState={execState} onClose={() => setShowActivity(false)} />}
+      {showActivity && (
+        <ActivityPanel
+          execState={execState}
+          onClose={() => setShowActivity(false)}
+        />
+      )}
 
       {showHighRiskModal && (
         <HighRiskModal

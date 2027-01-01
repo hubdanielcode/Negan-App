@@ -10,7 +10,7 @@ Consulte também `docs/architecture/dependency-rules.md` e `docs/architecture/la
 
 ## Quando Esta Regra Se Aplica
 
-Sempre ativa para qualquer tarefa que crie ou altere lógica de negócio, casos de uso, rotas/actions, portas (`src/ports/`), adaptadores (`src/adapters/`), `src/core/`, `src/guard/`, `src/redactor/`, `src/app/` ou `src/components/`.
+Sempre ativa para qualquer tarefa que crie ou altere lógica de negócio, casos de uso, rotas/actions, `src/modules/<contexto>/`, `src/shared/ports/`, `src/app/` ou `src/components/`.
 
 ## O Que Esta Regra Protege
 
@@ -24,10 +24,10 @@ Trabalha junto com a **Regra 01** (fronteiras de confiança), **Regra 02** (limi
 
 ### 1. Direção de Dependências (`presentation -> application -> domain`)
 
-- **`domain`**: regras e modelos puros (máquina de estados, políticas do Guard, limites, cálculo de custo). Nunca importa Electron, Next.js, React, Prisma, Docker, `server-only` ou `node:*`.
-- **`application` (`src/core/`)**: casos de uso e `src/ports/` (`ProviderPort`, `FilePort`, `EditorPort`, `SandboxPort`, `StoragePort`, `VaultPort`). Depende apenas de `domain` e `ports`, nunca de adaptadores concretos.
-- **`infrastructure` (`src/adapters/`)**: implementa as `ports` (ACP, Docker, Prisma, `openvscode-server`, Credential Manager, `fs`). O domínio e o Core não importam adaptadores diretamente.
-- **`presentation` (`src/app/`, `src/components/`)**: apenas interface, validação de entrada e delegação. Nunca contém regras de negócio nem acessa Prisma, Docker ou Cofre.
+- **`domain` (`src/modules/<contexto>/domain/`)**: regras e modelos puros (máquina de estados, políticas do Guard, limites, cálculo de custo). Nunca importa Electron, Next.js, React, Prisma, Docker, `server-only` ou `node:*`.
+- **`application` (`src/modules/<contexto>/application/`)**: casos de uso e coordenação, consumindo contratos em `src/shared/ports/` (`ProviderPort`, `FilePort`, `EditorPort`, `SandboxPort`, `StoragePort`, `VaultPort`). Depende apenas de `domain` e `shared/ports`, nunca de adaptadores concretos.
+- **`infrastructure` (`src/modules/<contexto>/infrastructure/`)**: implementa os contratos de `src/shared/ports/` (ACP, Docker, Prisma, `openvscode-server`, Credential Manager, `fs`). O domínio e a aplicação não importam adaptadores diretamente.
+- **`presentation` (`src/app/`, `src/components/`, `src/modules/<contexto>/presentation/`)**: apenas interface, schemas de entrada e delegação. Nunca contém regras de negócio nem acessa Prisma, Docker ou Cofre.
 
 ### 2. Pontos de Entrada Finos
 
@@ -42,7 +42,7 @@ Trabalha junto com a **Regra 01** (fronteiras de confiança), **Regra 02** (limi
 
 ## Auditoria Obrigatória
 
-1. Confirme que `src/core/` e `src/guard/` não importam adaptadores concretos nem React/Next.js.
+1. Confirme que `src/modules/<contexto>/domain/` e `application/` não importam implementações de `infrastructure/` nem React/Next.js.
 2. Confirme que pontos de entrada apenas validam e delegam.
 3. Confirme que o fluxo principal não depende do `EditorPort` estar disponível.
 4. Execute `npm run typecheck`.

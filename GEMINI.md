@@ -100,7 +100,7 @@ Ao terminar:
 - Idioma: **código, identificadores e commits em inglês; documentação e textos da interface em português do Brasil.**
 - Commits no formato Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`).
 - Nomes de arquivos em `kebab-case`; tipos e componentes em `PascalCase`.
-- Estrutura prevista: `poc/` (PoC, descartável), `src/core`, `src/ports`, `src/adapters`, `src/guard`, `src/redactor`, `src/ui`, `docs/`. Não crie outras pastas de topo sem avisar.
+- Estrutura prevista: `src/modules/<contexto>/{domain,application,infrastructure,presentation}`, `src/shared/` (contratos `ports/`, erros, Redator/auth transversais, banco), `src/lib/`, `src/app/`, `src/components/`, `src/types/`, `docs/`. Não crie outras pastas de topo sem avisar.
 - Comandos de build, teste e lint: ainda não definidos. Quando existirem, serão registrados aqui. Não invente comandos que não estejam no `package.json`.
 
 ## 9. Fora de escopo (não construir)

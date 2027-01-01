@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Main App Layout (3 columns: Sidebar | Main | Activity)
-   ========================================================================== */
+/* - Layout Principal (Sidebar | Main | Atividade) - */
 .app-shell {
   display: flex;
   height: 100vh;
@@ -8,7 +6,7 @@
   background: var(--bg-base);
 }
 
-/* Sidebar */
+/* - Sidebar - */
 .sidebar {
   width: 244px;
   min-width: 244px;
@@ -223,7 +221,7 @@
   color: var(--text-muted);
 }
 
-/* Main Content Area */
+/* - Área Principal - */
 .main-area {
   flex: 1;
   min-width: 0;
@@ -298,4 +296,3 @@
   flex-direction: column;
   overflow: hidden;
 }
-

@@ -1,5 +1,7 @@
 "use client";
 
+/* - Relatório de Custos (Codeburn) - */
+
 export function CodeburnView() {
   const rows = [
     { name: "1. Refatorar Guard e Redator", width: "82%", color: "var(--accent)", cost: "$0.610" },
@@ -17,6 +19,7 @@ export function CodeburnView() {
               <h1>Codeburn — Relatório de Custos</h1>
               <p>Consumo de tokens, duração e custo por execução do agente.</p>
             </div>
+
             <span className="badge badge-muted">Provedor: Antigravity (agy)</span>
           </div>
 
@@ -26,16 +29,24 @@ export function CodeburnView() {
               <span className="kpi-num">$1.842</span>
               <span className="kpi-sub">18 execuções medidas</span>
             </div>
+
             <div className="kpi-card">
               <span className="kpi-title">Total Tokens</span>
               <span className="kpi-num">612.4k</span>
               <span className="kpi-sub">In: 540k / Out: 72.4k</span>
             </div>
+
             <div className="kpi-card">
               <span className="kpi-title">Taxa de Aprovação</span>
-              <span className="kpi-num" style={{ color: "var(--green)" }}>83%</span>
+              <span
+                className="kpi-num"
+                style={{ color: "var(--green)" }}
+              >
+                83%
+              </span>
               <span className="kpi-sub">15 aprovadas / 3 rejeitadas</span>
             </div>
+
             <div className="kpi-card">
               <span className="kpi-title">Sem Medição</span>
               <span className="kpi-num">2</span>
@@ -45,14 +56,29 @@ export function CodeburnView() {
 
           <div className="panel-card">
             <h3>Custo por execução recente</h3>
+
             <p className="panel-card-sub">Distribuição de gasto em dólares por tarefa solicitada.</p>
+
             {rows.map((row) => (
-              <div key={row.name} className="bar-row">
+              <div
+                key={row.name}
+                className="bar-row"
+              >
                 <span>{row.name}</span>
+
                 <div className="bar-track">
-                  <div className="bar-fill" style={{ width: row.width, background: row.color }} />
+                  <div
+                    className="bar-fill"
+                    style={{ width: row.width, background: row.color }}
+                  />
                 </div>
-                <span className="mono" style={{ textAlign: "right" }}>{row.cost}</span>
+
+                <span
+                  className="mono"
+                  style={{ textAlign: "right" }}
+                >
+                  {row.cost}
+                </span>
               </div>
             ))}
           </div>

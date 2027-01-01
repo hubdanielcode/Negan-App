@@ -6,6 +6,11 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 01/01/2027 02:28 | `style` | `src,rules` | Criação da `rule-11-code-formatting.md` e padronização de espaçamento e comentários (`/* - - */` e `//`) em todo o `src/` | Concluído |
+| 01/01/2027 02:01 | `refactor` | `modules` | Padronização dos módulos (`execution`, `guard`, `redactor`) com `domain/`, `application/`, `presentation/` e `README.md` | Concluído |
+| 01/01/2027 01:51 | `refactor` | `architecture` | Migração para monólito modular (`src/modules/<contexto>/` + `src/shared/`) e atualização de `GEMINI.md`, regras e skills | Concluído |
+| 01/01/2027 01:44 | `skill` | `agents` | Adaptação das 7 skills importadas (`add-unit-test`, `pre-commit-check`, `setup-auth`, `add-crud-feature`, `generate-changelog`, `nextjs-prisma7-setup`, `shadcn-select-with-icon`) para as regras e stack do Negan | Concluído |
+| 01/01/2027 01:22 | `feat` | `core,guard,redactor` | Fundação pura do MVP: `vitest@5.1.2`, `zod@4.6.7`, 6 portas, Redator, Guard, limites e custos (20 testes) | Concluído |
 | 31/12/2026 19:51 | `skill` | `code-review` | Criação da skill `code-review` com subagente revisor independente (Regras 01–10) | Concluído |
 | 31/12/2026 17:18 | `feat` | `ui,deps` | Aplicação de Tailwind CSS `4.3.5` e `lucide-react` `1.98.0` (ADR-013) | Concluído |
 | 31/12/2026 16:28 | `docs` | `rules` | Criação das regras `03` a `10` em PT-BR adaptadas à stack do Negan | Concluído |
@@ -17,6 +22,57 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-01 02:28 UTC-3] Padronização de espaçamento e comentários (`style` · `src,rules`)
+
+- **O quê:** Criada a Regra 11 de formatação e reescritos os arquivos em `src/` com blocos espaçados, separadores de seção `/* - - ... - - */` e comentários explicativos `// ...`.
+- **Quando:** 01/01/2027 às 02:28 (UTC-3).
+- **Como:**
+  - `.agents/rules/rule-11-code-formatting.md` *(criado)* — regra permanente de espaçamento entre blocos/JSX e padrão de comentários.
+  - `src/shared/*`, `src/types/ui.ts`, `src/modules/*`, `src/components/*` e `src/app/*` *(alterados)* — aplicados espaçamentos e comentários no padrão definido, respeitando o limite de 500 linhas por arquivo (`Regra 02`).
+- **Resultado:** `Concluído` (`pre-commit-check.ps1` passou com `ALL CHECKS PASSED`).
+
+### [2027-01-01 02:01 UTC-3] Padronização das camadas nos módulos (`refactor` · `modules`)
+
+- **O quê:** Adicionadas as camadas `application/`, `presentation/` e `README.md` em todos os módulos atuais (`execution`, `guard`, `redactor`), alinhando ao padrão do `psiquia`.
+- **Quando:** 01/01/2027 às 02:01 (UTC-3).
+- **Como:**
+  - `src/modules/execution/` *(alterado)* — adicionados `application/evaluate-execution-usage.ts`, `presentation/execution-schemas.ts` e `README.md`.
+  - `src/modules/guard/` *(alterado)* — adicionados `presentation/guard-schemas.ts` e `README.md`.
+  - `src/modules/redactor/` *(alterado)* — adicionados `application/redact-agent-output.ts`, `presentation/redactor-view-model.ts` e `README.md`.
+- **Resultado:** `Concluído` (`pre-commit-check.ps1` passou com `ALL CHECKS PASSED`).
+
+### [2027-01-01 01:51 UTC-3] Estrutura de monólito modular por contexto (`refactor` · `architecture`)
+
+- **O quê:** Reorganizada a base do MVP para o padrão de monólito modular por contexto (`src/modules/<contexto>/{domain,application,infrastructure,presentation}` + `src/shared/`), alinhando `GEMINI.md`, regras e skills.
+- **Quando:** 01/01/2027 às 01:51 (UTC-3).
+- **Como:**
+  - `src/shared/errors.ts` e `src/shared/ports/*` *(criados)* — contratos transversais movidos de `src/types/errors.ts` e `src/ports/`.
+  - `src/modules/redactor/*`, `src/modules/guard/*` e `src/modules/execution/*` *(criados)* — módulos com camadas `domain/`, `application/` e `__tests__/`.
+  - `src/core/`, `src/guard/`, `src/ports/`, `src/redactor/`, `src/types/errors.ts` *(removidos)*.
+  - `GEMINI.md` (seção 8), `.agents/rules/rule-02-file-size-limit.md`, `rule-06-clean-architecture.md` e skills (`add-crud-feature`, `add-unit-test`, `nextjs-prisma7-setup`) *(alterados)* para refletir `src/modules/` e `src/shared/`.
+- **Resultado:** `Concluído` (`pre-commit-check.ps1` passou com `ALL CHECKS PASSED`, 5 arquivos / 20 testes no Vitest).
+
+### [2027-01-01 01:44 UTC-3] Adaptação das skills para o Negan (`skill` · `agents`)
+
+- **O quê:** Adaptadas 7 skills em `.agents/skills/` que ainda traziam referências do projeto anterior (`psiquia`, `node:test`, `src/middleware.ts`, `crypto.randomBytes`, `CHANGELOG.md` na raiz) para a arquitetura e Regras 01–10 do Negan.
+- **Quando:** 01/01/2027 às 01:44 (UTC-3).
+- **Como:**
+  - `.agents/skills/add-unit-test/SKILL.md` *(alterado)* — Vitest (`vitest run`) e `src/<module>/__tests__/` (Regra 09).
+  - `.agents/skills/pre-commit-check/SKILL.md` e `scripts/pre-commit-check.ps1` *(alterados)* — checagem de `.env` staged, limite de 500 linhas em `src/` (Regra 02), `typecheck` e `npm test`.
+  - `.agents/skills/generate-changelog/SKILL.md` *(alterado)* — apontado para `docs/CHANGELOG.md` e escopos do Negan.
+  - `.agents/skills/setup-auth/SKILL.md` *(alterado)* — `src/proxy.ts`, `sessionVersion`, `bcryptjs` custo 12 (12 chars / 72 bytes UTF-8), `crypto.getRandomValues`, `AUTH_FAILED` e Google OAuth loopback+PKCE (`ADR-011`).
+  - `.agents/skills/add-crud-feature/SKILL.md`, `nextjs-prisma7-setup/SKILL.md` e `shadcn-select-with-icon/SKILL.md` *(alterados)* — alinhados a `src/ports/`, `src/core/`, `src/adapters/`, `{ code, cause, action }` e política de dependências do `GEMINI.md`.
+- **Resultado:** `Concluído` (`pre-commit-check.ps1` passou com `ALL CHECKS PASSED`).
+
+### [2027-01-01 01:22 UTC-3] Fundação pura do MVP e suíte Vitest (`feat` · `core,guard,redactor`)
+
+- **O quê:** Instalados `zod@4.6.7` (MIT) e `vitest@5.1.2` (MIT); criados contrato de erro `{ code, cause, action }`, as 6 portas puras (`src/ports/`), Redator (`src/redactor/`), Guard em falha fechada (`src/guard/`) e controle de limites e custos (`src/core/`).
+- **Quando:** 01/01/2027 às 01:22 (UTC-3).
+- **Como:**
+  - `package.json` e `vitest.config.ts` *(alterado/criado)* — scripts `test`/`test:watch` e alias `@/*`.
+  - `src/types/errors.ts`, `src/ports/*`, `src/redactor/*`, `src/guard/*`, `src/core/*` *(criados)* — núcleo puro desacoplado de adaptadores externos, com 5 arquivos de teste (20 testes passando).
+- **Resultado:** `Concluído` (`npm run typecheck` e `npm test` sem erros).
 
 ### [2026-12-31 19:51 UTC-3] Skill `code-review` com subagente revisor (`skill` · `code-review`)
 

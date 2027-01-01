@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Right Panel — Atividade
-   ========================================================================== */
+/* - Painel Direito: Atividade - */
 .activity-panel {
   width: 288px;
   min-width: 288px;
@@ -76,9 +74,7 @@
   margin-bottom: 3px;
 }
 
-/* ==========================================================================
-   Page Views (Código, Logs, Codeburn, Vault, Settings, Em breve)
-   ========================================================================== */
+/* - Páginas Internas (Código, Logs, Codeburn, Vault, Settings, Em breve) - */
 .page-scroll {
   flex: 1;
   overflow-y: auto;
@@ -113,7 +109,7 @@
   color: var(--text-secondary);
 }
 
-/* KPI Grid (Codeburn) */
+/* - Grid de KPIs (Codeburn) - */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
@@ -149,7 +145,7 @@
   color: var(--text-secondary);
 }
 
-/* Bar Chart Card */
+/* - Gráfico de Barras - */
 .panel-card {
   background: var(--bg-panel);
   border: 1px solid var(--border-default);
@@ -190,7 +186,7 @@
   border-radius: 4px;
 }
 
-/* Table (Logs) */
+/* - Tabela de Logs - */
 .table-wrap {
   background: var(--bg-panel);
   border: 1px solid var(--border-default);
@@ -232,7 +228,7 @@ tbody tr:hover {
   background: var(--bg-card);
 }
 
-/* VS Code Embedded Mockup (Código) */
+/* - Mockup do VS Code Embutido (Código) - */
 .vscode-shell {
   flex: 1;
   display: flex;
@@ -330,14 +326,14 @@ tbody tr:hover {
   color: var(--text-secondary);
 }
 
-/* Settings Grid */
+/* - Grid de Configurações - */
 .settings-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 16px;
 }
 
-/* Coming Soon ("Em breve" - RF23) */
+/* - Tela Em Breve (RF23) - */
 .coming-soon {
   margin: auto;
   max-width: 460px;
@@ -363,7 +359,7 @@ tbody tr:hover {
   color: var(--text-secondary);
 }
 
-/* Modal */
+/* - Modais - */
 .modal-backdrop {
   position: fixed;
   inset: 0;

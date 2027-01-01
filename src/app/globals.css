@@ -1,4 +1,7 @@
+/* - Estilos Globais e Parciais - */
+
 @import "tailwindcss";
+
 @import "./styles/base-and-login.css";
 @import "./styles/layout.css";
 @import "./styles/chat.css";

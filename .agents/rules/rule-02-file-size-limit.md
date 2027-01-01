@@ -10,7 +10,7 @@ Antes de concluir qualquer tarefa que crie ou altere código ou estilos em `src/
 
 ## Quando Esta Regra Se Aplica
 
-Esta regra está sempre ativa. Ela se aplica a qualquer tarefa que crie ou edite arquivos TypeScript, JavaScript ou CSS dentro de `src/` (`src/app/`, `src/components/`, `src/types/`, `src/core/`, `src/ports/`, `src/adapters/`, `src/guard/`, `src/redactor/`, `src/lib/`), mesmo quando o pedido não mencionar tamanho de arquivo explicitamente.
+Esta regra está sempre ativa. Ela se aplica a qualquer tarefa que crie ou edite arquivos TypeScript, JavaScript ou CSS dentro de `src/` (`src/app/`, `src/components/`, `src/types/`, `src/modules/`, `src/shared/`, `src/lib/`), mesmo quando o pedido não mencionar tamanho de arquivo explicitamente.
 
 **Exceções explícitas:** arquivos de regras (`.agents/rules/*.md`), documentação (`docs/`, incluindo `docs/CHANGELOG.md` e `CHANGELOG.md`) e protótipos descartáveis (`poc/`) **podem** ultrapassar 500 linhas quando necessário para detalhamento completo.
 

@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { targetFunction } from "../target-module";
+
+test("should return the expected value for valid input", () => {
+  assert.equal(targetFunction("valid"), "expected");
+});
+
+test("should reject an empty value", () => {
+  assert.throws(() => targetFunction(""));
+});

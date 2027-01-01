@@ -6,6 +6,8 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 01/01/2027 15:19 | `style` | `ui` | Aumento da logo do Negan no login, boas-vindas e sidebar + expressão mais alegre em `negan-logo.webp` | Concluído |
+| 01/01/2027 03:29 | `feat` | `electron,editor` | Opção C: shell `electron@45.8.3` (`127.0.0.1`, `WebContentsView` isolada, preload mínimo) e módulo `src/modules/editor/` (28 testes) | Concluído |
 | 01/01/2027 03:24 | `feat` | `prisma,auth,src` | Opção B (Prisma 7 + RLS + Auth.js v5 JWT + `src/proxy.ts`) e remoção completa de abreviações em `src/` (`rule-11`) | Concluído |
 | 01/01/2027 02:42 | `style` | `src,rules,ui` | Regra 11 (`/* - ... - */`, espaçamento antes/depois de comentários `//` de "porquê") e modularização de `chat-view.tsx` | Concluído |
 | 01/01/2027 02:01 | `refactor` | `modules` | Padronização dos módulos (`execution`, `guard`, `redactor`) com `domain/`, `application/`, `presentation/` e `README.md` | Concluído |
@@ -23,6 +25,28 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-01 15:19 UTC-3] Ajuste de tamanho e expressão da logo (`style` · `ui`)
+
+- **O quê:** Aumentado o tamanho da logo do Negan na tela de login, boas-vindas do chat e barra lateral, e ajustada a expressão do gatinho para ficar mais alegre.
+- **Quando:** 01/01/2027 às 15:19 (UTC-3).
+- **Como:**
+  - `public/logo/negan-logo.webp` *(alterado)* — expressão do gatinho atualizada (olhos mais brilhantes e sorriso sutil `:3`) com fundo transparente em WebP `512x512` e margens aparadas.
+  - `src/app/styles/base-and-login.css` *(alterado)* — `.login-logo` ampliada de `72px` para `96px`.
+  - `src/app/styles/chat.css` *(alterado)* — `.welcome-logo-box` ampliada de `68px` para `92px` (`border-radius: 20px`).
+  - `src/app/styles/layout.css` *(alterado)* — `.brand-logo-small` ampliada de `26px` para `32px` (`border-radius: 7px`).
+- **Resultado:** `Concluído` (`npm run typecheck` e `npm test` passaram com 7 arquivos / 28 testes).
+
+### [2027-01-01 03:29 UTC-3] Shell Electron e Editor Host (`feat` · `electron,editor`)
+
+- **O quê:** Implementada a Opção C com shell desktop `electron@45.8.3` (MIT), `WebContentsView` isolada para o `openvscode-server` em `127.0.0.1` e módulo `src/modules/editor/`.
+- **Quando:** 01/01/2027 às 03:29 (UTC-3).
+- **Como:**
+  - `package.json` *(alterado)* — `electron@45.8.3`, `"main": "electron/main.mjs"` e `"electron:start": "electron ."`.
+  - `electron/main.mjs`, `electron/preload.mjs`, `electron/loopback-network.mjs`, `electron/next-server.mjs`, `electron/editor-host.mjs` e `electron/ipc-handlers.mjs` *(criados)* — processo principal modularizado: servidor Next.js local em `127.0.0.1` (porta aleatória), `BrowserWindow` endurecida (`contextIsolation`, `sandbox`, `nodeIntegration: false`, `setWindowOpenHandler` negando popups), `WebContentsView` do Editor Host sem preload e restrita à origem local com token por sessão (`globalThis.crypto.getRandomValues`), e abertura de OAuth Google apenas via `shell.openExternal` HTTPS.
+  - `src/modules/editor/*` *(criado)* — validação de origem/token (`domain/`), serviço resiliente (`application/`), fallback `EDITOR_UNAVAILABLE` (`infrastructure/`), schemas Zod (`presentation/`), `README.md` e 4 testes unitários.
+- **Resultado:** `Concluído` (`node --check` e `pre-commit-check.ps1` passaram com `ALL CHECKS PASSED`, 7 arquivos / 28 testes).
+- **Retomada:** Testar `npm run electron:start` manualmente no Windows para validar a janela Electron + `WebContentsView` com o editor local.
 
 ### [2027-01-01 03:24 UTC-3] Banco (Prisma 7 + RLS), Autenticação (Auth.js JWT) e Código Sem Abreviações (`feat` · `prisma,auth,src`)
 

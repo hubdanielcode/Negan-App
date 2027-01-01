@@ -34,9 +34,9 @@
 }
 
 .brand-logo-small {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
   object-fit: contain;
   background: var(--background-card);
   border: 1px solid var(--border-default);

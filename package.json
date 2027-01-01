@@ -2,10 +2,12 @@
   "name": "negan",
   "version": "0.1.0",
   "private": true,
+  "main": "electron/main.mjs",
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 3000",
     "build": "prisma generate && next build",
     "start": "next start -H 127.0.0.1 -p 3000",
+    "electron:start": "electron .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -31,6 +33,7 @@
     "@types/pg": "8.23.1",
     "@types/react": "19.1.2",
     "@types/react-dom": "19.1.2",
+    "electron": "45.8.3",
     "prisma": "7.10.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.8.3",

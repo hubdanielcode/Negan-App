@@ -1,6 +1,6 @@
 "use client";
 
-import { NavIcon } from "@/components/ui/nav-icon";
+import { NavigationIcon } from "@/components/ui/navigation-icon";
 import { MVP_ITEMS, SOON_ITEMS, type DiffDecision, type SoonItem, type ViewId } from "@/types/ui";
 
 /* - Tipos - */
@@ -32,9 +32,9 @@ export function Sidebar({
   onOpenProjectModal,
   onLogout,
 }: SidebarProps) {
-  const fase2Items = SOON_ITEMS.filter((i) => i.phase === "Fase 2");
+  const fase2Items = SOON_ITEMS.filter((item) => item.phase === "Fase 2");
 
-  const fase3Items = SOON_ITEMS.filter((i) => i.phase === "Fase 3");
+  const fase3Items = SOON_ITEMS.filter((item) => item.phase === "Fase 3");
 
   return (
     <aside
@@ -46,13 +46,13 @@ export function Sidebar({
           <img
             src="/logo/negan-logo.webp"
             alt="Negan"
-            className="brand-logo-sm"
+            className="brand-logo-small"
           />
           <span className="brand-name">Negan</span>
         </div>
 
         <button
-          className="btn btn-ghost btn-sm"
+          className="button button-ghost button-small"
           type="button"
           onClick={onOpenProjectModal}
         >
@@ -60,9 +60,9 @@ export function Sidebar({
         </button>
       </div>
 
-      <div className="new-chat-wrap">
+      <div className="new-chat-wrapper">
         <button
-          className="btn btn-primary btn-new-chat"
+          className="button button-primary button-new-chat"
           type="button"
           onClick={onNewChat}
         >
@@ -71,17 +71,17 @@ export function Sidebar({
       </div>
 
       <nav className="sidebar-nav">
-        <div className="nav-section-label">Principal (MVP)</div>
+        <div className="navigation-section-label">Principal (MVP)</div>
 
         {MVP_ITEMS.map((item) => (
           <button
             key={item.id}
-            className={`nav-item ${activeView === item.id ? "active" : ""}`}
+            className={`navigation-item ${activeView === item.id ? "active" : ""}`}
             type="button"
             onClick={() => onSelectView(item.id)}
           >
-            <span className="nav-item-left">
-              <NavIcon name={item.icon} />
+            <span className="navigation-item-left">
+              <NavigationIcon name={item.icon} />
               <span>{item.label}</span>
             </span>
 
@@ -89,17 +89,17 @@ export function Sidebar({
           </button>
         ))}
 
-        <div className="nav-section-label">Fase 2 (Em breve)</div>
+        <div className="navigation-section-label">Fase 2 (Em breve)</div>
 
         {fase2Items.map((item) => (
           <button
             key={item.id}
-            className={`nav-item future ${activeView === "soon" && soonTarget.id === item.id ? "active" : ""}`}
+            className={`navigation-item future ${activeView === "soon" && soonTarget.id === item.id ? "active" : ""}`}
             type="button"
             onClick={() => onSelectSoon(item)}
           >
-            <span className="nav-item-left">
-              <NavIcon name={item.id} />
+            <span className="navigation-item-left">
+              <NavigationIcon name={item.id} />
               <span>{item.label}</span>
             </span>
 
@@ -107,23 +107,23 @@ export function Sidebar({
           </button>
         ))}
 
-        <div className="nav-section-label">Fase 3 (Em breve)</div>
+        <div className="navigation-section-label">Fase 3 (Em breve)</div>
 
         {fase3Items.map((item) => (
           <button
             key={item.id}
-            className={`nav-item future ${activeView === "soon" && soonTarget.id === item.id ? "active" : ""}`}
+            className={`navigation-item future ${activeView === "soon" && soonTarget.id === item.id ? "active" : ""}`}
             type="button"
             onClick={() => onSelectSoon(item)}
           >
-            <span className="nav-item-left">
-              <NavIcon name={item.id} />
+            <span className="navigation-item-left">
+              <NavigationIcon name={item.id} />
               <span>{item.label}</span>
             </span>
           </button>
         ))}
 
-        <div className="nav-section-label">Conversas Recentes</div>
+        <div className="navigation-section-label">Conversas Recentes</div>
 
         <button
           className={`recent-chat-item ${!isWelcomeChat ? "active" : ""}`}
@@ -146,7 +146,7 @@ export function Sidebar({
         <span>v0.1 · PoC</span>
 
         <button
-          className="btn btn-ghost btn-sm"
+          className="button button-ghost button-small"
           type="button"
           onClick={onLogout}
         >

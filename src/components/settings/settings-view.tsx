@@ -18,28 +18,28 @@ export function SettingsView() {
             <div className="panel-card">
               <h3>Agente e Limites</h3>
 
-              <p className="panel-card-sub">Limites rígidos aplicados por execução (RF05, RF12, RF13).</p>
+              <p className="panel-card-subtitle">Limites rígidos aplicados por execução (RF05, RF12, RF13).</p>
 
               <div className="field">
-                <label htmlFor="cfg-agent-name">Nome do agente</label>
+                <label htmlFor="configuration-agent-name">Nome do agente</label>
                 <input
-                  id="cfg-agent-name"
+                  id="configuration-agent-name"
                   className="input"
                   defaultValue="Negan Coder"
                 />
               </div>
 
               <div className="field">
-                <label htmlFor="cfg-max-tokens">Limite de tokens por execução</label>
+                <label htmlFor="configuration-max-tokens">Limite de tokens por execução</label>
                 <input
-                  id="cfg-max-tokens"
+                  id="configuration-max-tokens"
                   className="input mono"
                   defaultValue="100000"
                 />
               </div>
 
               <button
-                className="btn btn-primary btn-sm"
+                className="button button-primary button-small"
                 type="button"
               >
                 Salvar limites
@@ -49,12 +49,12 @@ export function SettingsView() {
             <div className="panel-card">
               <h3>Arquivos Sensíveis (RF20)</h3>
 
-              <p className="panel-card-sub">Excluídos automaticamente da cópia de trabalho no contêiner.</p>
+              <p className="panel-card-subtitle">Excluídos automaticamente da cópia de trabalho no contêiner.</p>
 
               <div className="field">
-                <label htmlFor="cfg-sensitive">Padrões bloqueados</label>
+                <label htmlFor="configuration-sensitive">Padrões bloqueados</label>
                 <textarea
-                  id="cfg-sensitive"
+                  id="configuration-sensitive"
                   className="textarea mono"
                   rows={4}
                   defaultValue={".env\n.env.*\n**/*.pem\n**/*.key\nsecrets/**"}
@@ -62,7 +62,7 @@ export function SettingsView() {
               </div>
 
               <button
-                className="btn btn-sm"
+                className="button button-small"
                 type="button"
               >
                 Atualizar lista

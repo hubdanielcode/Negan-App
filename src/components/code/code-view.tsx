@@ -16,21 +16,21 @@ export function CodeView({ editorState, onChangeState }: { editorState: EditorSt
 
           <div style={{ display: "flex", gap: 6 }}>
             <button
-              className="btn btn-sm"
+              className="button button-small"
               type="button"
               onClick={() => onChangeState("ready")}
             >
               Disponível
             </button>
             <button
-              className="btn btn-sm"
+              className="button button-small"
               type="button"
               onClick={() => onChangeState("loading")}
             >
               Carregando
             </button>
             <button
-              className="btn btn-sm"
+              className="button button-small"
               type="button"
               onClick={() => onChangeState("unavailable")}
             >
@@ -50,7 +50,7 @@ export function CodeView({ editorState, onChangeState }: { editorState: EditorSt
               <div className="vscode-tree-item">package.json</div>
             </div>
 
-            <div className="vscode-editor-col">
+            <div className="vscode-editor-column">
               <div className="vscode-tabs">
                 <div className="vscode-tab active">auth-schema.ts</div>
                 <div className="vscode-tab">package.json</div>
@@ -92,7 +92,7 @@ export type LoginInput = z.infer<typeof loginSchema>;`}</pre>
             </p>
 
             <button
-              className="btn btn-primary btn-sm"
+              className="button button-primary button-small"
               type="button"
               onClick={() => onChangeState("ready")}
             >

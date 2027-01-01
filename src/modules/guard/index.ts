@@ -7,7 +7,7 @@ export {
 } from "./application/apply-guard";
 export {
   filterWorkspaceCopyEntries,
-  isDefaultExcludedDirPath,
+  isDefaultExcludedDirectoryPath,
   isHighRiskDiffPath,
   isSensitiveRelativePath,
   validateRelativePath,

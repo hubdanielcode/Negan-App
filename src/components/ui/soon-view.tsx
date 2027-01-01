@@ -17,7 +17,7 @@ export function SoonView({ target, onBack }: { target: SoonItem; onBack: () => v
         </p>
 
         <button
-          className="btn btn-primary btn-sm"
+          className="button button-primary button-small"
           type="button"
           onClick={onBack}
         >

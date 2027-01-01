@@ -25,7 +25,7 @@ export function HighRiskModal({ onCancel, onConfirm }: { onCancel: () => void; o
 
         <div className="modal-actions">
           <button
-            className="btn"
+            className="button"
             type="button"
             onClick={onCancel}
           >
@@ -33,7 +33,7 @@ export function HighRiskModal({ onCancel, onConfirm }: { onCancel: () => void; o
           </button>
 
           <button
-            className="btn btn-success"
+            className="button button-success"
             type="button"
             onClick={onConfirm}
           >

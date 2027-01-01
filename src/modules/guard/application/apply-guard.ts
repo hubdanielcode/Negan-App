@@ -1,4 +1,4 @@
-import { createAppError, err, ok, type Result } from "@/shared/errors";
+import { createAppError, failure, ok, type Result } from "@/shared/errors";
 import type { FileDiffEntry, FilePort } from "@/shared/ports";
 import { validateRelativePath } from "../domain/path-policy";
 
@@ -58,7 +58,7 @@ export async function verifyDiffBeforeApply(
       const symlinkCheck = await request.filePort.isSymlink(request.projectRoot, normalized);
 
       if (!symlinkCheck.ok) {
-        return err(
+        return failure(
           createAppError(
             "GUARD_VERIFICATION_FAILED",
             "Não foi possível verificar a integridade dos arquivos do projeto.",
@@ -73,10 +73,10 @@ export async function verifyDiffBeforeApply(
       }
 
       if (change.kind === "created") {
-        const existsRes = await request.filePort.exists(request.projectRoot, normalized);
+        const existsResult = await request.filePort.exists(request.projectRoot, normalized);
 
-        if (!existsRes.ok) {
-          return err(
+        if (!existsResult.ok) {
+          return failure(
             createAppError(
               "GUARD_VERIFICATION_FAILED",
               "Não foi possível verificar a integridade dos arquivos do projeto.",
@@ -85,7 +85,7 @@ export async function verifyDiffBeforeApply(
           );
         }
 
-        if (existsRes.value) {
+        if (existsResult.value) {
           conflictingPaths.push(normalized);
           continue;
         }
@@ -101,9 +101,9 @@ export async function verifyDiffBeforeApply(
         continue;
       }
 
-      const currentHashRes = await request.filePort.hashFile(request.projectRoot, normalized);
+      const currentHashResult = await request.filePort.hashFile(request.projectRoot, normalized);
 
-      if (!currentHashRes.ok || currentHashRes.value !== expectedHash) {
+      if (!currentHashResult.ok || currentHashResult.value !== expectedHash) {
         conflictingPaths.push(normalized);
         continue;
       }
@@ -125,7 +125,7 @@ export async function verifyDiffBeforeApply(
       verifiedPaths,
     });
   } catch {
-    return err(
+    return failure(
       createAppError(
         "GUARD_VERIFICATION_FAILED",
         "Falha inesperada na verificação de segurança antes de aplicar.",

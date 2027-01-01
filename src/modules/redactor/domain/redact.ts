@@ -68,12 +68,12 @@ export function redactWithStats(input: string): RedactResult {
   let redactionCount = 0;
 
   for (const rule of REDACTION_RULES) {
-    const regex = new RegExp(rule.pattern.source, rule.pattern.flags);
+    const regularExpression = new RegExp(rule.pattern.source, rule.pattern.flags);
 
-    current = current.replace(regex, (...args) => {
+    current = current.replace(regularExpression, (...matchArguments) => {
       redactionCount += 1;
-      const match = args[0] as string;
-      const groups = args.slice(1, -2) as string[];
+      const match = matchArguments[0] as string;
+      const groups = matchArguments.slice(1, -2) as string[];
 
       return rule.replace(match, ...groups);
     });

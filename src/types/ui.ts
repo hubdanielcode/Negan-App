@@ -1,4 +1,4 @@
-import type { NavIconName } from "@/components/ui/nav-icon";
+import type { NavigationIconName } from "@/components/ui/navigation-icon";
 
 /* - Tipos de Navegação e Estado da UI - */
 
@@ -11,14 +11,14 @@ export type DiffDecision = "pending" | "approved" | "rejected";
 export type EditorState = "ready" | "loading" | "unavailable";
 
 export interface SoonItem {
-  id: NavIconName;
+  id: NavigationIconName;
   label: string;
   phase: "Fase 2" | "Fase 3";
 }
 
 /* - Itens do Menu - */
 
-export const MVP_ITEMS: { id: Exclude<ViewId, "soon">; icon: NavIconName; label: string }[] = [
+export const MVP_ITEMS: { id: Exclude<ViewId, "soon">; icon: NavigationIconName; label: string }[] = [
   { id: "chat", icon: "chat", label: "Chat" },
   { id: "codigo", icon: "codigo", label: "Código" },
   { id: "logs", icon: "logs", label: "Logs" },

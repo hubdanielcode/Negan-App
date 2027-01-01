@@ -1,0 +1,252 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ExecutionStatus {
+  PREPARING
+  RUNNING
+  AWAITING_APPROVAL
+  APPLYING
+  COMPLETED
+  REJECTED
+  CANCELLED
+  FAILED
+}
+
+enum ApprovalDecision {
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id                  String    @id @default(uuid()) @db.Uuid
+  name                String?
+  email               String    @unique
+  emailVerified       DateTime? @map("email_verified")
+  image               String?
+  googleSub           String?   @unique @map("google_sub")
+  passwordHash        String?   @map("password_hash")
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until")
+  sessionVersion      Int       @default(1) @map("session_version")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  accounts     Account[]
+  devices      Device[]
+  projects     Project[]
+  agentConfigs AgentConfig[]
+  settings     Setting[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(uuid()) @db.Uuid
+  userId            String  @map("user_id") @db.Uuid
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Device {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectLocations ProjectLocation[]
+  executions       Execution[]
+
+  @@index([userId])
+  @@map("devices")
+}
+
+model Project {
+  id        String   @id @default(uuid()) @db.Uuid
+  ownerId   String   @map("owner_id") @db.Uuid
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  owner     User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  locations ProjectLocation[]
+  chats     Chat[]
+
+  @@index([ownerId])
+  @@map("projects")
+}
+
+model ProjectLocation {
+  id           String    @id @default(uuid()) @db.Uuid
+  projectId    String    @map("project_id") @db.Uuid
+  deviceId     String    @map("device_id") @db.Uuid
+  path         String
+  lastOpenedAt DateTime? @map("last_opened_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  device  Device  @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, deviceId])
+  @@map("project_locations")
+}
+
+model Chat {
+  id        String   @id @default(uuid()) @db.Uuid
+  projectId String   @map("project_id") @db.Uuid
+  provider  String
+  title     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  project    Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  executions Execution[]
+  pathGrants PathGrant[]
+
+  @@index([projectId])
+  @@map("chats")
+}
+
+model AgentConfig {
+  id               String   @id @default(uuid()) @db.Uuid
+  ownerId          String   @map("owner_id") @db.Uuid
+  name             String
+  provider         String
+  model            String
+  instructions     String   @db.Text
+  maxTokens        Int?     @map("max_tokens")
+  maxCostUsd       Decimal? @map("max_cost") @db.Decimal(12, 6)
+  maxIterations    Int      @map("max_iterations")
+  maxActiveSeconds Int      @map("max_active_seconds")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  owner      User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  executions Execution[]
+
+  @@index([ownerId])
+  @@map("agent_configs")
+}
+
+model ModelPrice {
+  id          String   @id @default(uuid()) @db.Uuid
+  provider    String
+  model       String
+  inputPrice  Decimal  @map("input_price") @db.Decimal(12, 6)
+  outputPrice Decimal  @map("output_price") @db.Decimal(12, 6)
+  validFrom   DateTime @map("valid_from")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  executions Execution[]
+
+  @@index([provider, model, validFrom])
+  @@map("model_prices")
+}
+
+model Execution {
+  id            String          @id @default(uuid()) @db.Uuid
+  chatId        String          @map("chat_id") @db.Uuid
+  agentConfigId String          @map("agent_config_id") @db.Uuid
+  deviceId      String          @map("device_id") @db.Uuid
+  modelPriceId  String?         @map("model_price_id") @db.Uuid
+  task          String          @db.Text
+  status        ExecutionStatus
+  stopReason    String?         @map("stop_reason")
+  tokensIn      Int?            @map("tokens_in")
+  tokensOut     Int?            @map("tokens_out")
+  iterations    Int             @default(0)
+  activeSeconds Int             @default(0) @map("active_seconds")
+  costUsd       Decimal?        @map("cost") @db.Decimal(12, 6)
+  costMeasured  Boolean         @default(false) @map("cost_measured")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+
+  chat        Chat             @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  agentConfig AgentConfig      @relation(fields: [agentConfigId], references: [id])
+  device      Device           @relation(fields: [deviceId], references: [id])
+  modelPrice  ModelPrice?      @relation(fields: [modelPriceId], references: [id])
+  events      ExecutionEvent[]
+  approval    Approval?
+  pathGrants  PathGrant[]
+
+  @@index([chatId, createdAt])
+  @@map("executions")
+}
+
+model ExecutionEvent {
+  id          Int      @id @default(autoincrement())
+  executionId String   @map("execution_id") @db.Uuid
+  seq         Int
+  type        String
+  payload     Json
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  execution Execution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@unique([executionId, seq])
+  @@map("execution_events")
+}
+
+model Approval {
+  id          String           @id @default(uuid()) @db.Uuid
+  executionId String           @unique @map("execution_id") @db.Uuid
+  decision    ApprovalDecision
+  feedback    String?          @db.Text
+  contentHash String           @map("content_hash")
+  createdAt   DateTime         @default(now()) @map("created_at")
+
+  execution Execution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@map("approvals")
+}
+
+model PathGrant {
+  id          String    @id @default(uuid()) @db.Uuid
+  chatId      String    @map("chat_id") @db.Uuid
+  executionId String?   @map("execution_id") @db.Uuid
+  path        String
+  consumedAt  DateTime? @map("consumed_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  chat      Chat       @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  execution Execution? @relation(fields: [executionId], references: [id], onDelete: SetNull)
+
+  @@index([chatId])
+  @@map("path_grants")
+}
+
+model Setting {
+  id        String   @id @default(uuid()) @db.Uuid
+  ownerId   String   @map("owner_id") @db.Uuid
+  key       String
+  value     String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, key])
+  @@map("settings")
+}

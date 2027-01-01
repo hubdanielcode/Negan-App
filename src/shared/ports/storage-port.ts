@@ -17,7 +17,7 @@ export interface ExecutionSummary {
 
 export interface ExecutionEventInput {
   readonly executionId: string;
-  readonly seq: number;
+  readonly sequenceNumber: number;
   readonly type: string;
 
   // Exige conteúdo já redigido para evitar gravação acidental de segredos no banco.

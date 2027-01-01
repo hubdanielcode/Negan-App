@@ -31,10 +31,10 @@ describe("Execution cost calculation (RF12)", () => {
         totalTokens: 850_000,
       },
       {
-        inputPer1MUsd: 1.0,
-        outputPer1MUsd: 4.0,
-        cachedReadPer1MUsd: 0.25,
-        thoughtPer1MUsd: 4.0,
+        inputPerMillionUsd: 1.0,
+        outputPerMillionUsd: 4.0,
+        cachedReadPerMillionUsd: 0.25,
+        thoughtPerMillionUsd: 4.0,
       },
     );
 

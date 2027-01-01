@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { createAppError, err, ok, type Result } from "@/shared/errors";
+import { createAppError, failure, ok, type Result } from "@/shared/errors";
 import type { TokenUsage } from "@/shared/ports";
 
 /* - Schemas e Tipos de Custo - */
@@ -14,11 +14,11 @@ export const tokenUsageSchema = z.object({
 });
 
 export interface ModelPricing {
-  readonly inputPer1MUsd: number;
-  readonly outputPer1MUsd: number;
-  readonly cachedReadPer1MUsd?: number;
-  readonly cachedWritePer1MUsd?: number;
-  readonly thoughtPer1MUsd?: number;
+  readonly inputPerMillionUsd: number;
+  readonly outputPerMillionUsd: number;
+  readonly cachedReadPerMillionUsd?: number;
+  readonly cachedWritePerMillionUsd?: number;
+  readonly thoughtPerMillionUsd?: number;
 }
 
 /* - Validação e Cálculo de Custo - */
@@ -29,7 +29,7 @@ export function parseTokenUsage(raw: unknown): Result<TokenUsage> {
   const parsed = tokenUsageSchema.safeParse(raw);
 
   if (!parsed.success) {
-    return err(
+    return failure(
       createAppError(
         "INVALID_USAGE_PAYLOAD",
         "Os dados de consumo informados pelo provedor são inválidos.",
@@ -43,18 +43,28 @@ export function parseTokenUsage(raw: unknown): Result<TokenUsage> {
 
 // Calcula o custo da execução em USD a partir do uso de tokens informado pelo provedor (RF12).
 
-export function calculateExecutionCostUsd(usage: TokenUsage, pricing: ModelPricing): number {
+export function calculateExecutionCostUsd(
+  usage: TokenUsage,
+  pricing: ModelPricing,
+): number {
   const perMillion = 1_000_000;
-  const inputCost = (usage.inputTokens / perMillion) * pricing.inputPer1MUsd;
-  const outputCost = (usage.outputTokens / perMillion) * pricing.outputPer1MUsd;
+  const inputCost = (usage.inputTokens / perMillion) * pricing.inputPerMillionUsd;
+  const outputCost = (usage.outputTokens / perMillion) * pricing.outputPerMillionUsd;
 
-  const cachedReadCost = ((usage.cachedReadTokens ?? 0) / perMillion) * (pricing.cachedReadPer1MUsd ?? pricing.inputPer1MUsd);
+  const cachedReadCost =
+    ((usage.cachedReadTokens ?? 0) / perMillion) *
+    (pricing.cachedReadPerMillionUsd ?? pricing.inputPerMillionUsd);
 
-  const cachedWriteCost = ((usage.cachedWriteTokens ?? 0) / perMillion) * (pricing.cachedWritePer1MUsd ?? pricing.inputPer1MUsd);
+  const cachedWriteCost =
+    ((usage.cachedWriteTokens ?? 0) / perMillion) *
+    (pricing.cachedWritePerMillionUsd ?? pricing.inputPerMillionUsd);
 
-  const thoughtCost = ((usage.thoughtTokens ?? 0) / perMillion) * (pricing.thoughtPer1MUsd ?? pricing.outputPer1MUsd);
+  const thoughtCost =
+    ((usage.thoughtTokens ?? 0) / perMillion) *
+    (pricing.thoughtPerMillionUsd ?? pricing.outputPerMillionUsd);
 
-  const total = inputCost + outputCost + cachedReadCost + cachedWriteCost + thoughtCost;
+  const total =
+    inputCost + outputCost + cachedReadCost + cachedWriteCost + thoughtCost;
 
   if (!Number.isFinite(total) || total < 0) {
     return 0;

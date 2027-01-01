@@ -44,7 +44,7 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
         )}
 
         <button
-          className="btn btn-primary btn-block"
+          className="button button-primary button-block"
           type="button"
           onClick={() => {
             setLoginError(false);
@@ -57,8 +57,8 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
         <div className="divider-text">ou entre com email e senha</div>
 
         <form
-          onSubmit={(e) => {
-            e.preventDefault();
+          onSubmit={(event) => {
+            event.preventDefault();
 
             if (passwordInput.length < 12) {
               setLoginError(true);
@@ -89,20 +89,20 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
               type="password"
               placeholder="Mínimo de 12 caracteres"
               value={passwordInput}
-              onChange={(e) => setPasswordInput(e.target.value)}
+              onChange={(event) => setPasswordInput(event.target.value)}
             />
           </div>
 
           <div style={{ display: "flex", gap: 8, flexDirection: "column" }}>
             <button
-              className="btn btn-block"
+              className="button button-block"
               type="submit"
             >
               Entrar com email e senha
             </button>
 
             <button
-              className="btn btn-ghost btn-sm"
+              className="button button-ghost button-small"
               type="button"
               onClick={() => setLoginError(true)}
             >

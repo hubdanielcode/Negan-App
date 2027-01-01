@@ -16,7 +16,7 @@ export function LogsView() {
             <span className="badge badge-green">Supabase conectado</span>
           </div>
 
-          <div className="table-wrap">
+          <div className="table-wrapper">
             <table>
               <thead>
                 <tr>

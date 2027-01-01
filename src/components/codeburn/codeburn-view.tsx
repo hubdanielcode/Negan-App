@@ -27,13 +27,13 @@ export function CodeburnView() {
             <div className="kpi-card">
               <span className="kpi-title">Custo Total (30d)</span>
               <span className="kpi-num">$1.842</span>
-              <span className="kpi-sub">18 execuções medidas</span>
+              <span className="kpi-subtitle">18 execuções medidas</span>
             </div>
 
             <div className="kpi-card">
               <span className="kpi-title">Total Tokens</span>
               <span className="kpi-num">612.4k</span>
-              <span className="kpi-sub">In: 540k / Out: 72.4k</span>
+              <span className="kpi-subtitle">In: 540k / Out: 72.4k</span>
             </div>
 
             <div className="kpi-card">
@@ -44,20 +44,20 @@ export function CodeburnView() {
               >
                 83%
               </span>
-              <span className="kpi-sub">15 aprovadas / 3 rejeitadas</span>
+              <span className="kpi-subtitle">15 aprovadas / 3 rejeitadas</span>
             </div>
 
             <div className="kpi-card">
               <span className="kpi-title">Sem Medição</span>
               <span className="kpi-num">2</span>
-              <span className="kpi-sub">Controladas por tempo/iteração</span>
+              <span className="kpi-subtitle">Controladas por tempo/iteração</span>
             </div>
           </div>
 
           <div className="panel-card">
             <h3>Custo por execução recente</h3>
 
-            <p className="panel-card-sub">Distribuição de gasto em dólares por tarefa solicitada.</p>
+            <p className="panel-card-subtitle">Distribuição de gasto em dólares por tarefa solicitada.</p>
 
             {rows.map((row) => (
               <div

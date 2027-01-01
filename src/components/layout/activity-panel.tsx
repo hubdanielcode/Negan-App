@@ -5,7 +5,7 @@ import type { ExecutionState } from "@/types/ui";
 
 /* - Painel Lateral de Atividade - */
 
-export function ActivityPanel({ execState, onClose }: { execState: ExecutionState; onClose: () => void }) {
+export function ActivityPanel({ executionState, onClose }: { executionState: ExecutionState; onClose: () => void }) {
   return (
     <aside
       className="activity-panel"
@@ -15,7 +15,7 @@ export function ActivityPanel({ execState, onClose }: { execState: ExecutionStat
         <span>Atividade</span>
 
         <button
-          className="btn btn-ghost btn-sm"
+          className="button button-ghost button-small"
           type="button"
           onClick={onClose}
           aria-label="Fechar painel"
@@ -32,8 +32,8 @@ export function ActivityPanel({ execState, onClose }: { execState: ExecutionStat
           <span className="metric-label">Estado atual</span>
 
           <div>
-            <span className={`badge ${execState === "awaiting" ? "badge-amber" : execState === "running" ? "badge-blue" : "badge-muted"}`}>
-              {execState === "awaiting" ? "Aguardando aprovação" : execState === "running" ? "Executando" : "Ocioso"}
+            <span className={`badge ${executionState === "awaiting" ? "badge-amber" : executionState === "running" ? "badge-blue" : "badge-muted"}`}>
+              {executionState === "awaiting" ? "Aguardando aprovação" : executionState === "running" ? "Executando" : "Ocioso"}
             </span>
           </div>
         </div>

@@ -12,16 +12,22 @@ export interface AppErrorPayload {
 
 // Retorno tipado evita exceções não tratadas atravessando fronteiras entre Core e UI.
 
-export type Result<T, E = AppErrorPayload> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E };
+export type Result<ValueType, ErrorType = AppErrorPayload> =
+  | { readonly ok: true; readonly value: ValueType }
+  | { readonly ok: false; readonly error: ErrorType };
 
-export function ok<T>(value: T): Result<T, never> {
+export function ok<ValueType>(value: ValueType): Result<ValueType, never> {
   return { ok: true, value };
 }
 
-export function err<E = AppErrorPayload>(error: E): Result<never, E> {
+export function failure<ErrorType = AppErrorPayload>(error: ErrorType): Result<never, ErrorType> {
   return { ok: false, error };
 }
 
-export function createAppError(code: string, cause: string, action: string): AppErrorPayload {
+export function createAppError(
+  code: string,
+  cause: string,
+  action: string,
+): AppErrorPayload {
   return { code, cause, action };
 }

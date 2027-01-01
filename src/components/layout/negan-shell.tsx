@@ -29,7 +29,7 @@ export function NeganShell() {
   /* - Estado do Chat e Aprovação - */
 
   const [isWelcomeChat, setIsWelcomeChat] = useState(false);
-  const [execState, setExecState] = useState<ExecutionState>("awaiting");
+  const [executionState, setExecutionState] = useState<ExecutionState>("awaiting");
   const [diffDecision, setDiffDecision] = useState<DiffDecision>("pending");
   const [rejectComment, setRejectComment] = useState("");
   const [submittedRejectComment, setSubmittedRejectComment] = useState("");
@@ -47,16 +47,16 @@ export function NeganShell() {
   // Atalho Esc para interromper execução em andamento (RF11).
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && execState === "running") {
-        setExecState("idle");
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && executionState === "running") {
+        setExecutionState("idle");
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
 
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [execState]);
+  }, [executionState]);
 
   if (!isAuthenticated) {
     return <LoginScreen onSuccess={() => setIsAuthenticated(true)} />;
@@ -72,9 +72,9 @@ export function NeganShell() {
     }
 
     setIsWelcomeChat(false);
-    setExtraMessages((prev) => [...prev, trimmed]);
+    setExtraMessages((previousMessages) => [...previousMessages, trimmed]);
     setComposerText("");
-    setExecState("running");
+    setExecutionState("running");
   };
 
   return (
@@ -92,7 +92,7 @@ export function NeganShell() {
         onNewChat={() => {
           setActiveView("chat");
           setIsWelcomeChat(true);
-          setExecState("idle");
+          setExecutionState("idle");
         }}
         onSelectRecentChat={(welcome) => {
           setActiveView("chat");
@@ -110,9 +110,9 @@ export function NeganShell() {
 
           <div className="topbar-right">
             <button
-              className="btn btn-sm"
+              className="button button-small"
               type="button"
-              onClick={() => setShowActivity((v) => !v)}
+              onClick={() => setShowActivity((visible) => !visible)}
             >
               Atividade
             </button>
@@ -122,7 +122,7 @@ export function NeganShell() {
         {activeView === "chat" && (
           <ChatView
             isWelcomeChat={isWelcomeChat}
-            execState={execState}
+            executionState={executionState}
             diffDecision={diffDecision}
             rejectComment={rejectComment}
             submittedRejectComment={submittedRejectComment}
@@ -130,12 +130,12 @@ export function NeganShell() {
             extraMessages={extraMessages}
             onComposerChange={setComposerText}
             onSendTask={handleSendTask}
-            onInterrupt={() => setExecState("idle")}
+            onInterrupt={() => setExecutionState("idle")}
             onRejectCommentChange={setRejectComment}
             onRejectDiff={() => {
               setSubmittedRejectComment(rejectComment.trim());
               setDiffDecision("rejected");
-              setExecState("idle");
+              setExecutionState("idle");
             }}
             onRequestApproveDiff={() => setShowHighRiskModal(true)}
             onOpenProjectModal={() => setShowProjectModal(true)}
@@ -176,7 +176,7 @@ export function NeganShell() {
 
       {showActivity && (
         <ActivityPanel
-          execState={execState}
+          executionState={executionState}
           onClose={() => setShowActivity(false)}
         />
       )}
@@ -187,7 +187,7 @@ export function NeganShell() {
           onConfirm={() => {
             setShowHighRiskModal(false);
             setDiffDecision("approved");
-            setExecState("idle");
+            setExecutionState("idle");
           }}
         />
       )}

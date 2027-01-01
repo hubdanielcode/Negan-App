@@ -33,7 +33,7 @@ export function VaultView({ connected, onToggle }: { connected: boolean; onToggl
 
             <div style={{ display: "flex", gap: 8 }}>
               <button
-                className="btn btn-sm"
+                className="button button-small"
                 type="button"
                 onClick={() => onToggle(true)}
               >
@@ -41,7 +41,7 @@ export function VaultView({ connected, onToggle }: { connected: boolean; onToggl
               </button>
 
               <button
-                className="btn btn-danger btn-sm"
+                className="button button-danger button-small"
                 type="button"
                 onClick={() => onToggle(false)}
               >

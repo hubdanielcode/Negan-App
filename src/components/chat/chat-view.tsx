@@ -8,16 +8,16 @@ import type { DiffDecision, ExecutionState, SoonItem } from "@/types/ui";
 
 interface ChatViewProps {
   isWelcomeChat: boolean;
-  execState: ExecutionState;
+  executionState: ExecutionState;
   diffDecision: DiffDecision;
   rejectComment: string;
   submittedRejectComment: string;
   composerText: string;
   extraMessages: string[];
-  onComposerChange: (val: string) => void;
+  onComposerChange: (value: string) => void;
   onSendTask: () => void;
   onInterrupt: () => void;
-  onRejectCommentChange: (val: string) => void;
+  onRejectCommentChange: (value: string) => void;
   onRejectDiff: () => void;
   onRequestApproveDiff: () => void;
   onOpenProjectModal: () => void;
@@ -34,7 +34,7 @@ const QUICK_PROMPTS = [
 
 export function ChatView({
   isWelcomeChat,
-  execState,
+  executionState,
   diffDecision,
   rejectComment,
   submittedRejectComment,
@@ -81,28 +81,28 @@ export function ChatView({
         ) : (
           <div>
             <div
-              className="msg user"
+              className="message user"
               style={{ marginBottom: 16 }}
             >
-              <div className="msg-header">
-                <span className="msg-author">Você</span>
+              <div className="message-header">
+                <span className="message-author">Você</span>
                 <span>00:42</span>
               </div>
 
-              <div className="msg-body">Implemente a validação de entrada da rota de login com Zod e atualize o script de build no package.json.</div>
+              <div className="message-body">Implemente a validação de entrada da rota de login com Zod e atualize o script de build no package.json.</div>
             </div>
 
             <div
-              className="msg"
+              className="message"
               style={{ marginBottom: 16 }}
             >
-              <div className="msg-header">
-                <span className="msg-author">Negan · Antigravity (agy)</span>
+              <div className="message-header">
+                <span className="message-author">Negan · Antigravity (agy)</span>
                 <span>00:43</span>
                 <span className="badge badge-blue">Contêiner isolado</span>
               </div>
 
-              <div className="msg-body">
+              <div className="message-body">
                 Concluí a tarefa na cópia de trabalho. Criei o schema de validação em{" "}
                 <span className="mono">src/modules/auth/presentation/auth-schema.ts</span>, adicionei os testes unitários em{" "}
                 <span className="mono">src/modules/auth/__tests__/auth-schema.test.ts</span> e ajustei o script de verificação em{" "}
@@ -119,18 +119,18 @@ export function ChatView({
               onRequestApproveDiff={onRequestApproveDiff}
             />
 
-            {extraMessages.map((msg, idx) => (
+            {extraMessages.map((message, index) => (
               <div
-                key={idx}
-                className="msg user"
+                key={index}
+                className="message user"
                 style={{ marginBottom: 16 }}
               >
-                <div className="msg-header">
-                  <span className="msg-author">Você</span>
+                <div className="message-header">
+                  <span className="message-author">Você</span>
                   <span>agora</span>
                 </div>
 
-                <div className="msg-body">{msg}</div>
+                <div className="message-body">{message}</div>
               </div>
             ))}
           </div>
@@ -138,7 +138,7 @@ export function ChatView({
       </div>
 
       <ChatComposer
-        execState={execState}
+        executionState={executionState}
         composerText={composerText}
         onComposerChange={onComposerChange}
         onSendTask={onSendTask}

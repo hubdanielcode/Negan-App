@@ -6,6 +6,7 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 01/01/2027 03:24 | `feat` | `prisma,auth,src` | Opção B (Prisma 7 + RLS + Auth.js v5 JWT + `src/proxy.ts`) e remoção completa de abreviações em `src/` (`rule-11`) | Concluído |
 | 01/01/2027 02:42 | `style` | `src,rules,ui` | Regra 11 (`/* - ... - */`, espaçamento antes/depois de comentários `//` de "porquê") e modularização de `chat-view.tsx` | Concluído |
 | 01/01/2027 02:01 | `refactor` | `modules` | Padronização dos módulos (`execution`, `guard`, `redactor`) com `domain/`, `application/`, `presentation/` e `README.md` | Concluído |
 | 01/01/2027 01:51 | `refactor` | `architecture` | Migração para monólito modular (`src/modules/<contexto>/` + `src/shared/`) e atualização de `GEMINI.md`, regras e skills | Concluído |
@@ -22,6 +23,19 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-01 03:24 UTC-3] Banco (Prisma 7 + RLS), Autenticação (Auth.js JWT) e Código Sem Abreviações (`feat` · `prisma,auth,src`)
+
+- **O quê:** Implementada a Opção B (Prisma 7 com PostgreSQL no Supabase, lockdown de RLS, módulo `auth` e Auth.js v5 JWT em `src/proxy.ts`) e aplicada a proibição estrita de abreviações em todo o `src/` (código, identificadores, arquivos e CSS) pela Regra 11.
+- **Quando:** 01/01/2027 às 03:24 (UTC-3).
+- **Como:**
+  - `package.json`, `prisma.config.ts`, `.env.example`, `.gitignore`, `next.config.ts` *(criados/alterados)* — `prisma@7.10.1`, `@prisma/client@7.10.1`, `@prisma/adapter-pg@7.10.1`, `pg@8.23.1`, `next-auth@5.0.0-beta.32`, `@auth/prisma-adapter@2.11.3`, `bcryptjs@3.0.3`, `server-only@0.0.1`; CSP e `frame-ancestors 'none'` configurados.
+  - `src/prisma/schema.prisma`, `src/prisma/rls-lockdown.sql` e `src/shared/database/prisma.ts` *(criados)* — modelos do MVP, RLS fechado (`anon`/`authenticated` revogados) e singleton `server-only` com TLS verificado.
+  - `src/modules/auth/*`, `src/auth.config.ts`, `src/auth.ts`, `src/proxy.ts` e `src/app/api/auth/[...nextauth]/route.ts` *(criados)* — `bcryptjs` assíncrono custo 12 (12 caracteres / 72 bytes UTF-8), `sessionVersion`, `compare` dummy, bloqueio por tentativas, `email_verified === true` no Google e 4 testes unitários.
+  - `.agents/rules/rule-11-code-formatting.md`, `src/shared/*`, `src/modules/*`, `src/components/*`, `src/app/styles/*.css` e `src/types/ui.ts` *(alterados)* — proibição e remoção de abreviações em código e CSS (`err` → `failure`, `execState` → `executionState`, `activeMs` → `activeMilliseconds`, `--bg-*` → `--background-*`, `.btn*` → `.button*`, `.msg*` → `.message*`, `.nav-*` → `.navigation-*`, `nav-icon.tsx` → `navigation-icon.tsx`).
+  - `.agents/skills/pre-commit-check/scripts/pre-commit-check.ps1` *(alterado)* — uso de `-LiteralPath` para suportar `[...nextauth]` e exclusão de `src/prisma/generated/`.
+- **Resultado:** `Concluído` (`npx prisma generate` e `pre-commit-check.ps1` passaram com `ALL CHECKS PASSED`, 6 arquivos / 24 testes).
+- **Retomada:** Confirmar com o desenvolvedor antes de rodar `npx prisma db push` / aplicar `src/prisma/rls-lockdown.sql` no Supabase.
 
 ### [2027-01-01 02:42 UTC-3] Padronização de espaçamento, comentários e modularização do Chat (`style` · `src,rules,ui`)
 

@@ -68,8 +68,8 @@ export function validateRelativePath(rawPath: string): PathValidationResult {
     return { valid: false, normalizedPath: "", reason: "EMPTY_PATH" };
   }
 
-  for (const seg of segments) {
-    if (seg === "..") {
+  for (const segment of segments) {
+    if (segment === "..") {
       return { valid: false, normalizedPath: "", reason: "PATH_TRAVERSAL" };
     }
   }
@@ -99,10 +99,10 @@ export function isSensitiveRelativePath(
   );
 }
 
-export function isDefaultExcludedDirPath(normalizedPath: string): boolean {
+export function isDefaultExcludedDirectoryPath(normalizedPath: string): boolean {
   const segments = normalizedPath.split("/");
 
-  return segments.some((seg) => DEFAULT_EXCLUDED_DIRS.has(seg));
+  return segments.some((segment) => DEFAULT_EXCLUDED_DIRS.has(segment));
 }
 
 export interface CopyFilterInput {
@@ -122,9 +122,9 @@ export interface CopyFilterResult {
 export function filterWorkspaceCopyEntries(input: CopyFilterInput): CopyFilterResult {
   const grants = new Set(
     (input.pathGrants ?? [])
-      .map((p) => validateRelativePath(p))
-      .filter((r) => r.valid)
-      .map((r) => r.normalizedPath),
+      .map((path) => validateRelativePath(path))
+      .filter((result) => result.valid)
+      .map((result) => result.normalizedPath),
   );
 
   const allowedPaths: string[] = [];
@@ -147,7 +147,7 @@ export function filterWorkspaceCopyEntries(input: CopyFilterInput): CopyFilterRe
 
     const normalized = pathCheck.normalizedPath;
 
-    if (isDefaultExcludedDirPath(normalized)) {
+    if (isDefaultExcludedDirectoryPath(normalized)) {
       continue;
     }
 

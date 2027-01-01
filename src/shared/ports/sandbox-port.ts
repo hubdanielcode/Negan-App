@@ -4,9 +4,9 @@ import type { Result } from "@/shared/errors";
 
 export interface SandboxLimits {
   readonly cpuCount: number;
-  readonly memoryMb: number;
+  readonly memoryMegabytes: number;
   readonly pidsLimit: number;
-  readonly timeoutMs: number;
+  readonly timeoutMilliseconds: number;
 }
 
 export interface SandboxStartRequest {

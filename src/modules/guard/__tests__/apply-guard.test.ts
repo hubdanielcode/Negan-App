@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createAppError, err, ok } from "@/shared/errors";
+import { createAppError, failure, ok } from "@/shared/errors";
 import type { FileDiffEntry, FilePort } from "@/shared/ports";
 import { verifyDiffBeforeApply } from "../application/apply-guard";
 
@@ -130,7 +130,7 @@ describe("Guard apply-guard (RF09, RF10, RN01)", () => {
       changes,
       baselineHashes: new Map([["src/symlink.ts", "hash-1"]]),
       filePort: createFakeFilePort({
-        isSymlink: async (_root, rel) => ok(rel === "src/symlink.ts"),
+        isSymlink: async (_root, relativePath) => ok(relativePath === "src/symlink.ts"),
       }),
     });
 
@@ -161,7 +161,7 @@ describe("Guard apply-guard (RF09, RF10, RN01)", () => {
       baselineHashes: new Map([["src/a.ts", "hash-1"]]),
       filePort: createFakeFilePort({
         isSymlink: async () =>
-          err(createAppError("FS_ERR", "Falha de disco", "Tente novamente")),
+          failure(createAppError("FILE_SYSTEM_ERROR", "Falha de disco", "Tente novamente")),
       }),
     });
     expect(portErrorResult.ok).toBe(false);

@@ -16,7 +16,7 @@ export function ProjectModal({ onClose }: { onClose: () => void }) {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <button
-            className="btn"
+            className="button"
             type="button"
             style={{ justifyContent: "space-between" }}
             onClick={onClose}
@@ -31,7 +31,7 @@ export function ProjectModal({ onClose }: { onClose: () => void }) {
           </button>
 
           <button
-            className="btn"
+            className="button"
             type="button"
             style={{ justifyContent: "space-between" }}
             onClick={onClose}
@@ -48,7 +48,7 @@ export function ProjectModal({ onClose }: { onClose: () => void }) {
 
         <div className="modal-actions">
           <button
-            className="btn"
+            className="button"
             type="button"
             onClick={onClose}
           >

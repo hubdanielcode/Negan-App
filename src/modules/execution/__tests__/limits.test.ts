@@ -5,7 +5,7 @@ const baseLimits: ExecutionLimits = {
   maxTokens: 10_000,
   maxCostUsd: 0.5,
   maxIterations: 10,
-  maxActiveMs: 60_000,
+  maxActiveMilliseconds: 60_000,
 };
 
 describe("Execution limits (RF12, RF13, RN03)", () => {
@@ -14,7 +14,7 @@ describe("Execution limits (RF12, RF13, RN03)", () => {
       tokens: 9_999,
       costUsd: 0.49,
       iterations: 9,
-      activeMs: 59_999,
+      activeMilliseconds: 59_999,
     });
 
     expect(result).toEqual({ exceeded: false });
@@ -26,7 +26,7 @@ describe("Execution limits (RF12, RF13, RN03)", () => {
         tokens: null,
         costUsd: null,
         iterations: 10,
-        activeMs: 5_000,
+        activeMilliseconds: 5_000,
       }),
     ).toEqual({ exceeded: true, reason: "ITERATION_LIMIT" });
 
@@ -35,7 +35,7 @@ describe("Execution limits (RF12, RF13, RN03)", () => {
         tokens: null,
         costUsd: null,
         iterations: 2,
-        activeMs: 60_000,
+        activeMilliseconds: 60_000,
       }),
     ).toEqual({ exceeded: true, reason: "TIME_LIMIT" });
   });
@@ -46,7 +46,7 @@ describe("Execution limits (RF12, RF13, RN03)", () => {
         tokens: 10_000,
         costUsd: 0.1,
         iterations: 3,
-        activeMs: 1_000,
+        activeMilliseconds: 1_000,
       }),
     ).toEqual({ exceeded: true, reason: "TOKEN_LIMIT" });
 
@@ -55,7 +55,7 @@ describe("Execution limits (RF12, RF13, RN03)", () => {
         tokens: 2_000,
         costUsd: 0.5,
         iterations: 3,
-        activeMs: 1_000,
+        activeMilliseconds: 1_000,
       }),
     ).toEqual({ exceeded: true, reason: "COST_LIMIT" });
   });

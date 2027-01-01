@@ -14,7 +14,7 @@ export interface EvaluateExecutionUsageInput {
   readonly pricing: ModelPricing;
   readonly limits: ExecutionLimits;
   readonly iterations: number;
-  readonly activeMs: number;
+  readonly activeMilliseconds: number;
 }
 
 export interface ExecutionUsageEvaluation {
@@ -38,7 +38,7 @@ export function evaluateExecutionUsage(
         tokens: null,
         costUsd: null,
         iterations: input.iterations,
-        activeMs: input.activeMs,
+        activeMilliseconds: input.activeMilliseconds,
       }),
     });
   }
@@ -55,7 +55,7 @@ export function evaluateExecutionUsage(
     tokens: parsedUsage.value.totalTokens,
     costUsd,
     iterations: input.iterations,
-    activeMs: input.activeMs,
+    activeMilliseconds: input.activeMilliseconds,
   });
 
   return ok({

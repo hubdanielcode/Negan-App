@@ -13,8 +13,9 @@ Write-Output "OK: No .env files staged."
 
 Write-Output "== 2/4 File size limit check (max 500 lines in src/) =="
 $oversized = Get-ChildItem -Path "src" -Recurse -Include *.ts,*.tsx,*.js,*.jsx,*.css |
+  Where-Object { $_.FullName -notmatch '\\src\\prisma\\generated\\' } |
   ForEach-Object {
-    $lines = (Get-Content -Path $_.FullName | Measure-Object -Line).Lines
+    $lines = (Get-Content -LiteralPath $_.FullName | Measure-Object -Line).Lines
     if ($lines -gt 500) { "$($_.FullName) ($lines lines)" }
   }
 if ($oversized) {

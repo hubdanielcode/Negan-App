@@ -8,7 +8,7 @@ interface DiffCardProps {
   diffDecision: DiffDecision;
   rejectComment: string;
   submittedRejectComment: string;
-  onRejectCommentChange: (val: string) => void;
+  onRejectCommentChange: (value: string) => void;
   onRejectDiff: () => void;
   onRequestApproveDiff: () => void;
 }
@@ -35,8 +35,8 @@ export function DiffCard({
         </div>
 
         <div className="diff-stats">
-          <span className="stat-add">+28</span>
-          <span className="stat-del">-2</span>
+          <span className="statistic-added">+28</span>
+          <span className="statistic-deleted">-2</span>
         </div>
       </div>
 
@@ -64,7 +64,7 @@ export function DiffCard({
               <span>src/modules/auth/presentation/auth-schema.ts</span>
             </div>
 
-            <span className="stat-add mono">+18</span>
+            <span className="statistic-added mono">+18</span>
           </div>
 
           <pre className="diff-code">
@@ -86,16 +86,16 @@ export function DiffCard({
             </div>
 
             <span className="mono">
-              <span className="stat-add">+2</span> <span className="stat-del">-2</span>
+              <span className="statistic-added">+2</span> <span className="statistic-deleted">-2</span>
             </span>
           </div>
 
           <pre className="diff-code">
-            <span className="diff-line ctx"> &quot;scripts&quot;: &#123;</span>
+            <span className="diff-line context"> &quot;scripts&quot;: &#123;</span>
             <span className="diff-line del">- &quot;test&quot;: &quot;echo no tests&quot;</span>
             <span className="diff-line add">+ &quot;test&quot;: &quot;vitest run&quot;,</span>
             <span className="diff-line add">+ &quot;lint&quot;: &quot;eslint src&quot;</span>
-            <span className="diff-line ctx"> &#125;</span>
+            <span className="diff-line context"> &#125;</span>
           </pre>
         </div>
 
@@ -106,7 +106,7 @@ export function DiffCard({
               <span>src/modules/auth/__tests__/auth-schema.test.ts</span>
             </div>
 
-            <span className="stat-add mono">+10</span>
+            <span className="statistic-added mono">+10</span>
           </div>
 
           <pre className="diff-code">
@@ -130,9 +130,9 @@ export function DiffCard({
                 id="reject-comment"
                 className="input"
                 type="text"
-                placeholder="Ex.: Mantenha o script de lint separado e cubra senha com mais de 72 bytes."
+                placeholder="Exemplo: Mantenha o script de lint separado e cubra senha com mais de 72 bytes."
                 value={rejectComment}
-                onChange={(e) => onRejectCommentChange(e.target.value)}
+                onChange={(event) => onRejectCommentChange(event.target.value)}
               />
             </div>
 
@@ -141,7 +141,7 @@ export function DiffCard({
 
               <div className="approval-buttons">
                 <button
-                  className="btn btn-danger"
+                  className="button button-danger"
                   type="button"
                   onClick={onRejectDiff}
                 >
@@ -149,7 +149,7 @@ export function DiffCard({
                 </button>
 
                 <button
-                  className="btn btn-success"
+                  className="button button-success"
                   type="button"
                   onClick={onRequestApproveDiff}
                 >

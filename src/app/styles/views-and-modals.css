@@ -3,7 +3,7 @@
 .activity-panel {
   width: 288px;
   min-width: 288px;
-  background: var(--bg-sidebar);
+  background: var(--background-sidebar);
   border-left: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -31,9 +31,9 @@
 }
 
 .activity-metric-card {
-  background: var(--bg-card);
+  background: var(--background-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-medium);
   padding: 11px 12px;
   display: flex;
   flex-direction: column;
@@ -61,8 +61,8 @@
 
 .event-item {
   padding: 8px 10px;
-  border-radius: var(--radius-md);
-  background: var(--bg-panel);
+  border-radius: var(--radius-medium);
+  background: var(--background-panel);
   border: 1px solid var(--border-subtle);
   font-size: 12px;
 }
@@ -120,9 +120,9 @@
 }
 
 .kpi-card {
-  background: var(--bg-panel);
+  background: var(--background-panel);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -143,7 +143,7 @@
   letter-spacing: -0.02em;
 }
 
-.kpi-sub {
+.kpi-subtitle {
   font-size: 11.5px;
   color: var(--text-secondary);
 }
@@ -151,9 +151,9 @@
 /* - Gráfico de Barras - */
 
 .panel-card {
-  background: var(--bg-panel);
+  background: var(--background-panel);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
   padding: 18px;
 }
 
@@ -163,7 +163,7 @@
   font-weight: 600;
 }
 
-.panel-card-sub {
+.panel-card-subtitle {
   margin: 0 0 16px;
   font-size: 12px;
   color: var(--text-muted);
@@ -180,7 +180,7 @@
 
 .bar-track {
   height: 14px;
-  background: var(--bg-card);
+  background: var(--background-card);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -192,10 +192,10 @@
 
 /* - Tabela de Logs - */
 
-.table-wrap {
-  background: var(--bg-panel);
+.table-wrapper {
+  background: var(--background-panel);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
   overflow: hidden;
 }
 
@@ -218,7 +218,7 @@ th {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-muted);
-  background: var(--bg-card);
+  background: var(--background-card);
 }
 
 tr:last-child td {
@@ -230,7 +230,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: var(--bg-card);
+  background: var(--background-card);
 }
 
 /* - Mockup do VS Code Embutido (Código) - */
@@ -245,7 +245,7 @@ tbody tr:hover {
 
 .vscode-banner {
   padding: 8px 16px;
-  background: var(--bg-panel);
+  background: var(--background-panel);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -279,11 +279,11 @@ tbody tr:hover {
 
 .vscode-tree-item:hover,
 .vscode-tree-item.active {
-  background: var(--bg-card-hover);
+  background: var(--background-card-hover);
   color: var(--text-primary);
 }
 
-.vscode-editor-col {
+.vscode-editor-column {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -347,9 +347,9 @@ tbody tr:hover {
   max-width: 460px;
   text-align: center;
   padding: 36px 28px;
-  background: var(--bg-panel);
+  background: var(--background-panel);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -372,7 +372,7 @@ tbody tr:hover {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: var(--bg-overlay);
+  background: var(--background-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -383,9 +383,9 @@ tbody tr:hover {
 .modal-card {
   width: 100%;
   max-width: 480px;
-  background: var(--bg-panel);
+  background: var(--background-panel);
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-large);
   padding: 22px;
   display: flex;
   flex-direction: column;

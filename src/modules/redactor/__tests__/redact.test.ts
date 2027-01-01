@@ -43,7 +43,7 @@ describe("Redator (RF14, RN05)", () => {
     expect(redacted).toContain("Fim.");
   });
 
-  it("masks sensitive env assignments with quotes or without quotes", () => {
+  it("masks sensitive environment assignments with quotes or without quotes", () => {
     const input = [
       'DATABASE_URL="postgres://user:pass@host:5432/db"',
       "AUTH_SECRET=my-very-secret-auth-key",

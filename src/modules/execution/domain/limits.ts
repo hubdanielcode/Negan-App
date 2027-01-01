@@ -6,7 +6,7 @@ export const executionLimitsSchema = z.object({
   maxTokens: z.number().int().positive().optional(),
   maxCostUsd: z.number().positive().optional(),
   maxIterations: z.number().int().positive(),
-  maxActiveMs: z.number().int().positive(),
+  maxActiveMilliseconds: z.number().int().positive(),
 });
 
 export type ExecutionLimits = z.infer<typeof executionLimitsSchema>;
@@ -15,7 +15,7 @@ export interface ExecutionConsumption {
   readonly tokens: number | null;
   readonly costUsd: number | null;
   readonly iterations: number;
-  readonly activeMs: number;
+  readonly activeMilliseconds: number;
 }
 
 export type LimitViolationReason =
@@ -40,7 +40,7 @@ export function checkExecutionLimits(
     return { exceeded: true, reason: "ITERATION_LIMIT" };
   }
 
-  if (consumption.activeMs >= limits.maxActiveMs) {
+  if (consumption.activeMilliseconds >= limits.maxActiveMilliseconds) {
     return { exceeded: true, reason: "TIME_LIMIT" };
   }
 

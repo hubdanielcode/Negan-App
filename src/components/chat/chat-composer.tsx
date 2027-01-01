@@ -6,9 +6,9 @@ import { SOON_ITEMS, type ExecutionState, type SoonItem } from "@/types/ui";
 /* - Tipos - */
 
 interface ChatComposerProps {
-  execState: ExecutionState;
+  executionState: ExecutionState;
   composerText: string;
-  onComposerChange: (val: string) => void;
+  onComposerChange: (value: string) => void;
   onSendTask: () => void;
   onInterrupt: () => void;
   onOpenProjectModal: () => void;
@@ -18,7 +18,7 @@ interface ChatComposerProps {
 /* - Composer de Tarefas - */
 
 export function ChatComposer({
-  execState,
+  executionState,
   composerText,
   onComposerChange,
   onSendTask,
@@ -27,17 +27,17 @@ export function ChatComposer({
   onNavigateSoon,
 }: ChatComposerProps) {
   return (
-    <div className="composer-wrap">
+    <div className="composer-wrapper">
 
       <div className="composer-inner">
 
         <div className="composer-box">
 
-          <button className="composer-icon-btn" type="button" title="Anexar arquivo" aria-label="Anexar arquivo">
+          <button className="composer-icon-button" type="button" title="Anexar arquivo" aria-label="Anexar arquivo">
             <Paperclip size={16} strokeWidth={1.75} />
           </button>
 
-          <button className="composer-icon-btn" type="button" title="Modo voz" aria-label="Modo voz">
+          <button className="composer-icon-button" type="button" title="Modo voz" aria-label="Modo voz">
             <AudioLines size={16} strokeWidth={1.75} />
           </button>
 
@@ -46,18 +46,18 @@ export function ChatComposer({
             rows={1}
             placeholder="Mensagem..."
             value={composerText}
-            onChange={(e) => onComposerChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
+            onChange={(event) => onComposerChange(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
                 onSendTask();
               }
             }}
           />
 
-          {execState === "running" ? (
+          {executionState === "running" ? (
             <button
-              className="composer-stop-btn"
+              className="composer-stop-button"
               type="button"
               title="Interromper (Esc)"
               aria-label="Interromper execução"
@@ -67,7 +67,7 @@ export function ChatComposer({
             </button>
           ) : (
             <button
-              className="composer-send-btn"
+              className="composer-send-button"
               type="button"
               title="Enviar"
               aria-label="Enviar mensagem"
@@ -77,7 +77,7 @@ export function ChatComposer({
             </button>
           )}
 
-          <button className="composer-icon-btn" type="button" title="Gravar áudio" aria-label="Gravar áudio">
+          <button className="composer-icon-button" type="button" title="Gravar áudio" aria-label="Gravar áudio">
             <Mic size={16} strokeWidth={1.75} />
           </button>
 
@@ -109,7 +109,7 @@ export function ChatComposer({
             <button
               className="composer-chip"
               type="button"
-              onClick={() => onNavigateSoon(SOON_ITEMS.find((i) => i.id === "pipeline") || SOON_ITEMS[0])}
+              onClick={() => onNavigateSoon(SOON_ITEMS.find((item) => item.id === "pipeline") || SOON_ITEMS[0])}
             >
               <GitBranch size={12} strokeWidth={1.75} />
               <span>Pipeline</span>
@@ -118,7 +118,7 @@ export function ChatComposer({
             <button
               className="composer-chip"
               type="button"
-              onClick={() => onNavigateSoon(SOON_ITEMS.find((i) => i.id === "workflows") || SOON_ITEMS[0])}
+              onClick={() => onNavigateSoon(SOON_ITEMS.find((item) => item.id === "workflows") || SOON_ITEMS[0])}
             >
               <Zap size={12} strokeWidth={1.75} />
               <span>Workflows</span>
@@ -126,7 +126,7 @@ export function ChatComposer({
 
           </div>
 
-          <button className="composer-model-btn" type="button" title="Selecionar modelo">
+          <button className="composer-model-button" type="button" title="Selecionar modelo">
             <Cpu size={14} strokeWidth={1.75} className="text-[#e58a08]" />
             <span>Opus 4.8</span>
           </button>

@@ -1,3 +1,4 @@
+import "server-only";
 import { createAppError, failure, ok } from "@/shared/errors";
 import type { EditorPort } from "@/shared/ports";
 

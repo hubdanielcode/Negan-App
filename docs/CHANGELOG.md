@@ -6,6 +6,7 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 02/01/2027 03:33 | `refactor` | `auth,editor` | Padronização `server-only` em `unavailable-editor-adapter.ts` e extração de queries Prisma de `google-loopback-service.ts` para `prisma-google-loopback-db.ts` | Concluído |
 | 02/01/2027 03:09 | `docs` | `modules` | Atualização dos `README.md` de todos os módulos (`auth`, `editor`, `execution`, `guard`, `redactor`, `vault`) com consumidores, estrutura e regras | Concluído |
 | 02/01/2027 03:08 | `refactor` | `modules,types` | Separação de `presentation/{actions,validations}` e `infrastructure/{adapters,database}` em todos os módulos e `RedactedTextDTO` em `src/types/redactor.ts` | Concluído |
 | 02/01/2027 03:07 | `refactor` | `execution,ui` | Modularização de `knowledge-view.tsx` (< 500 linhas), correção de dependência em `evaluate-execution-usage.ts`, endurecimento de `workspace-diff.ts` e padronização `*DTO` | Concluído |
@@ -38,6 +39,16 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-02 03:33 UTC-3] `server-only` em `editor` e Extração do Banco em `auth` (`refactor` · `auth,editor`)
+
+- **O quê:** Aplicadas as duas melhorias do Code Review para isolar `prisma` fora de `auth/application/` e padronizar `server-only` no adaptador de fallback do editor.
+- **Quando:** 02/01/2027 às 03:33 (UTC-3).
+- **Como:**
+  - `src/modules/auth/infrastructure/database/prisma-google-loopback-db.ts` *(criado)* — extraída a função `resolveOrLinkGoogleUser` com `import "server-only"`.
+  - `src/modules/auth/application/google-loopback-service.ts` e `src/modules/auth/README.md` *(alterados)* — removida a dependência direta de `@/shared/database/prisma` em `application/`.
+  - `src/modules/editor/infrastructure/adapters/unavailable-editor-adapter.ts` e `src/modules/editor/__tests__/editor-security.test.ts` *(alterados)* — adicionado `import "server-only"` e mock no Vitest.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (16 arquivos / 52 testes passando).
 
 ### [2027-01-02 03:09 UTC-3] Atualização dos READMEs dos Módulos (`docs` · `modules`)
 

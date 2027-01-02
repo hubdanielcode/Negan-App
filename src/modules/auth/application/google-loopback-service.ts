@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { createGoogleLoopbackHandoff } from "@/modules/auth/domain/google-loopback-handoff";
-import { prisma } from "@/shared/database/prisma";
+import { resolveOrLinkGoogleUser } from "@/modules/auth/infrastructure/database/prisma-google-loopback-db";
 
 const GOOGLE_REQUEST_TIMEOUT_MILLISECONDS = 10_000;
 
@@ -103,65 +103,14 @@ export async function exchangeGoogleLoopbackCode(rawInput: {
     return null;
   }
 
-  const normalizedEmail = parsedProfile.data.email.toLowerCase();
-  const googleSub = parsedProfile.data.sub;
-
-  const existingAccount = await prisma.account.findUnique({
-    where: {
-      provider_providerAccountId: {
-        provider: "google",
-        providerAccountId: googleSub,
-      },
-    },
-    select: { userId: true },
+  const userId = await resolveOrLinkGoogleUser({
+    normalizedEmail: parsedProfile.data.email.toLowerCase(),
+    googleSub: parsedProfile.data.sub,
+    name: parsedProfile.data.name,
+    picture: parsedProfile.data.picture,
+    tokenType: parsedToken.data.token_type,
+    scope: parsedToken.data.scope,
   });
-
-  let userId = existingAccount?.userId;
-
-  if (!userId) {
-    const existingUser = await prisma.user.findUnique({
-      where: { email: normalizedEmail },
-      select: { id: true },
-    });
-
-    if (existingUser) {
-      userId = existingUser.id;
-
-      await prisma.user.update({
-        where: { id: userId },
-        data: {
-          googleSub,
-          emailVerified: new Date(),
-          name: parsedProfile.data.name ?? undefined,
-          image: parsedProfile.data.picture ?? undefined,
-        },
-      });
-    } else {
-      const createdUser = await prisma.user.create({
-        data: {
-          email: normalizedEmail,
-          googleSub,
-          emailVerified: new Date(),
-          name: parsedProfile.data.name ?? null,
-          image: parsedProfile.data.picture ?? null,
-        },
-        select: { id: true },
-      });
-
-      userId = createdUser.id;
-    }
-
-    await prisma.account.create({
-      data: {
-        userId,
-        type: "oauth",
-        provider: "google",
-        providerAccountId: googleSub,
-        token_type: parsedToken.data.token_type ?? null,
-        scope: parsedToken.data.scope ?? null,
-      },
-    });
-  }
 
   return createGoogleLoopbackHandoff(userId);
 }

@@ -11,6 +11,7 @@ Responsável pelas políticas de senha, hash assíncrono (`bcryptjs` custo 12), 
 
 - `domain/`: política de senha (12 caracteres / 72 bytes UTF-8), redirect relativo seguro e tokens com `crypto.getRandomValues` (`password-policy.ts`, `google-loopback-handoff.ts`).
 - `application/`: hashing/comparação em tempo constante (`password-service.ts`) e troca de código PKCE (`google-loopback-service.ts`).
+- `infrastructure/database/`: persistência e vinculação segura de conta Google no Prisma (`prisma-google-loopback-db.ts`).
 - `presentation/actions/`: Server Actions individuais (`login-with-credentials-action.ts`, `login-with-google-action.ts`, `complete-google-loopback-action.ts`, `logout-action.ts`).
 - `presentation/validations/`: schemas Zod individuais (`login-credentials-schema.ts`, `set-password-schema.ts`).
 - `__tests__/`: testes unitários no Vitest.

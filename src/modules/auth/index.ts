@@ -10,9 +10,5 @@ export {
   validateNewPassword,
   type PasswordValidationResult,
 } from "./domain/password-policy";
-export {
-  loginCredentialsSchema,
-  setPasswordSchema,
-  type LoginCredentialsInput,
-  type SetPasswordInput,
-} from "./presentation/auth-schemas";
+export { loginCredentialsSchema, type LoginCredentialsInput } from "./presentation/validations/login-credentials-schema";
+export { setPasswordSchema, type SetPasswordInput } from "./presentation/validations/set-password-schema";

@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { CodeburnSummaryDto } from "@/modules/execution/infrastructure/prisma-operations-repository";
-import { getCodeburnAction } from "@/modules/execution/presentation/operations-actions";
+import type { CodeburnSummaryDTO } from "@/types/logs-cost-settings";
+import { getCodeburnAction } from "@/modules/execution/presentation/actions/get-codeburn-action";
 
 const BAR_COLORS = ["var(--accent)", "var(--green)", "var(--blue)", "var(--purple)"];
 
 /* - Relatório de Custos (Codeburn) - */
 
 export function CodeburnView() {
-  const [summary, setSummary] = useState<CodeburnSummaryDto | null>(null);
+  const [summary, setSummary] = useState<CodeburnSummaryDTO | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -88,9 +88,7 @@ export function CodeburnView() {
             <p className="panel-card-subtitle">Distribuição de gasto em dólares por tarefa solicitada.</p>
 
             {!summary || summary.recentBars.length === 0 ? (
-              <p style={{ fontSize: 12.5, color: "var(--text-muted)", margin: 0 }}>
-                Nenhuma execução com medição de custo registrada ainda.
-              </p>
+              <p style={{ fontSize: 12.5, color: "var(--text-muted)", margin: 0 }}>Nenhuma execução com medição de custo registrada ainda.</p>
             ) : (
               summary.recentBars.map((row, index) => {
                 const widthPercent = Math.max(8, Math.round((row.costUsd / maxBarCost) * 100));

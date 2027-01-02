@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  completeGoogleLoopbackAction,
-  loginWithCredentialsAction,
-} from "@/modules/auth/presentation/auth-actions";
+import { completeGoogleLoopbackAction } from "@/modules/auth/presentation/actions/complete-google-loopback-action";
+import { loginWithCredentialsAction } from "@/modules/auth/presentation/actions/login-with-credentials-action";
 
 /* - Tipos - */
 

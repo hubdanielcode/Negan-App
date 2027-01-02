@@ -1,50 +1,17 @@
 import "server-only";
 import { prisma } from "@/shared/database/prisma";
-
-/* - DTOs das Telas Operacionais - */
-
-export interface ExecutionLogDto {
-  readonly id: string;
-  readonly task: string;
-  readonly projectName: string;
-  readonly status: string;
-  readonly stopReason: string | null;
-  readonly totalTokens: number | null;
-  readonly costUsd: number | null;
-  readonly costMeasured: boolean;
-  readonly createdAt: string;
-}
-
-export interface CodeburnBarDto {
-  readonly id: string;
-  readonly name: string;
-  readonly costUsd: number;
-  readonly totalTokens: number;
-}
-
-export interface CodeburnSummaryDto {
-  readonly totalCostUsd: number;
-  readonly measuredCount: number;
-  readonly unmeasuredCount: number;
-  readonly totalTokens: number;
-  readonly tokensIn: number;
-  readonly tokensOut: number;
-  readonly approvedCount: number;
-  readonly rejectedCount: number;
-  readonly recentBars: readonly CodeburnBarDto[];
-}
-
-export interface UserSettingsDto {
-  readonly agentName: string;
-  readonly maxTokens: number;
-  readonly sensitivePatterns: string;
-}
+import type {
+  CodeburnBarDTO,
+  CodeburnSummaryDTO,
+  ExecutionLogDTO,
+  UserSettingsDTO,
+} from "@/types/logs-cost-settings";
 
 const DEFAULT_SENSITIVE_PATTERNS = ".env\n.env.*\n**/*.pem\n**/*.key\nsecrets/**";
 
 /* - Consultas de Logs e Codeburn (isoladas por ownerId) - */
 
-export async function listExecutionsForUser(userId: string): Promise<ExecutionLogDto[]> {
+export async function listExecutionsForUser(userId: string): Promise<ExecutionLogDTO[]> {
   const rows = await prisma.execution.findMany({
     where: { chat: { project: { ownerId: userId } } },
     orderBy: { createdAt: "desc" },
@@ -82,7 +49,7 @@ export async function listExecutionsForUser(userId: string): Promise<ExecutionLo
   });
 }
 
-export async function getCodeburnSummaryForUser(userId: string): Promise<CodeburnSummaryDto> {
+export async function getCodeburnSummaryForUser(userId: string): Promise<CodeburnSummaryDTO> {
   const rows = await prisma.execution.findMany({
     where: { chat: { project: { ownerId: userId } } },
     orderBy: { createdAt: "desc" },
@@ -105,14 +72,15 @@ export async function getCodeburnSummaryForUser(userId: string): Promise<Codebur
   let tokensOut = 0;
   let approvedCount = 0;
   let rejectedCount = 0;
-  const recentBars: CodeburnBarDto[] = [];
+  const recentBars: CodeburnBarDTO[] = [];
 
   for (const row of rows) {
     if (row.costMeasured && row.costUsd !== null) {
       const cost = Number(row.costUsd);
       totalCostUsd += cost;
       measuredCount += 1;
-      if (recentBars.length < 6) {
+
+      if (recentBars.length < 4) {
         recentBars.push({
           id: row.id,
           name: row.task.slice(0, 42),
@@ -146,7 +114,7 @@ export async function getCodeburnSummaryForUser(userId: string): Promise<Codebur
 
 /* - Configurações do Usuário (AgentConfig + Setting) - */
 
-export async function getSettingsForUser(userId: string): Promise<UserSettingsDto> {
+export async function getSettingsForUser(userId: string): Promise<UserSettingsDTO> {
   const [agent, sensitiveSetting] = await Promise.all([
     prisma.agentConfig.findFirst({
       where: { ownerId: userId },
@@ -166,11 +134,7 @@ export async function getSettingsForUser(userId: string): Promise<UserSettingsDt
   };
 }
 
-export async function saveAgentLimitsForUser(
-  userId: string,
-  agentName: string,
-  maxTokens: number,
-): Promise<void> {
+export async function saveAgentLimitsForUser(userId: string, agentName: string, maxTokens: number): Promise<void> {
   const existing = await prisma.agentConfig.findFirst({
     where: { ownerId: userId },
     orderBy: { createdAt: "asc" },
@@ -199,10 +163,7 @@ export async function saveAgentLimitsForUser(
   });
 }
 
-export async function saveSensitivePatternsForUser(
-  userId: string,
-  patterns: string,
-): Promise<void> {
+export async function saveSensitivePatternsForUser(userId: string, patterns: string): Promise<void> {
   await prisma.setting.upsert({
     where: { ownerId_key: { ownerId: userId, key: "sensitive_patterns" } },
     create: { ownerId: userId, key: "sensitive_patterns", value: patterns },

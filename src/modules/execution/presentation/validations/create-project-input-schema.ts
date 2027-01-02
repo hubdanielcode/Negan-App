@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-/* - Schemas de Projeto - */
-
 export const createProjectInputSchema = z.object({
   name: z.string().trim().min(1, "Informe o nome do projeto.").max(120, "Nome muito longo."),
   path: z
@@ -14,10 +12,3 @@ export const createProjectInputSchema = z.object({
 });
 
 export type CreateProjectInput = z.infer<typeof createProjectInputSchema>;
-
-export interface ProjectSummaryDto {
-  readonly id: string;
-  readonly name: string;
-  readonly path: string | null;
-  readonly updatedAt: string;
-}

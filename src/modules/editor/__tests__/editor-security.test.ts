@@ -5,8 +5,8 @@ import {
   generateEditorSessionToken,
   isAllowedEditorUrl,
 } from "../domain/editor-security";
-import { createUnavailableEditorAdapter } from "../infrastructure/unavailable-editor-adapter";
-import { editorBoundsSchema } from "../presentation/editor-schemas";
+import { createUnavailableEditorAdapter } from "../infrastructure/adapters/unavailable-editor-adapter";
+import { editorBoundsSchema } from "../presentation/validations/editor-bounds-schema";
 
 describe("Editor Host security and resilience (ADR-002, Regra 01, Regra 06)", () => {
   it("generates 32-byte hex session tokens and builds loopback URLs", () => {

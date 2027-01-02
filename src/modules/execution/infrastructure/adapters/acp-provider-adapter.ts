@@ -8,7 +8,7 @@ import type {
   ProviderSessionRequest,
   TokenUsage,
 } from "@/shared/ports/provider-port";
-import { parseAcpOutputLine } from "../domain/acp-event-parser";
+import { parseAcpOutputLine } from "../../domain/acp-event-parser";
 
 const DEFAULT_INACTIVITY_TIMEOUT_MILLISECONDS = 45_000;
 

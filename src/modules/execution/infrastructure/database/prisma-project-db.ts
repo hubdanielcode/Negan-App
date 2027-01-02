@@ -1,11 +1,11 @@
 import "server-only";
 import os from "node:os";
-import type { ProjectSummaryDto } from "@/modules/execution/presentation/project-schemas";
 import { prisma } from "@/shared/database/prisma";
+import type { ProjectSummaryDTO } from "@/types/execution";
 
-/* - Repositório de Projetos (Prisma) - */
+/* - Consultas de Projetos (Prisma) - */
 
-export async function listProjectsForUser(userId: string): Promise<ProjectSummaryDto[]> {
+export async function listProjectsForUser(userId: string): Promise<ProjectSummaryDTO[]> {
   const deviceName = os.hostname() || "windows-local";
 
   const projects = await prisma.project.findMany({
@@ -36,7 +36,7 @@ export async function createProjectForUser(input: {
   readonly userId: string;
   readonly name: string;
   readonly path: string;
-}): Promise<ProjectSummaryDto> {
+}): Promise<ProjectSummaryDTO> {
   const deviceName = os.hostname() || "windows-local";
 
   let device = await prisma.device.findFirst({

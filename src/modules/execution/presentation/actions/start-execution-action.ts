@@ -3,31 +3,21 @@
 import os from "node:os";
 import path from "node:path";
 import { auth } from "@/auth";
-import { approveExecution, rejectExecution, type ApproveExecutionOutcome } from "@/modules/execution/application/approve-execution";
 import { runExecution } from "@/modules/execution/application/run-execution";
-import { AcpProviderAdapter } from "@/modules/execution/infrastructure/acp-provider-adapter";
-import { DockerSandboxAdapter } from "@/modules/execution/infrastructure/docker-sandbox-adapter";
-import { PrismaStorageAdapter } from "@/modules/execution/infrastructure/prisma-storage-adapter";
+import { AcpProviderAdapter } from "@/modules/execution/infrastructure/adapters/acp-provider-adapter";
+import { DockerSandboxAdapter } from "@/modules/execution/infrastructure/adapters/docker-sandbox-adapter";
+import { PrismaStorageAdapter } from "@/modules/execution/infrastructure/adapters/prisma-storage-adapter";
 import {
   cleanupWorkCopyDirectory,
   computeWorkspaceDiff,
-  deletePendingExecution,
-  getPendingExecution,
   savePendingExecution,
 } from "@/modules/execution/infrastructure/workspace-diff";
-import {
-  approveExecutionInputSchema,
-  rejectExecutionInputSchema,
-  startExecutionInputSchema,
-  type ExecutionDiffFileDto,
-  type ExecutionRunDto,
-} from "@/modules/execution/presentation/execution-schemas";
 import { isHighRiskDiffPath } from "@/modules/guard/domain/path-policy";
-import { NodeFileAdapter } from "@/modules/guard/infrastructure/node-file-adapter";
+import { NodeFileAdapter } from "@/modules/guard/infrastructure/adapters/node-file-adapter";
 import { prisma } from "@/shared/database/prisma";
 import { createAppError, failure, ok, type Result } from "@/shared/errors";
-
-/* - Helpers de Contexto - */
+import type { ExecutionDiffFileDTO, ExecutionRunDTO } from "@/types/execution";
+import { startExecutionInputSchema } from "../validations/start-execution-input-schema";
 
 function generateWorkDirSuffix(): string {
   const bytes = new Uint8Array(8);
@@ -51,12 +41,10 @@ async function resolveOwnedProjectRoot(userId: string, projectId: string): Promi
   return project?.locations[0]?.path ?? null;
 }
 
-/* - Server Actions de Execução e Aprovação - */
-
 export async function startExecutionAction(rawInput: {
   projectId: string;
   prompt: string;
-}): Promise<Result<ExecutionRunDto>> {
+}): Promise<Result<ExecutionRunDTO>> {
   const session = await auth();
   if (!session?.user?.id) {
     return failure(createAppError("UNAUTHORIZED", "Sessão expirada ou inválida.", "Faça login novamente."));
@@ -131,7 +119,7 @@ export async function startExecutionAction(rawInput: {
       filePort,
     );
 
-    const diffFiles: ExecutionDiffFileDto[] = changes.map((change) => ({
+    const diffFiles: ExecutionDiffFileDTO[] = changes.map((change) => ({
       relativePath: change.relativePath,
       kind: change.kind,
       oldContent: change.oldContent,
@@ -176,108 +164,6 @@ export async function startExecutionAction(rawInput: {
         "Não foi possível concluir a execução da tarefa.",
         "Verifique o Docker e as credenciais no Vault e tente novamente.",
       ),
-    );
-  }
-}
-
-export async function approveExecutionAction(rawInput: {
-  executionId: string;
-  highRiskConfirmed: boolean;
-}): Promise<Result<ApproveExecutionOutcome>> {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return failure(createAppError("UNAUTHORIZED", "Sessão expirada ou inválida.", "Faça login novamente."));
-  }
-
-  const parsed = approveExecutionInputSchema.safeParse(rawInput);
-  if (!parsed.success) {
-    return failure(createAppError("VALIDATION_ERROR", "Dados de aprovação inválidos.", "Tente novamente."));
-  }
-
-  const userId = session.user.id;
-  const pending = getPendingExecution(userId, parsed.data.executionId);
-  if (!pending) {
-    return failure(
-      createAppError(
-        "EXECUTION_NOT_PENDING",
-        "Execução não encontrada ou já finalizada.",
-        "Inicie uma nova tarefa se precisar aplicar alterações.",
-      ),
-    );
-  }
-
-  try {
-    const result = await approveExecution({
-      executionId: pending.executionId,
-      userId,
-      projectRoot: pending.projectRoot,
-      changes: pending.changes,
-      baselineHashes: pending.baselineHashes,
-      highRiskConfirmed: parsed.data.highRiskConfirmed,
-      ports: {
-        filePort: new NodeFileAdapter(),
-        storagePort: new PrismaStorageAdapter(),
-      },
-    });
-
-    if (result.ok && result.value.applied) {
-      deletePendingExecution(userId, pending.executionId);
-      await cleanupWorkCopyDirectory(pending.workCopyPath);
-    }
-
-    return result;
-  } catch (error: unknown) {
-    console.error("EXECUTION_APPROVE_FAILED", {
-      name: error instanceof Error ? error.name : "UnknownError",
-    });
-    return failure(
-      createAppError(
-        "APPROVE_ERROR",
-        "Falha ao aplicar as alterações no projeto.",
-        "Nenhuma alteração foi gravada. Tente novamente.",
-      ),
-    );
-  }
-}
-
-export async function rejectExecutionAction(rawInput: {
-  executionId: string;
-  comment?: string;
-}): Promise<Result<void>> {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return failure(createAppError("UNAUTHORIZED", "Sessão expirada ou inválida.", "Faça login novamente."));
-  }
-
-  const parsed = rejectExecutionInputSchema.safeParse(rawInput);
-  if (!parsed.success) {
-    return failure(createAppError("VALIDATION_ERROR", "Comentário de rejeição inválido.", "Tente novamente."));
-  }
-
-  const userId = session.user.id;
-  const pending = getPendingExecution(userId, parsed.data.executionId);
-
-  try {
-    const result = await rejectExecution({
-      executionId: parsed.data.executionId,
-      userId,
-      comment: parsed.data.comment,
-      sequenceNumber: 999,
-      storagePort: new PrismaStorageAdapter(),
-    });
-
-    if (pending) {
-      deletePendingExecution(userId, pending.executionId);
-      await cleanupWorkCopyDirectory(pending.workCopyPath);
-    }
-
-    return result;
-  } catch (error: unknown) {
-    console.error("EXECUTION_REJECT_FAILED", {
-      name: error instanceof Error ? error.name : "UnknownError",
-    });
-    return failure(
-      createAppError("REJECT_ERROR", "Não foi possível registrar a rejeição.", "Tente novamente."),
     );
   }
 }

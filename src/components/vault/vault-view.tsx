@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  getVaultStatusAction,
-  removeVaultCredentialAction,
-  saveVaultCredentialAction,
-} from "@/modules/execution/presentation/operations-actions";
+import { getVaultStatusAction } from "@/modules/vault/presentation/actions/get-vault-status-action";
+import { removeVaultCredentialAction } from "@/modules/vault/presentation/actions/remove-vault-credential-action";
+import { saveVaultCredentialAction } from "@/modules/vault/presentation/actions/save-vault-credential-action";
 
 /* - Tela do Cofre de Credenciais (Vault) - */
 

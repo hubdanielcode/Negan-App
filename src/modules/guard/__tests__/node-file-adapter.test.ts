@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { filterWorkspaceCopyEntries } from "@/modules/guard/domain/path-policy";
-import { NodeFileAdapter } from "@/modules/guard/infrastructure/node-file-adapter";
+import { NodeFileAdapter } from "@/modules/guard/infrastructure/adapters/node-file-adapter";
 
 vi.mock("server-only", () => ({}));
 

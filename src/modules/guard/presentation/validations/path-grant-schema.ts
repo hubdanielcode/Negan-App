@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { validateRelativePath } from "../domain/path-policy";
+import { validateRelativePath } from "../../domain/path-policy";
 
 export const pathGrantSchema = z
   .string()
@@ -8,5 +8,3 @@ export const pathGrantSchema = z
   .refine((value) => validateRelativePath(value).valid, {
     message: "Caminho inválido ou fora da pasta do projeto.",
   });
-
-export const pathGrantsListSchema = z.array(pathGrantSchema).max(100);

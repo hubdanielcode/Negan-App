@@ -1,13 +1,13 @@
 "use client";
 
-import type { ExecutionDiffFileDto } from "@/modules/execution/presentation/execution-schemas";
+import type { ExecutionDiffFileDTO } from "@/types/execution";
 import type { DiffDecision } from "@/types/ui";
 
 /* - Tipos - */
 
 interface DiffCardProps {
   diffDecision: DiffDecision;
-  diffFiles?: readonly ExecutionDiffFileDto[];
+  diffFiles?: readonly ExecutionDiffFileDTO[];
   isSubmitting?: boolean;
   rejectComment: string;
   submittedRejectComment: string;

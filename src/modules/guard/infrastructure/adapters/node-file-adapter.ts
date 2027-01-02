@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { createAppError, failure, ok, type Result } from "@/shared/errors";
 import type { FileDiffEntry, FileEntryInfo, FilePort } from "@/shared/ports";
-import { validateRelativePath } from "../domain/path-policy";
+import { validateRelativePath } from "../../domain/path-policy";
 
 const IGNORED_WALK_DIRECTORIES = new Set([".git", "node_modules", ".next"]);
 

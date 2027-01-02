@@ -15,4 +15,5 @@ export {
   type CopyFilterResult,
   type PathValidationResult,
 } from "./domain/path-policy";
-export { pathGrantSchema, pathGrantsListSchema } from "./presentation/guard-schemas";
+export { pathGrantSchema } from "./presentation/validations/path-grant-schema";
+export { pathGrantsListSchema } from "./presentation/validations/path-grants-list-schema";

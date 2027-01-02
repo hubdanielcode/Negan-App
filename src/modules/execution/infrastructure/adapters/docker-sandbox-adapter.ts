@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createAppError, failure, ok, type Result } from "@/shared/errors";
 import type { SandboxHandle, SandboxPort, SandboxStartRequest } from "@/shared/ports/sandbox-port";
-import { buildHardenedDockerRunArguments, sandboxStartRequestSchema } from "../domain/docker-arguments";
+import { buildHardenedDockerRunArguments, sandboxStartRequestSchema } from "../../domain/docker-arguments";
 
 const execFileAsync = promisify(execFile);
 

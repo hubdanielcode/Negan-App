@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createProjectAction, listProjectsAction } from "@/modules/execution/presentation/project-actions";
-import type { ProjectSummaryDto } from "@/modules/execution/presentation/project-schemas";
+import { createProjectAction } from "@/modules/execution/presentation/actions/create-project-action";
+import { listProjectsAction } from "@/modules/execution/presentation/actions/list-projects-action";
+import type { ProjectSummaryDTO } from "@/types/execution";
 
 /* - Modal de Seleção de Projeto - */
 
 interface ProjectModalProps {
-  onSelectProject: (project: ProjectSummaryDto) => void;
+  onSelectProject: (project: ProjectSummaryDTO) => void;
   onClose: () => void;
 }
 
 export function ProjectModal({ onSelectProject, onClose }: ProjectModalProps) {
-  const [projects, setProjects] = useState<ProjectSummaryDto[]>([]);
+  const [projects, setProjects] = useState<ProjectSummaryDTO[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [projectName, setProjectName] = useState("");

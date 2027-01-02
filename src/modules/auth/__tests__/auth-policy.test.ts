@@ -5,7 +5,8 @@ import {
   isSafeRelativeRedirect,
   validateNewPassword,
 } from "../domain/password-policy";
-import { loginCredentialsSchema, setPasswordSchema } from "../presentation/auth-schemas";
+import { loginCredentialsSchema } from "../presentation/validations/login-credentials-schema";
+import { setPasswordSchema } from "../presentation/validations/set-password-schema";
 
 describe("Auth policy and credentials hygiene (Regras 05 e 07)", () => {
   it("enforces 12 characters minimum and 72 UTF-8 bytes maximum without trimming", () => {

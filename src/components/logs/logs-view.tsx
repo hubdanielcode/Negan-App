@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ExecutionLogDto } from "@/modules/execution/infrastructure/prisma-operations-repository";
-import { listLogsAction } from "@/modules/execution/presentation/operations-actions";
+import type { ExecutionLogDTO } from "@/types/logs-cost-settings";
+import { listLogsAction } from "@/modules/execution/presentation/actions/list-logs-action";
 
 function getStatusBadge(status: string, stopReason: string | null) {
   switch (status) {
@@ -24,7 +24,7 @@ function getStatusBadge(status: string, stopReason: string | null) {
 /* - Histórico de Execuções (Logs) - */
 
 export function LogsView() {
-  const [logs, setLogs] = useState<ExecutionLogDto[]>([]);
+  const [logs, setLogs] = useState<ExecutionLogDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 

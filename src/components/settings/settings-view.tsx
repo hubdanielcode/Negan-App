@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  getSettingsAction,
-  saveSensitivePatternsAction,
-  saveSettingsLimitsAction,
-} from "@/modules/execution/presentation/operations-actions";
+import { getSettingsAction } from "@/modules/execution/presentation/actions/get-settings-action";
+import { saveSensitivePatternsAction } from "@/modules/execution/presentation/actions/save-sensitive-patterns-action";
+import { saveSettingsLimitsAction } from "@/modules/execution/presentation/actions/save-settings-limits-action";
 
 /* - Tela de Configurações - */
 

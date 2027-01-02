@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createProjectInputSchema } from "@/modules/execution/presentation/project-schemas";
+import { createProjectInputSchema } from "@/modules/execution/presentation/validations/create-project-input-schema";
 
 describe("Project input schemas", () => {
   it("accepts a valid project name and Windows path", () => {

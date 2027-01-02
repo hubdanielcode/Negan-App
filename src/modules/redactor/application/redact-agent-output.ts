@@ -1,3 +1,4 @@
+import type { RedactedTextDTO } from "@/types/redactor";
 import { redactWithStats, type RedactResult } from "../domain/redact";
 
 /* - Caso de Uso de Redação - */
@@ -6,4 +7,12 @@ import { redactWithStats, type RedactResult } from "../domain/redact";
 
 export function redactAgentOutput(rawText: string): RedactResult {
   return redactWithStats(rawText);
+}
+
+export function toRedactedPlainTextDTO(rawText: string): RedactedTextDTO {
+  const result = redactWithStats(rawText);
+  return {
+    plainText: result.text,
+    hadRedactions: result.redactionCount > 0,
+  };
 }

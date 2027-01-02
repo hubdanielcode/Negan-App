@@ -2,7 +2,7 @@
 
 import { ChatComposer } from "@/components/chat/chat-composer";
 import { DiffCard } from "@/components/chat/diff-card";
-import type { ExecutionDiffFileDto } from "@/modules/execution/presentation/execution-schemas";
+import type { ExecutionDiffFileDTO } from "@/types/execution";
 import type { AppErrorPayload } from "@/shared/errors";
 import type { DiffDecision, ExecutionState, SoonItem, ViewId } from "@/types/ui";
 
@@ -12,7 +12,7 @@ interface ChatViewProps {
   isWelcomeChat: boolean;
   executionState: ExecutionState;
   diffDecision: DiffDecision;
-  liveDiffFiles?: readonly ExecutionDiffFileDto[] | null;
+  liveDiffFiles?: readonly ExecutionDiffFileDTO[] | null;
   agentReplies?: readonly string[];
   chatError?: AppErrorPayload | null;
   isSubmittingDecision?: boolean;

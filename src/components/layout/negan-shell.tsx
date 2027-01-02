@@ -3,14 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoginScreen } from "@/components/auth/login-screen";
-import { logoutAction } from "@/modules/auth/presentation/auth-actions";
-import {
-  approveExecutionAction,
-  rejectExecutionAction,
-  startExecutionAction,
-} from "@/modules/execution/presentation/execution-actions";
-import type { ExecutionRunDto } from "@/modules/execution/presentation/execution-schemas";
-import type { ProjectSummaryDto } from "@/modules/execution/presentation/project-schemas";
+import { logoutAction } from "@/modules/auth/presentation/actions/logout-action";
+import { approveExecutionAction } from "@/modules/execution/presentation/actions/approve-execution-action";
+import { rejectExecutionAction } from "@/modules/execution/presentation/actions/reject-execution-action";
+import { startExecutionAction } from "@/modules/execution/presentation/actions/start-execution-action";
+import type { ExecutionRunDTO, ProjectSummaryDTO } from "@/types/execution";
 import type { AppErrorPayload } from "@/shared/errors";
 import { BrainView } from "@/components/brain/brain-view";
 import { ChatView } from "@/components/chat/chat-view";
@@ -65,7 +62,7 @@ export function NeganShell({
   const [composerText, setComposerText] = useState("");
   const [extraMessages, setExtraMessages] = useState<string[]>([]);
   const [agentReplies, setAgentReplies] = useState<string[]>([]);
-  const [liveRun, setLiveRun] = useState<ExecutionRunDto | null>(null);
+  const [liveRun, setLiveRun] = useState<ExecutionRunDTO | null>(null);
   const [chatError, setChatError] = useState<AppErrorPayload | null>(null);
   const [isSubmittingDecision, setIsSubmittingDecision] = useState(false);
 
@@ -74,7 +71,7 @@ export function NeganShell({
   const [editorState, setEditorState] = useState<EditorState>("ready");
   const [vaultConnected, setVaultConnected] = useState(true);
   const [showProjectModal, setShowProjectModal] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<ProjectSummaryDto | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectSummaryDTO | null>(null);
 
   // Atalho Esc para interromper execução em andamento (RF11).
 

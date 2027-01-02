@@ -2,7 +2,7 @@ import "server-only";
 import { spawn } from "node:child_process";
 import { createAppError, failure, ok, type Result } from "@/shared/errors";
 import type { VaultPort } from "@/shared/ports";
-import { buildVaultTargetName } from "../domain/vault-key-policy";
+import { buildVaultTargetName } from "../../domain/vault-key-policy";
 
 const VAULT_TIMEOUT_MILLISECONDS = 10_000;
 

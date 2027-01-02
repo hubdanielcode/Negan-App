@@ -6,6 +6,9 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 02/01/2027 03:09 | `docs` | `modules` | Atualização dos `README.md` de todos os módulos (`auth`, `editor`, `execution`, `guard`, `redactor`, `vault`) com consumidores, estrutura e regras | Concluído |
+| 02/01/2027 03:08 | `refactor` | `modules,types` | Separação de `presentation/{actions,validations}` e `infrastructure/{adapters,database}` em todos os módulos e `RedactedTextDTO` em `src/types/redactor.ts` | Concluído |
+| 02/01/2027 03:07 | `refactor` | `execution,ui` | Modularização de `knowledge-view.tsx` (< 500 linhas), correção de dependência em `evaluate-execution-usage.ts`, endurecimento de `workspace-diff.ts` e padronização `*DTO` | Concluído |
 | 01/01/2027 22:45 | `test` | `execution,guard,docs` | Etapa 4 do MVP + Code Review independente `APROVADO`: teste de integração em disco (`mvp-flow-integration.test.ts`, 52 testes) e atualização de `docs/PENDENCIAS.md` | Concluído |
 | 01/01/2027 22:42 | `feat` | `execution,vault,ui` | Etapa 3 do MVP: `VaultView`, `LogsView`, `CodeburnView` e `SettingsView` ligados ao `WindowsCredentialVault` e PostgreSQL (50 testes) | Concluído |
 | 01/01/2027 22:28 | `feat` | `execution,ui` | Etapa 2 do MVP: Server Actions (`startExecutionAction`, `approveExecutionAction`, `rejectExecutionAction`), `workspace-diff` e ligação ao `ChatView` / `DiffCard` / `HighRiskModal` | Concluído |
@@ -35,6 +38,35 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-02 03:09 UTC-3] Atualização dos READMEs dos Módulos (`docs` · `modules`)
+
+- **O quê:** Atualizados os `README.md` dos módulos para refletir quem consome cada módulo, a estrutura `actions/`/`validations/` e `adapters/`/`database/` e as regras arquiteturais.
+- **Quando:** 02/01/2027 às 03:09 (UTC-3).
+- **Como:**
+  - `src/modules/auth/README.md`, `src/modules/editor/README.md`, `src/modules/execution/README.md`, `src/modules/guard/README.md`, `src/modules/redactor/README.md` *(alterados)* e `src/modules/vault/README.md` *(criado)*.
+- **Resultado:** `Concluído` — documentação alinhada com a árvore atual de arquivos.
+
+### [2027-01-02 03:08 UTC-3] Separação por Responsabilidade em `presentation/` e `infrastructure/` (`refactor` · `modules,types`)
+
+- **O quê:** Padronizada a separação de um arquivo por Server Action em `presentation/actions/`, um arquivo por schema Zod em `presentation/validations/`, e separação de `infrastructure/adapters/` vs `infrastructure/database/` em todos os módulos.
+- **Quando:** 02/01/2027 às 03:08 (UTC-3).
+- **Como:**
+  - `src/modules/vault/presentation/{actions,validations}` *(criados)* — ações do Cofre movidas de `execution` para o módulo `vault`.
+  - `src/modules/auth/presentation/{actions,validations}`, `src/modules/editor/{presentation/validations,infrastructure/adapters}`, `src/modules/guard/{presentation/validations,infrastructure/adapters}`, `src/modules/execution/{presentation/{actions,validations},infrastructure/{adapters,database}}` *(reorganizados)*.
+  - `src/types/execution.ts`, `src/types/logs-cost-settings.ts`, `src/types/redactor.ts` *(criados)* e `src/modules/redactor/application/redact-agent-output.ts` *(alterado)* — DTOs centralizados em `src/types/`.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (16 arquivos / 52 testes passando).
+
+### [2027-01-02 03:07 UTC-3] Correções de Code Review, Limite de Linhas e Endurecimento de Diff (`refactor` · `execution,ui`)
+
+- **O quê:** Resolvidos os apontamentos do Code Review: divisão de `knowledge-view.tsx` (< 500 linhas), correção da direção de dependência em `evaluate-execution-usage.ts`, verificação de `realpath`/symlinks em `workspace-diff.ts` e padronização de `*DTO` em maiúsculo.
+- **Quando:** 02/01/2027 às 03:07 (UTC-3).
+- **Como:**
+  - `src/components/knowledge/knowledge-types.ts`, `src/components/knowledge/knowledge-graph-data.ts` *(criados)* e `src/components/knowledge/knowledge-view.tsx` *(alterado, 499 linhas)*.
+  - `src/modules/execution/application/evaluate-execution-usage.ts` *(alterado)* — passou a usar `parseTokenUsage` de `../domain/cost` (Regra 06).
+  - `src/modules/execution/infrastructure/workspace-diff.ts` *(alterado)* — `readSafeTextOrBinary` valida `validateRelativePath`, prefixo `realpath` e recusa links simbólicos via `lstat`.
+  - Padronizados `ExecutionLogDTO`, `CodeburnBarDTO`, `CodeburnSummaryDTO`, `UserSettingsDTO`, `ExecutionDiffFileDTO`, `ExecutionRunDTO` e `ProjectSummaryDTO`.
+- **Resultado:** `Concluído` — `npm run typecheck` OK, `npm test` OK (16 arquivos / 52 testes passando).
 
 ### [2027-01-01 22:45 UTC-3] Etapa 4 (Integração MVP) e Code Review Independente (`test` · `execution,guard,docs`)
 

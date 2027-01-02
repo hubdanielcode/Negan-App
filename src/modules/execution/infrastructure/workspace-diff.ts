@@ -42,8 +42,30 @@ async function readSafeTextOrBinary(
   rootPath: string,
   relativePath: string,
 ): Promise<{ readonly content: string | null; readonly isBinary: boolean }> {
-  const fullPath = path.join(rootPath, relativePath);
-  const buffer = await fs.readFile(fullPath);
+  const pathCheck = validateRelativePath(relativePath);
+  if (!pathCheck.valid) {
+    throw new Error("UNSAFE_PATH");
+  }
+
+  const rootRealPath = await fs.realpath(rootPath);
+  const rootPrefix = rootRealPath.endsWith(path.sep) ? rootRealPath : `${rootRealPath}${path.sep}`;
+  const candidatePath = path.resolve(rootRealPath, pathCheck.normalizedPath);
+
+  if (candidatePath !== rootRealPath && !candidatePath.startsWith(rootPrefix)) {
+    throw new Error("UNSAFE_PATH");
+  }
+
+  const stat = await fs.lstat(candidatePath);
+  if (stat.isSymbolicLink()) {
+    throw new Error("UNSAFE_SYMLINK");
+  }
+
+  const targetRealPath = await fs.realpath(candidatePath);
+  if (!targetRealPath.startsWith(rootPrefix)) {
+    throw new Error("UNSAFE_PATH");
+  }
+
+  const buffer = await fs.readFile(targetRealPath);
 
   if (buffer.includes(0)) {
     return { content: null, isBinary: true };

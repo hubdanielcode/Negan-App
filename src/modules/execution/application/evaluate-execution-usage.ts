@@ -1,11 +1,10 @@
 import { ok, type Result } from "@/shared/errors";
-import { calculateExecutionCostUsd, type ModelPricing } from "../domain/cost";
+import { calculateExecutionCostUsd, parseTokenUsage, type ModelPricing } from "../domain/cost";
 import {
   checkExecutionLimits,
   type ExecutionLimits,
   type LimitCheckResult,
 } from "../domain/limits";
-import { parseTokenUsageInput } from "../presentation/execution-schemas";
 
 /* - Tipos do Caso de Uso - */
 
@@ -43,7 +42,7 @@ export function evaluateExecutionUsage(
     });
   }
 
-  const parsedUsage = parseTokenUsageInput(input.rawUsage);
+  const parsedUsage = parseTokenUsage(input.rawUsage);
 
   if (!parsedUsage.ok) {
     return parsedUsage;

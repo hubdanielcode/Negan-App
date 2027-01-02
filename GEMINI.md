@@ -20,17 +20,9 @@ Se os documentos se contradisserem (IDs de RF, versões, decisões), **não esco
 
 ## 2. Estado atual
 
-Estamos na **PoC (prova de conceito)**. Os protótipos validam as incertezas técnicas antes do MVP. O código da PoC é **descartável**: fica em `poc/`, sem preocupação com arquitetura final, mas com um `README.md` por protótipo dizendo o que foi testado e o resultado (funcionou, falhou, limitações).
+A **PoC (prova de conceito) foi encerrada e validada**. Os riscos técnicos principais foram validados (`agy` via ACP em contêiner Docker com retorno de tokens, login Google no Electron via navegador do sistema com loopback + PKCE, shell Electron + `WebContentsView` em `127.0.0.1`, e Prisma 7 com pooler do Supabase + RLS + TLS estrito).
 
-Não implemente o MVP completo até o desenvolvedor dizer que a PoC acabou.
-
-Ordem dos protótipos (do maior risco para o menor):
-
-1. `agy` via ACP rodando em contêiner Docker no Windows: login, persistência da sessão, cancelamento, se informa tokens.
-2. Login com Google no Electron, pelo navegador do sistema (loopback com PKCE), nunca em webview embutida.
-3. openvscode-server no Windows, exibido em `WebContentsView`. **Critério de aparência:** o tema, a fonte, o tamanho da letra e as configurações copiados do editor do desenvolvedor (`%APPDATA%\Code\User` ou `%APPDATA%\Antigravity\User`, o que existir) aparecem iguais no editor embutido e continuam iguais depois de fechar e reabrir o app, mesmo com a porta aleatória. Registrar se o tema usado existe no Open VSX. Nunca alterar nem apagar nada no VS Code instalado do desenvolvedor: só copiar.
-4. Prisma com o pooler do Supabase (conexão e migrações).
-5. Proxy de saída com allowlist para o contêiner.
+Estamos na fase de **construção do MVP**, seguindo a arquitetura de monólito modular (seção 4) e as Regras `01` a `11`.
 
 ## 3. Stack
 
@@ -101,7 +93,7 @@ Ao terminar:
 - Commits no formato Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`).
 - Nomes de arquivos em `kebab-case`; tipos e componentes em `PascalCase`.
 - Estrutura prevista: `src/modules/<contexto>/{domain,application,infrastructure,presentation}`, `src/shared/` (contratos `ports/`, erros, Redator/auth transversais, banco), `src/lib/`, `src/app/`, `src/components/`, `src/types/`, `docs/`. Não crie outras pastas de topo sem avisar.
-- Comandos de build, teste e lint: ainda não definidos. Quando existirem, serão registrados aqui. Não invente comandos que não estejam no `package.json`.
+- Comandos definidos no `package.json`: `npm run dev`, `npm run build`, `npm run electron:start`, `npm run typecheck`, `npm test`, `npm run test:watch`. Não invente comandos que não estejam no `package.json`.
 
 ## 9. Fora de escopo (não construir)
 

@@ -1,7 +1,8 @@
 "use client";
 
+import { Archive, PanelLeftClose } from "lucide-react";
 import { NavigationIcon } from "@/components/ui/navigation-icon";
-import { MVP_ITEMS, SOON_ITEMS, type DiffDecision, type SoonItem, type ViewId } from "@/types/ui";
+import { SIDEBAR_NAV_ITEMS, SOON_ITEMS, type DiffDecision, type SoonItem, type ViewId } from "@/types/ui";
 
 /* - Tipos - */
 
@@ -32,10 +33,6 @@ export function Sidebar({
   onOpenProjectModal,
   onLogout,
 }: SidebarProps) {
-  const fase2Items = SOON_ITEMS.filter((item) => item.phase === "Fase 2");
-
-  const fase3Items = SOON_ITEMS.filter((item) => item.phase === "Fase 3");
-
   return (
     <aside
       className="sidebar"
@@ -51,13 +48,24 @@ export function Sidebar({
           <span className="brand-name">Negan</span>
         </div>
 
-        <button
-          className="button button-ghost button-small"
-          type="button"
-          onClick={onOpenProjectModal}
-        >
-          Projeto
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            className="button button-ghost button-small"
+            type="button"
+            onClick={onOpenProjectModal}
+          >
+            Projeto
+          </button>
+
+          <button
+            className="button button-ghost button-small"
+            type="button"
+            title="Recolher barra lateral"
+            aria-label="Recolher barra lateral"
+          >
+            <PanelLeftClose size={15} strokeWidth={1.75} />
+          </button>
+        </div>
       </div>
 
       <div className="new-chat-wrapper">
@@ -71,79 +79,87 @@ export function Sidebar({
       </div>
 
       <nav className="sidebar-nav">
-        <div className="navigation-section-label">Principal (MVP)</div>
+        {SIDEBAR_NAV_ITEMS.map((item) => {
+          const isSoon = item.viewId === "soon";
+          const isActive = isSoon
+            ? activeView === "soon" && soonTarget.id === item.id
+            : activeView === item.viewId;
 
-        {MVP_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            className={`navigation-item ${activeView === item.id ? "active" : ""}`}
-            type="button"
-            onClick={() => onSelectView(item.id)}
-          >
-            <span className="navigation-item-left">
-              <NavigationIcon name={item.icon} />
-              <span>{item.label}</span>
-            </span>
+          return (
+            <button
+              key={item.id}
+              className={`navigation-item ${isActive ? "active" : ""} ${isSoon ? "future" : ""}`}
+              type="button"
+              onClick={() => {
+                if (isSoon) {
+                  const found = SOON_ITEMS.find((soonItem) => soonItem.id === item.id) ?? {
+                    id: item.icon,
+                    label: item.label,
+                    phase: item.soonPhase ?? "Fase 2",
+                  };
+                  onSelectSoon(found);
+                } else {
+                  onSelectView(item.viewId as Exclude<ViewId, "soon">);
+                }
+              }}
+            >
+              <span className="navigation-item-left">
+                <NavigationIcon name={item.icon} />
+                <span>{item.label}</span>
+              </span>
 
-            {item.id === "chat" && diffDecision === "pending" && <span className="badge badge-amber">1</span>}
-          </button>
-        ))}
-
-        <div className="navigation-section-label">Fase 2 (Em breve)</div>
-
-        {fase2Items.map((item) => (
-          <button
-            key={item.id}
-            className={`navigation-item future ${activeView === "soon" && soonTarget.id === item.id ? "active" : ""}`}
-            type="button"
-            onClick={() => onSelectSoon(item)}
-          >
-            <span className="navigation-item-left">
-              <NavigationIcon name={item.id} />
-              <span>{item.label}</span>
-            </span>
-
-            {item.id === "subagents" && <span className="badge badge-muted">Em breve</span>}
-          </button>
-        ))}
-
-        <div className="navigation-section-label">Fase 3 (Em breve)</div>
-
-        {fase3Items.map((item) => (
-          <button
-            key={item.id}
-            className={`navigation-item future ${activeView === "soon" && soonTarget.id === item.id ? "active" : ""}`}
-            type="button"
-            onClick={() => onSelectSoon(item)}
-          >
-            <span className="navigation-item-left">
-              <NavigationIcon name={item.id} />
-              <span>{item.label}</span>
-            </span>
-          </button>
-        ))}
+              {item.id === "chat" && diffDecision === "pending" && <span className="badge badge-amber">1</span>}
+              {item.badge && <span className="badge badge-amber">{item.badge}</span>}
+            </button>
+          );
+        })}
 
         <div className="navigation-section-label">Conversas Recentes</div>
 
         <button
-          className={`recent-chat-item ${!isWelcomeChat ? "active" : ""}`}
+          className={`recent-chat-item ${!isWelcomeChat && activeView === "chat" ? "active" : ""}`}
           type="button"
           onClick={() => onSelectRecentChat(false)}
         >
-          <span>Refatorar validação de auth</span>
+          <span className="truncate">Refatorar validação de auth</span>
         </button>
 
         <button
-          className={`recent-chat-item ${isWelcomeChat ? "active" : ""}`}
+          className={`recent-chat-item ${isWelcomeChat && activeView === "chat" ? "active" : ""}`}
           type="button"
           onClick={() => onSelectRecentChat(true)}
         >
-          <span>Nova conversa</span>
+          <span className="truncate">Nova conversa</span>
+          <Archive size={13} strokeWidth={1.75} className="shrink-0 text-[#e58a08]" />
+        </button>
+
+        <button
+          className="recent-chat-item"
+          type="button"
+          onClick={() => onSelectRecentChat(true)}
+        >
+          <span className="truncate">Simples saudação inicial</span>
+        </button>
+
+        <div className="navigation-section-label">Telegram</div>
+
+        <button
+          className="recent-chat-item"
+          type="button"
+          onClick={() => onSelectRecentChat(true)}
+        >
+          <span className="flex items-center gap-2 truncate">
+            <span className="rounded bg-sky-500/15 px-1 py-0.5 text-[10px] font-bold text-sky-400">TG</span>
+            <span className="truncate">[Telegram] Conversa</span>
+          </span>
         </button>
       </nav>
 
       <div className="sidebar-footer">
-        <span>v0.1 · PoC</span>
+        <div className="flex items-center gap-2">
+          <span className="badge badge-amber">v4.0</span>
+          <span>Negan Studio</span>
+        </div>
 
         <button
           className="button button-ghost button-small"

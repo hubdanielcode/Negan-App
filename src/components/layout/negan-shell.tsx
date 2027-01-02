@@ -1,35 +1,54 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { LoginScreen } from "@/components/auth/login-screen";
+import { logoutAction } from "@/modules/auth/presentation/auth-actions";
+import type { ProjectSummaryDto } from "@/modules/execution/presentation/project-schemas";
+import { BrainView } from "@/components/brain/brain-view";
 import { ChatView } from "@/components/chat/chat-view";
 import { HighRiskModal } from "@/components/chat/high-risk-modal";
 import { CodeView } from "@/components/code/code-view";
 import { CodeburnView } from "@/components/codeburn/codeburn-view";
+import { KnowledgeView } from "@/components/knowledge/knowledge-view";
 import { ActivityPanel } from "@/components/layout/activity-panel";
 import { ProjectModal } from "@/components/layout/project-modal";
 import { Sidebar } from "@/components/layout/sidebar";
 import { LogsView } from "@/components/logs/logs-view";
+import { McpServersView } from "@/components/mcp/mcp-servers-view";
+import { PipelineView } from "@/components/pipeline/pipeline-view";
 import { SettingsView } from "@/components/settings/settings-view";
+import { SubAgentsView } from "@/components/subagents/subagents-view";
 import { SoonView } from "@/components/ui/soon-view";
 import { VaultView } from "@/components/vault/vault-view";
 import { SOON_ITEMS, VIEW_TITLES, type DiffDecision, type EditorState, type ExecutionState, type SoonItem, type ViewId } from "@/types/ui";
 
+/* - Tipos - */
+
+interface NeganShellProps {
+  initialAuthenticated?: boolean;
+  googleOAuthEnabled?: boolean;
+}
+
 /* - Casca Principal da Aplicação - */
 
-export function NeganShell() {
+export function NeganShell({
+  initialAuthenticated = false,
+  googleOAuthEnabled = false,
+}: NeganShellProps) {
+  const router = useRouter();
 
   /* - Estado de Navegação e Sessão - */
 
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(initialAuthenticated);
   const [activeView, setActiveView] = useState<ViewId>("chat");
   const [soonTarget, setSoonTarget] = useState<SoonItem>(SOON_ITEMS[0]);
   const [showActivity, setShowActivity] = useState(true);
 
   /* - Estado do Chat e Aprovação - */
 
-  const [isWelcomeChat, setIsWelcomeChat] = useState(false);
-  const [executionState, setExecutionState] = useState<ExecutionState>("awaiting");
+  const [isWelcomeChat, setIsWelcomeChat] = useState(true);
+  const [executionState, setExecutionState] = useState<ExecutionState>("idle");
   const [diffDecision, setDiffDecision] = useState<DiffDecision>("pending");
   const [rejectComment, setRejectComment] = useState("");
   const [submittedRejectComment, setSubmittedRejectComment] = useState("");
@@ -43,6 +62,7 @@ export function NeganShell() {
   const [editorState, setEditorState] = useState<EditorState>("ready");
   const [vaultConnected, setVaultConnected] = useState(true);
   const [showProjectModal, setShowProjectModal] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<ProjectSummaryDto | null>(null);
 
   // Atalho Esc para interromper execução em andamento (RF11).
 
@@ -59,10 +79,20 @@ export function NeganShell() {
   }, [executionState]);
 
   if (!isAuthenticated) {
-    return <LoginScreen onSuccess={() => setIsAuthenticated(true)} />;
+    return (
+      <LoginScreen
+        googleOAuthEnabled={googleOAuthEnabled}
+        onSuccess={() => {
+          setIsAuthenticated(true);
+          router.refresh();
+        }}
+      />
+    );
   }
 
-  const topbarTitle = activeView === "soon" ? soonTarget.label : VIEW_TITLES[activeView];
+  const baseTitle = activeView === "soon" ? soonTarget.label : VIEW_TITLES[activeView];
+  const topbarTitle =
+    activeView === "chat" && selectedProject ? `${baseTitle} · ${selectedProject.name}` : baseTitle;
 
   const handleSendTask = () => {
     const trimmed = composerText.trim();
@@ -99,7 +129,11 @@ export function NeganShell() {
           setIsWelcomeChat(welcome);
         }}
         onOpenProjectModal={() => setShowProjectModal(true)}
-        onLogout={() => setIsAuthenticated(false)}
+        onLogout={async () => {
+          await logoutAction();
+          setIsAuthenticated(false);
+          router.refresh();
+        }}
       />
 
       <main className="main-area">
@@ -143,8 +177,19 @@ export function NeganShell() {
               setSoonTarget(item);
               setActiveView("soon");
             }}
+            onSelectView={setActiveView}
           />
         )}
+
+        {activeView === "subagents" && <SubAgentsView />}
+
+        {activeView === "mcp" && <McpServersView />}
+
+        {activeView === "conhecimento" && <KnowledgeView />}
+
+        {activeView === "pipeline" && <PipelineView />}
+
+        {activeView === "cerebro" && <BrainView />}
 
         {activeView === "codigo" && (
           <CodeView
@@ -192,7 +237,12 @@ export function NeganShell() {
         />
       )}
 
-      {showProjectModal && <ProjectModal onClose={() => setShowProjectModal(false)} />}
+      {showProjectModal && (
+        <ProjectModal
+          onSelectProject={setSelectedProject}
+          onClose={() => setShowProjectModal(false)}
+        />
+      )}
     </div>
   );
 }

@@ -1,19 +1,97 @@
 "use client";
 
 import { useState } from "react";
+import {
+  completeGoogleLoopbackAction,
+  loginWithCredentialsAction,
+} from "@/modules/auth/presentation/auth-actions";
 
 /* - Tipos - */
 
 interface LoginScreenProps {
+  googleOAuthEnabled: boolean;
   onSuccess: () => void;
 }
 
 /* - Tela de Autenticação - */
 
-export function LoginScreen({ onSuccess }: LoginScreenProps) {
+export function LoginScreen({ googleOAuthEnabled, onSuccess }: LoginScreenProps) {
+  const [emailInput, setEmailInput] = useState("");
+  const [passwordInput, setPasswordInput] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [loginError, setLoginError] = useState(false);
 
-  const [passwordInput, setPasswordInput] = useState("");
+  async function handleCredentialsSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (isSubmitting) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    setLoginError(false);
+
+    try {
+      const result = await loginWithCredentialsAction({
+        email: emailInput,
+        password: passwordInput,
+      });
+
+      if (!result.ok) {
+        setLoginError(true);
+        return;
+      }
+
+      onSuccess();
+    } catch {
+      setLoginError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function handleGoogleLogin() {
+    if (!googleOAuthEnabled || isSubmitting) {
+      setLoginError(true);
+      return;
+    }
+
+    setLoginError(false);
+
+    if (window.neganDesktop?.startGoogleOAuth) {
+      setIsSubmitting(true);
+
+      try {
+        const oauthResult = await window.neganDesktop.startGoogleOAuth();
+
+        if (!oauthResult.ok || !oauthResult.code || !oauthResult.codeVerifier || !oauthResult.redirectUri) {
+          setLoginError(true);
+          return;
+        }
+
+        const sessionResult = await completeGoogleLoopbackAction({
+          code: oauthResult.code,
+          codeVerifier: oauthResult.codeVerifier,
+          redirectUri: oauthResult.redirectUri,
+        });
+
+        if (!sessionResult.ok) {
+          setLoginError(true);
+          return;
+        }
+
+        onSuccess();
+      } catch {
+        setLoginError(true);
+      } finally {
+        setIsSubmitting(false);
+      }
+
+      return;
+    }
+
+    window.location.assign("/api/auth/google-start");
+  }
 
   return (
     <section
@@ -46,29 +124,15 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
         <button
           className="button button-primary button-block"
           type="button"
-          onClick={() => {
-            setLoginError(false);
-            onSuccess();
-          }}
+          disabled={isSubmitting}
+          onClick={handleGoogleLogin}
         >
           Entrar com o Google
         </button>
 
         <div className="divider-text">ou entre com email e senha</div>
 
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-
-            if (passwordInput.length < 12) {
-              setLoginError(true);
-              return;
-            }
-
-            setLoginError(false);
-            onSuccess();
-          }}
-        >
+        <form onSubmit={handleCredentialsSubmit}>
           <div className="field">
             <label htmlFor="login-email">Email</label>
 
@@ -76,7 +140,12 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
               id="login-email"
               className="input"
               type="email"
+              autoComplete="email"
               placeholder="voce@exemplo.com"
+              value={emailInput}
+              onChange={(event) => setEmailInput(event.target.value)}
+              disabled={isSubmitting}
+              required
             />
           </div>
 
@@ -87,9 +156,12 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
               id="login-password"
               className="input"
               type="password"
+              autoComplete="current-password"
               placeholder="Mínimo de 12 caracteres"
               value={passwordInput}
               onChange={(event) => setPasswordInput(event.target.value)}
+              disabled={isSubmitting}
+              required
             />
           </div>
 
@@ -97,16 +169,9 @@ export function LoginScreen({ onSuccess }: LoginScreenProps) {
             <button
               className="button button-block"
               type="submit"
+              disabled={isSubmitting}
             >
-              Entrar com email e senha
-            </button>
-
-            <button
-              className="button button-ghost button-small"
-              type="button"
-              onClick={() => setLoginError(true)}
-            >
-              Simular falha de login (AUTH_FAILED)
+              {isSubmitting ? "Entrando..." : "Entrar com email e senha"}
             </button>
           </div>
         </form>

@@ -9,6 +9,11 @@ const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const authConfiguration: NextAuthConfig = {
+  // Necessário porque o shell Electron inicia o Next.js em porta aleatória em 127.0.0.1.
+
+  trustHost: true,
+  basePath: "/api/auth",
+
   session: {
     strategy: "jwt",
     maxAge: 60 * 60 * 24 * 7,

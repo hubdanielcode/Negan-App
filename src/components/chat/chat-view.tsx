@@ -2,7 +2,7 @@
 
 import { ChatComposer } from "@/components/chat/chat-composer";
 import { DiffCard } from "@/components/chat/diff-card";
-import type { DiffDecision, ExecutionState, SoonItem } from "@/types/ui";
+import type { DiffDecision, ExecutionState, SoonItem, ViewId } from "@/types/ui";
 
 /* - Tipos e Sugestões - */
 
@@ -22,12 +22,13 @@ interface ChatViewProps {
   onRequestApproveDiff: () => void;
   onOpenProjectModal: () => void;
   onNavigateSoon: (item: SoonItem) => void;
+  onSelectView?: (view: ViewId) => void;
 }
 
 const QUICK_PROMPTS = [
-  "Adicione validação com Zod na rota de login e crie testes unitários.",
-  "Revise o tratamento de erros do módulo Guard para garantir falha fechada.",
-  "Crie um script de diagnóstico do ambiente local.",
+  "O que você pode fazer?",
+  "Qual o status do sistema?",
+  "Me ajude a organizar meu dia",
 ];
 
 /* - Visualização Principal do Chat - */
@@ -48,6 +49,7 @@ export function ChatView({
   onRequestApproveDiff,
   onOpenProjectModal,
   onNavigateSoon,
+  onSelectView,
 }: ChatViewProps) {
   return (
     <section className="view-container">
@@ -63,7 +65,7 @@ export function ChatView({
 
             <h2>Negan</h2>
 
-            <p>Peça uma tarefa de engenharia. O agente trabalha em uma cópia isolada e nada entra no projeto real sem a sua aprovação no diff.</p>
+            <p>Seu assistente pessoal de IA. Pergunte qualquer coisa, delegue tarefas ou deixe-me executar ações no seu computador.</p>
 
             <div className="prompt-pills">
               {QUICK_PROMPTS.map((prompt) => (
@@ -73,7 +75,7 @@ export function ChatView({
                   type="button"
                   onClick={() => onComposerChange(prompt)}
                 >
-                  {prompt.slice(0, 34)}...
+                  {prompt}
                 </button>
               ))}
             </div>
@@ -145,6 +147,7 @@ export function ChatView({
         onInterrupt={onInterrupt}
         onOpenProjectModal={onOpenProjectModal}
         onNavigateSoon={onNavigateSoon}
+        onSelectView={onSelectView}
       />
     </section>
   );

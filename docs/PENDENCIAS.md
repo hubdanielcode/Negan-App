@@ -21,14 +21,14 @@ Itens apontados na revisão das fases 01, 02 e 03. Os da seção 1 foram aplicad
 - Critério de priorização dos três riscos principais da Fase 01 (hoje "ações indevidas de agentes" aparece com probabilidade Média, enquanto outros riscos Altos ficam de fora). Escrever o critério ou ajustar a lista.
 - RF06 (chave de API) contra "credencial do agente" (sessão Google do `agy`): atualizar o requisito na Fase 02.
 - Rejeitar com comentário e a aplicação por arquivo estão na Fase 03, mas não nos requisitos da Fase 02.
-- Tamanho do MVP: 23 dos 25 RFs são "Essenciais". Decidir se login com Google e email/senha, dois computadores com Supabase e o menu "Em breve" ficam mesmo no MVP.
-- Aprovação "tudo ou nada": registrar como limitação conhecida ou prever aplicação parcial.
-- Arquivos de alto risco no diff (`.vscode/`, scripts do `package.json`, hooks do Git, CI): hoje só são destacados. Decidir se exigem segunda confirmação, já que depois de aprovados rodam fora do contêiner.
+- Tamanho do MVP: **Decidido (01/01/2027)** — mantido o escopo completo do MVP (Google OAuth + email/senha + histórico sincronizado entre os dois PCs no Supabase + menu "Em breve").
+- Aprovação "tudo ou nada": **Decidido (01/01/2027)** — a validação é sempre no final e a aprovação é **tudo ou nada** no MVP.
+- Arquivos de alto risco no diff (`.vscode/`, scripts do `package.json`, hooks do Git, CI): **Decidido (01/01/2027)** — **sempre exigem segunda confirmação explícita** antes de aplicar.
 - Rede do contêiner: hoje "limitar a saída, se possível". Decidir se vira requisito.
 
 ## 4. Depois da PoC (dependem dos resultados dos testes)
 
-- **Contagem de tokens:** se o ACP do `agy` não informar consumo, "saber quanto custou" não se cumpre com o primeiro provedor. Decidir plano B (provedor com chave de API).
+- **Contagem de tokens:** **Validado (01/01/2027)** — o ACP do `agy` devolve o consumo de tokens.
 - **Termos do Google e do Antigravity:** conferir se permitem usar a sessão do `agy` por aplicativo de terceiros, em contêiner.
 - **Editor Host:** roda como o mesmo usuário do Windows do processo principal, então a separação é por convenção, não por fronteira do sistema. Assumir como risco aceito ou reforçar (ambiente limpo no processo filho, segredos fora de arquivos legíveis).
 - **`DATABASE_URL`:** o Prisma ignora RLS. Usar um papel de banco de menor privilégio, guardado no cofre.
@@ -36,10 +36,10 @@ Itens apontados na revisão das fases 01, 02 e 03. Os da seção 1 foram aplicad
 - **RNF11 (100% open source):** conflita com Docker Desktop e Antigravity. Reescrever a regra (componentes embutidos) ou abrir exceção.
 - **RNF01 e RNF09:** metas dependem de medição. p95 com 30 amostras é fraco; usar mais amostras ou mediana e máximo.
 - **RNF06:** timeout de 45 s pode dar falso erro em agente que pensa muito. Avaliar timeout de inatividade. **RN03:** o limite verificado a cada evento não pega agente travado; manter um timer independente.
-- **Supabase:** conexão direta pode exigir IPv6 (conferir no plano atual); migrações talvez precisem passar pelo pooler. Validar Prisma com o pooler.
-- **Google OAuth:** usar o navegador do sistema (loopback com PKCE), não webview embutida.
+- **Supabase:** **Validado (01/01/2027)** — `prisma db push` (Session Pooler porta 5432) e runtime `pg` (Transaction Pooler porta 6543) validados com TLS estrito (`rejectUnauthorized: true` + `src/prisma/prod-ca-2021.crt`) e `rls-lockdown.sql`.
+- **Google OAuth:** **Validado (01/01/2027)** — implementado e validado no Electron via navegador do sistema (loopback `127.0.0.1` + PKCE `S256`).
 - **Cofre:** a sessão do `agy` provavelmente é um conjunto de arquivos. Definir o empacotamento cifrado e conferir limites do Credential Manager do Windows.
 - **Docker no Windows:** medir memória (WSL2, contêiner, editor e Electron juntos) e a velocidade da cópia de trabalho em bind mount.
 - **Banco:** unicidade em `event(execution_id, seq)`; RF25 garantido por índice único parcial ou lock local; `status` como enum e `payload` como `jsonb`.
 - **Histórico:** definir o que se guarda do texto da tarefa e das respostas (pode conter segredos além de credenciais) e como recuperar acesso se Google e senha falharem.
-- **Arquivo modificado durante a execução:** hoje descarta o resultado inteiro. Avaliar recusar só os arquivos em conflito.
+- **Arquivo modificado durante a execução:** **Decidido (01/01/2027)** — se o desenvolvedor editar o projeto real enquanto o agente roda na cópia, o Guard compara contra o estado atual e entrega **um diff único consolidado** para aprovação tudo-ou-nada (nada é aplicado sem aprovação).

@@ -1,5 +1,7 @@
 import { spawn } from "node:child_process";
-import { WebContentsView } from "electron";
+import electron from "electron";
+
+const { WebContentsView } = electron;
 import { allocateRandomLoopbackPort, generateSessionToken, LOOPBACK_HOST } from "./loopback-network.mjs";
 
 /* - Controlador do Editor Host (openvscode-server) - */
@@ -48,10 +50,13 @@ export function createEditorHostController(projectRootDirectory) {
       ? ["--host", LOOPBACK_HOST, "--port", String(port), "--connection-token", token]
       : ["serve-web", "--host", LOOPBACK_HOST, "--port", String(port), "--connection-token", token];
 
-    editorHostProcess = spawn(executable, argumentsList, {
+    const useCmdWrapper = process.platform === "win32" && executable.toLowerCase().endsWith(".cmd");
+    const spawnCommand = useCmdWrapper ? "cmd.exe" : executable;
+    const spawnArgs = useCmdWrapper ? ["/d", "/c", executable, ...argumentsList] : argumentsList;
+
+    editorHostProcess = spawn(spawnCommand, spawnArgs, {
       cwd: projectRootDirectory,
       stdio: "ignore",
-      shell: process.platform === "win32",
 
       // Ambiente mínimo impede que credenciais do processo principal vazem para extensões do editor.
 

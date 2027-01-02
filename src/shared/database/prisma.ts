@@ -1,4 +1,6 @@
 import "server-only";
+import fs from "node:fs";
+import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 import { PrismaClient } from "@/prisma/generated/prisma/client";
@@ -13,6 +15,18 @@ const globalForPrisma = globalThis as unknown as {
   prismaConnectionString: string | undefined;
 };
 
+function resolveSupabaseCaCertificate(): string | undefined {
+  const configuredPath = process.env.DATABASE_SSL_CA_PATH
+    ? path.resolve(process.cwd(), process.env.DATABASE_SSL_CA_PATH)
+    : path.join(process.cwd(), "src", "prisma", "prod-ca-2021.crt");
+
+  if (fs.existsSync(configuredPath)) {
+    return fs.readFileSync(configuredPath, "utf8");
+  }
+
+  return undefined;
+}
+
 function createPrismaClient(connectionString: string | undefined): PrismaClient {
   const isRemoteSupabase =
     typeof connectionString === "string" &&
@@ -20,10 +34,17 @@ function createPrismaClient(connectionString: string | undefined): PrismaClient 
 
   // Exige verificação TLS estrita (Regra 04); nunca usar rejectUnauthorized: false.
 
+  const caCertificate = isRemoteSupabase ? resolveSupabaseCaCertificate() : undefined;
+
   const pool = new Pool({
     connectionString,
     max: 10,
-    ssl: isRemoteSupabase ? { rejectUnauthorized: true } : undefined,
+    ssl: isRemoteSupabase
+      ? {
+          rejectUnauthorized: true,
+          ...(caCertificate ? { ca: caCertificate } : {}),
+        }
+      : undefined,
   });
 
   if (process.env.NODE_ENV !== "production") {

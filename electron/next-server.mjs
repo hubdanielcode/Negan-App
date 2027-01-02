@@ -13,14 +13,19 @@ export async function startLocalNextServer(projectRootDirectory) {
   }
 
   const port = await allocateRandomLoopbackPort();
-  const nextBinary = path.join(projectRootDirectory, "node_modules", ".bin", process.platform === "win32" ? "next.cmd" : "next");
+  const nextCliScript = path.join(projectRootDirectory, "node_modules", "next", "dist", "bin", "next");
 
   const nextSubcommand = process.env.NEGAN_NEXT_MODE === "production" ? "start" : "dev";
 
-  const childProcess = spawn(nextBinary, [nextSubcommand, "-H", LOOPBACK_HOST, "-p", String(port)], {
+  // Executa a CLI do Next.js via binário Node embutido no Electron para evitar shell:true e falhas com espaços no caminho.
+
+  const childProcess = spawn(process.execPath, [nextCliScript, nextSubcommand, "-H", LOOPBACK_HOST, "-p", String(port)], {
     cwd: projectRootDirectory,
     stdio: "inherit",
-    shell: process.platform === "win32",
+    env: {
+      ...process.env,
+      ELECTRON_RUN_AS_NODE: "1",
+    },
   });
 
   const localUrl = `http://${LOOPBACK_HOST}:${port}`;

@@ -30,12 +30,12 @@ export function allocateRandomLoopbackPort() {
   });
 }
 
-export async function waitForHttpReady(targetUrl, timeoutMilliseconds = 30_000) {
+export async function waitForHttpReady(targetUrl, timeoutMilliseconds = 45_000) {
   const deadline = Date.now() + timeoutMilliseconds;
 
   while (Date.now() < deadline) {
     try {
-      const response = await fetch(targetUrl, { signal: AbortSignal.timeout(1500) });
+      const response = await fetch(targetUrl, { signal: AbortSignal.timeout(5000) });
 
       if (response.status < 500) {
         return true;

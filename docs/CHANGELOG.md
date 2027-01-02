@@ -6,6 +6,11 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 01/01/2027 22:04 | `feat` | `ui` | Telas pixel-perfect das referências (`SubAgents`, `MCP`, `Conhecimento`, `Pipeline`, `Cérebro`, `ModelSelector`, `Sidebar` e `ActivityPanel`) | Concluído |
+| 01/01/2027 20:53 | `feat` | `vault,execution` | Etapa B (3/3): `WindowsCredentialVault` (`VaultPort`), `DockerSandboxAdapter` (`SandboxPort`) e `AcpProviderAdapter` (`ProviderPort` com Zod + Redator) (42 testes) | Concluído |
+| 01/01/2027 20:51 | `feat` | `guard` | Etapa B (2/3): `NodeFileAdapter` (`FilePort`) com exclusão de sensíveis, bloqueio de symlinks/traversal e aplicação atômica com rollback (36 testes) | Concluído |
+| 01/01/2027 20:45 | `feat` | `execution,ui` | Etapa B (1/3): `PrismaStorageAdapter` (`StoragePort`), repositório e Server Actions de projetos e ligação do `ProjectModal` ao Supabase (34 testes) | Concluído |
+| 01/01/2027 20:42 | `feat` | `electron,auth,prisma,docs` | Etapa A + C: Google OAuth loopback+PKCE no Electron, `preload.cjs`, TLS CA Supabase (`prod-ca-2021.crt`), `prisma db push` + RLS e transição PoC → MVP em `GEMINI.md` e `docs/PENDENCIAS.md` | Concluído |
 | 01/01/2027 15:19 | `style` | `ui` | Aumento da logo do Negan no login, boas-vindas e sidebar + expressão mais alegre em `negan-logo.webp` | Concluído |
 | 01/01/2027 03:29 | `feat` | `electron,editor` | Opção C: shell `electron@45.8.3` (`127.0.0.1`, `WebContentsView` isolada, preload mínimo) e módulo `src/modules/editor/` (28 testes) | Concluído |
 | 01/01/2027 03:24 | `feat` | `prisma,auth,src` | Opção B (Prisma 7 + RLS + Auth.js v5 JWT + `src/proxy.ts`) e remoção completa de abreviações em `src/` (`rule-11`) | Concluído |
@@ -25,6 +30,19 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-01 22:04 UTC-3] Interface completa baseada nas referências (`feat` · `ui`)
+
+- **O quê:** Implementado o conjunto completo de telas e controles do front-end conforme `public/references/`, mantendo a arquitetura modular (< 500 linhas por arquivo em `src/`).
+- **Quando:** 01/01/2027 às 22:04 (UTC-3).
+- **Como:**
+  - `src/types/ui.ts`, `src/components/layout/sidebar.tsx`, `src/components/layout/activity-panel.tsx`, `src/components/layout/negan-shell.tsx` *(alterados)* — navegação completa na ordem das referências, barra de cotas por provedor no painel de atividade e abertura inicial na tela de boas-vindas do Chat.
+  - `src/components/chat/chat-view.tsx`, `src/components/chat/chat-composer.tsx`, `src/components/chat/model-selector-popover.tsx` *(alterados/criado)* — tela de boas-vindas, toggles de permissões/Telegram/Swarm e popover multi-provider em 2 colunas com busca, contexto e favoritos.
+  - `src/components/subagents/subagents-view.tsx`, `src/components/mcp/mcp-servers-view.tsx` *(criados)* — grid de SubAgents com abas/filtros e lista de servidores MCP com toggles, comandos e variáveis de ambiente.
+  - `src/components/knowledge/knowledge-view.tsx` *(criado)* — hub de Conhecimento com grafo SVG interativo, filtros por tipo, zoom e inspeção de nós.
+  - `src/components/pipeline/pipeline-view.tsx`, `src/components/pipeline/new-pipeline-modal.tsx` *(criados)* — stepper de fases e sprints, detalhes históricos por fase, relatório de métricas e modal `Novo Pipeline`.
+  - `src/components/brain/brain-view.tsx` *(criado)* — abas `Soul`, `User` (perfil atualizado com portfólio e projetos), `Regras`, `Memória`, `Semântica` e `Resumos`.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (13 arquivos / 42 testes passando) e `npm run build` OK.
 
 ### [2027-01-01 15:19 UTC-3] Ajuste de tamanho e expressão da logo (`style` · `ui`)
 

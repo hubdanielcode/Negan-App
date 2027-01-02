@@ -4,7 +4,7 @@
   "private": true,
   "main": "electron/main.mjs",
   "scripts": {
-    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "dev": "next dev --turbopack -H 127.0.0.1 -p 3000",
     "build": "prisma generate && next build",
     "start": "next start -H 127.0.0.1 -p 3000",
     "electron:start": "electron .",

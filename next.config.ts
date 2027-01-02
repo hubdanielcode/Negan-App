@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  webpack(config, { dev }) {
+    // Evita eval-source-map em desenvolvimento para que a CSP estrita (sem unsafe-eval) não bloqueie a hidratação.
+    if (dev) {
+      config.devtool = "source-map";
+    }
+
+    return config;
+  },
   async headers() {
     return [
       {

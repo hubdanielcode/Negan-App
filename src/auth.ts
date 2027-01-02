@@ -7,6 +7,7 @@ import {
   loginCredentialsSchema,
   verifyPasswordConstantTime,
 } from "@/modules/auth";
+import { consumeGoogleLoopbackHandoff } from "@/modules/auth/domain/google-loopback-handoff";
 import { prisma } from "@/shared/database/prisma";
 
 const MAX_FAILED_ATTEMPTS = 5;
@@ -82,6 +83,46 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             where: { id: user.id },
             data: { failedLoginAttempts: 0, lockedUntil: null },
           });
+        }
+
+        return {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+          sessionVersion: user.sessionVersion,
+        };
+      },
+    }),
+
+    Credentials({
+      id: "google-loopback",
+      name: "Google Loopback",
+      credentials: {
+        handoffToken: { label: "Token", type: "text" },
+      },
+
+      async authorize(rawCredentials) {
+        const handoffToken =
+          typeof rawCredentials?.handoffToken === "string" ? rawCredentials.handoffToken : "";
+
+        const userId = await consumeGoogleLoopbackHandoff(handoffToken);
+
+        if (!userId) {
+          return null;
+        }
+
+        const user = await prisma.user.findUnique({
+          where: { id: userId },
+          select: {
+            id: true,
+            email: true,
+            name: true,
+            sessionVersion: true,
+          },
+        });
+
+        if (!user) {
+          return null;
         }
 
         return {

@@ -9,85 +9,55 @@ interface McpServerItem {
   id: string;
   name: string;
   slug: string;
-  command: string;
-  envVars: string[];
+  source: string;
+  description: string;
+  capabilities: string[];
   enabled: boolean;
   indexMode: IndexMode;
 }
 
 const INITIAL_SERVERS: McpServerItem[] = [
   {
-    id: "excalidraw",
-    name: "Excalidraw",
-    slug: "excalidraw",
-    command:
-      "/Applications/Negan.app/Contents/Resources/runtime/node/darwin-arm64/bin/node /Applications/Negan.app/Contents/Resources/mcp-servers-packaged/excalidraw/dist/index.js",
-    envVars: [],
+    id: "figma",
+    name: "Figma MCP",
+    slug: "figma_figma",
+    source: "MCP Server · Antigravity",
+    description:
+      "Inspeção de design, tokens, Code Connect, variáveis e geração de componentes/diagramas no Figma.",
+    capabilities: ["Design Context", "Code Connect", "Variáveis", "Diagramas"],
     enabled: true,
     indexMode: "detailed",
   },
   {
-    id: "elevenlabs",
-    name: "ElevenLabs",
-    slug: "elevenlabs",
-    command:
-      "/Applications/Negan.app/Contents/Resources/runtime/node/darwin-arm64/bin/node /Applications/Negan.app/Contents/Resources/mcp-servers-packaged/elevenlabs/dist/index.js",
-    envVars: ["ELEVENLABS_API_KEY"],
+    id: "gemini-api-docs",
+    name: "Gemini API Docs",
+    slug: "gemini-api_gemini-api-docs",
+    source: "MCP Server · Antigravity",
+    description:
+      "Consulta atualizada à documentação oficial da Gemini API e SDKs (@google/genai, google-genai).",
+    capabilities: ["Documentação", "SDKs", "Modelos", "Live API"],
     enabled: true,
     indexMode: "detailed",
   },
   {
-    id: "google-calendar",
-    name: "Google Calendar",
-    slug: "google-calendar",
-    command:
-      "/Applications/Negan.app/Contents/Resources/runtime/node/darwin-arm64/bin/node /Applications/Negan.app/Contents/Resources/mcp-servers-packaged/google-calendar/dist/index.js",
-    envVars: [
-      "GOOGLE_CLIENT_ID",
-      "GOOGLE_CLIENT_SECRET",
-      "GOOGLE_REFRESH_TOKEN",
-      "GOOGLE_ACCESS_TOKEN",
-    ],
+    id: "supabase",
+    name: "Supabase MCP",
+    slug: "supabase_mcp",
+    source: "MCP Server · Antigravity",
+    description:
+      "Gerenciamento de banco PostgreSQL, migrações, RLS e logs do projeto (uso restrito ao banco no Negan).",
+    capabilities: ["PostgreSQL", "Migrações", "RLS", "Logs"],
     enabled: true,
     indexMode: "detailed",
   },
   {
-    id: "google-gmail",
-    name: "Gmail",
-    slug: "google-gmail",
-    command:
-      "/Applications/Negan.app/Contents/Resources/runtime/node/darwin-arm64/bin/node /Applications/Negan.app/Contents/Resources/mcp-servers-packaged/google-gmail/dist/index.js",
-    envVars: [
-      "GOOGLE_CLIENT_ID",
-      "GOOGLE_CLIENT_SECRET",
-      "GOOGLE_REFRESH_TOKEN",
-      "GOOGLE_ACCESS_TOKEN",
-    ],
-    enabled: true,
-    indexMode: "detailed",
-  },
-  {
-    id: "google-drive",
-    name: "Google Drive",
-    slug: "google-drive",
-    command:
-      "/Applications/Negan.app/Contents/Resources/runtime/node/darwin-arm64/bin/node /Applications/Negan.app/Contents/Resources/mcp-servers-packaged/google-drive/dist/index.js",
-    envVars: [
-      "GOOGLE_CLIENT_ID",
-      "GOOGLE_CLIENT_SECRET",
-      "GOOGLE_REFRESH_TOKEN",
-      "GOOGLE_ACCESS_TOKEN",
-    ],
-    enabled: true,
-    indexMode: "detailed",
-  },
-  {
-    id: "nano-banana",
-    name: "Nano Banana (Imagens)",
-    slug: "nano-banana",
-    command:
-      "/Applications/Negan.app/Contents/Resources/runtime/node/darwin-arm64/bin/node /Applications/Negan.app/Contents/Resources/mcp-servers-packaged/nano-banana/dist/index.js",
-    envVars: ["GOOGLE_GEMINI_API_KEY"],
+    id: "vercel",
+    name: "Vercel MCP",
+    slug: "vercel-plugin_vercel",
+    source: "MCP Server · Antigravity",
+    description:
+      "Deployments, projetos, variáveis de ambiente, logs de runtime, domínios e firewall na Vercel.",
+    capabilities: ["Deployments", "Env Vars", "Runtime Logs", "Firewall"],
     enabled: true,
     indexMode: "detailed",
   },
@@ -173,10 +143,23 @@ export function McpServersView() {
                     <span className="font-mono text-xs text-[#737373]">
                       {server.slug}
                     </span>
+                    <span
+                      className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${
+                        server.enabled
+                          ? "bg-[#14532d]/60 text-[#22c55e]"
+                          : "bg-[#262626] text-[#737373]"
+                      }`}
+                    >
+                      {server.enabled ? "Conectado" : "Desativado"}
+                    </span>
                   </div>
 
-                  <p className="mt-1 break-all font-mono text-xs leading-relaxed text-[#737373]">
-                    {server.command}
+                  <p className="mt-1 font-mono text-xs text-[#737373]">
+                    {server.source}
+                  </p>
+
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#a3a3a3]">
+                    {server.description}
                   </p>
                 </div>
               </div>
@@ -243,15 +226,15 @@ export function McpServersView() {
               </div>
             </div>
 
-            {/* Env var chips */}
-            {server.envVars.length > 0 && (
+            {/* Capability chips */}
+            {server.capabilities.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pl-0 md:pl-[62px]">
-                {server.envVars.map((envVar) => (
+                {server.capabilities.map((capability) => (
                   <span
-                    key={`${server.id}-${envVar}`}
+                    key={`${server.id}-${capability}`}
                     className="rounded-md border border-[#262626] bg-[#1a1a1a] px-2.5 py-0.5 font-mono text-[11px] text-[#a3a3a3]"
                   >
-                    {envVar}
+                    {capability}
                   </span>
                 ))}
               </div>

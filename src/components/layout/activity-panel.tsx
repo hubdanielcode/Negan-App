@@ -31,41 +31,21 @@ export function ActivityPanel({ executionState, onClose }: { executionState: Exe
       </div>
 
       <div className="activity-body">
-        <div className="rounded-lg border border-[#242424] bg-[#141414] p-3 space-y-3">
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-[#e5e5e5]">Semanal</span>
-              <span className="text-[#737373]">72%</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#242424]">
-              <div className="h-full w-[72%] rounded-full bg-[#e58a08]" />
-            </div>
-            <div className="text-[10px] text-[#737373]">renova 22/09, 11:59</div>
+        <div className="rounded-lg border border-[#242424] bg-[#141414] p-3 space-y-2.5">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-[#e5e5e5]">Provedor ativo (ACP)</span>
+            <span className="rounded bg-[#221b12] px-1.5 py-0.5 text-[10px] font-medium text-[#e58a08]">agy</span>
           </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-[#e5e5e5]">Fable semanal</span>
-              <span className="text-[#737373]">44%</span>
+          <div className="text-[11px] text-[#a3a3a3]">Antigravity · Contêiner Docker isolado</div>
+          <div className="border-t border-[#242424] pt-2 text-[11px] text-[#737373] space-y-1">
+            <div className="flex justify-between">
+              <span>Guard</span>
+              <span className="text-[#4ade80]">Falha fechada</span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#242424]">
-              <div className="h-full w-[44%] rounded-full bg-[#e58a08]" />
+            <div className="flex justify-between">
+              <span>Redator</span>
+              <span className="text-[#4ade80]">Ativo</span>
             </div>
-            <div className="text-[10px] text-[#737373]">renova 22/09, 11:59</div>
-          </div>
-
-          <div className="border-t border-[#242424] pt-2.5 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold tracking-wide text-[#e5e5e5]">
-                CODEX <span className="font-normal text-[#737373]">prolite</span>
-              </span>
-              <span className="text-[#737373]">61%</span>
-            </div>
-            <div className="text-[10.5px] text-[#a3a3a3]">Semanal</div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#242424]">
-              <div className="h-full w-[61%] rounded-full bg-[#e58a08]" />
-            </div>
-            <div className="text-[10px] text-[#737373]">renova 21/09, 12:19</div>
           </div>
         </div>
 

@@ -132,33 +132,12 @@ export function Sidebar({
           <span className="truncate">Nova conversa</span>
           <Archive size={13} strokeWidth={1.75} className="shrink-0 text-[#e58a08]" />
         </button>
-
-        <button
-          className="recent-chat-item"
-          type="button"
-          onClick={() => onSelectRecentChat(true)}
-        >
-          <span className="truncate">Simples saudação inicial</span>
-        </button>
-
-        <div className="navigation-section-label">Telegram</div>
-
-        <button
-          className="recent-chat-item"
-          type="button"
-          onClick={() => onSelectRecentChat(true)}
-        >
-          <span className="flex items-center gap-2 truncate">
-            <span className="rounded bg-sky-500/15 px-1 py-0.5 text-[10px] font-bold text-sky-400">TG</span>
-            <span className="truncate">[Telegram] Conversa</span>
-          </span>
-        </button>
       </nav>
 
       <div className="sidebar-footer">
         <div className="flex items-center gap-2">
-          <span className="badge badge-amber">v4.0</span>
-          <span>Negan Studio</span>
+          <span className="badge badge-amber">v0.1</span>
+          <span>Negan MVP</span>
         </div>
 
         <button

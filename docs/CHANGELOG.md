@@ -6,6 +6,7 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 01/01/2027 22:14 | `feat` | `ui` | Substituição dos dados das referências pelos dados reais do Negan (`SkillsView`, `SubAgents`, `MCP`, `Conhecimento`, `Pipeline` e `ModelSelector`) | Concluído |
 | 01/01/2027 22:04 | `feat` | `ui` | Telas pixel-perfect das referências (`SubAgents`, `MCP`, `Conhecimento`, `Pipeline`, `Cérebro`, `ModelSelector`, `Sidebar` e `ActivityPanel`) | Concluído |
 | 01/01/2027 20:53 | `feat` | `vault,execution` | Etapa B (3/3): `WindowsCredentialVault` (`VaultPort`), `DockerSandboxAdapter` (`SandboxPort`) e `AcpProviderAdapter` (`ProviderPort` com Zod + Redator) (42 testes) | Concluído |
 | 01/01/2027 20:51 | `feat` | `guard` | Etapa B (2/3): `NodeFileAdapter` (`FilePort`) com exclusão de sensíveis, bloqueio de symlinks/traversal e aplicação atômica com rollback (36 testes) | Concluído |
@@ -30,6 +31,17 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-01 22:14 UTC-3] Alinhamento das views aos dados reais do Negan (`feat` · `ui`)
+
+- **O quê:** Removidos os dados fictícios herdados das referências e populadas as telas com os agentes, skills, MCPs, documentos, ADRs e provedores reais do Negan (mantendo `brain-view.tsx` intacto).
+- **Quando:** 01/01/2027 às 22:14 (UTC-3).
+- **Como:**
+  - `src/components/skills/skills-view.tsx` *(criado)* e `src/types/ui.ts`, `src/components/layout/negan-shell.tsx` *(alterados)* — tela `Skills` listando as 8 skills de `.agents/skills/`.
+  - `src/components/subagents/subagents-view.tsx`, `src/components/mcp/mcp-servers-view.tsx` *(alterados)* — 8 subagentes disponíveis no ambiente e 4 servidores MCP reais (`figma_figma`, `gemini-api_gemini-api-docs`, `supabase_mcp`, `vercel-plugin_vercel`).
+  - `src/components/knowledge/knowledge-view.tsx`, `src/components/pipeline/pipeline-view.tsx`, `src/components/pipeline/new-pipeline-modal.tsx` *(alterados)* — grafo com módulos, ADRs e regras do Negan; pipeline `Negan MVP` (`1 Req` → `11 Apply`, badge `agy`).
+  - `src/components/chat/model-selector-popover.tsx`, `src/components/chat/chat-composer.tsx`, `src/components/layout/sidebar.tsx`, `src/components/layout/activity-panel.tsx` *(alterados)* — provedor `Antigravity (agy)` + `Gemini`, chips de `Guard ativo` e `Skills`, e painel de atividade com estado do Guard/Redator.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (13 arquivos / 42 testes passando).
 
 ### [2027-01-01 22:04 UTC-3] Interface completa baseada nas referências (`feat` · `ui`)
 

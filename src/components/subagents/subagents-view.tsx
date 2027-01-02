@@ -17,7 +17,7 @@ type AgentCategory = "workflow" | "library";
 interface SubAgentItem {
   id: string;
   name: string;
-  provider: string;
+  badge: string;
   model: string;
   description: string;
   tools: string[];
@@ -29,78 +29,106 @@ interface SubAgentItem {
 
 const INITIAL_AGENTS: SubAgentItem[] = [
   {
-    id: "arch-mapper",
-    name: "Architecture Mapper",
-    provider: "Anthropic",
-    model: "claude-opus-4-8",
+    id: "code-reviewer",
+    name: "Code Reviewer",
+    badge: "Negan",
+    model: "antigravity-acp",
     description:
-      "Fase 1 do pipeline architecture-review: zoom-out de uma codebase. Mapeia modules top-level, fluxos, vocabulario de dominio e hotspots. Produz MD + JSON.",
-    tools: ["Read", "Glob", "Grep", "Bash", "Write", "+1"],
-    effort: "max",
+      "Revisor independente (somente leitura) que audita alterações em src/ contra as Regras 01–11 e o GEMINI.md antes de concluir ou commitar.",
+    tools: ["Read", "Grep", "Glob"],
+    effort: "high",
     thinking: "enabled",
     category: "workflow",
     enabled: true,
   },
   {
-    id: "arch-triage",
-    name: "Architecture Target Triage",
-    provider: "Anthropic",
-    model: "claude-opus-4-8",
+    id: "tester",
+    name: "Tester",
+    badge: "Negan",
+    model: "antigravity-acp",
     description:
-      "Fase 2 do pipeline architecture-review: le o Map e propoe candidatos numerados de aprofundamento. Recomenda 1 e aguarda escolha do usuario.",
-    tools: ["Read", "Glob", "Grep", "Bash", "Write", "+1"],
-    effort: "max",
+      "Escreve e valida testes unitários determinísticos com Vitest para Guard, Redator, limites, custo, schemas Zod e helpers.",
+    tools: ["Read", "Write", "Bash"],
+    effort: "high",
     thinking: "enabled",
     category: "workflow",
     enabled: true,
   },
   {
-    id: "arch-diagnostician",
-    name: "Architecture Diagnostician",
-    provider: "Anthropic",
-    model: "claude-opus-4-8",
+    id: "commiter",
+    name: "Commiter",
+    badge: "Negan",
+    model: "antigravity-acp",
     description:
-      "Fase 3 do pipeline architecture-review: recebe candidato escolhido e prova a friccao com evidencias do codigo. Identifica causa raiz arquitetural, classifica dependencias.",
-    tools: ["Read", "Glob", "Grep", "Bash", "Write", "+1"],
-    effort: "max",
+      "Analisa alterações em stage, verifica segredos e gera mensagens no padrão Conventional Commits após confirmação.",
+    tools: ["Read", "Bash"],
+    effort: "medium",
     thinking: "enabled",
     category: "workflow",
     enabled: true,
   },
   {
-    id: "arch-interviewer",
-    name: "Architecture Decision Interviewer",
-    provider: "Anthropic",
-    model: "claude-opus-4-8",
+    id: "research",
+    name: "Research",
+    badge: "Negan",
+    model: "antigravity-acp",
     description:
-      "Fase 4 do pipeline architecture-review: entrevista pergunta-a-pergunta. Cada decisao fechada vira append em decisions.md. Sugere fechar quando cobriu o essencial.",
-    tools: ["Read", "Glob", "Grep", "Bash", "Write", "+1"],
-    effort: "max",
-    thinking: "enabled",
-    category: "workflow",
-    enabled: true,
-  },
-  {
-    id: "researcher",
-    name: "Researcher",
-    provider: "Anthropic",
-    model: "claude-opus-4-8",
-    description: "Pesquisa web, analise de documentos, sintese de informacao",
-    tools: [],
-    effort: "max",
+      "Subagente somente leitura para explorar o monólito modular, ADRs e documentação técnica sem poluir o contexto principal.",
+    tools: ["Read", "Grep", "Glob"],
+    effort: "medium",
     thinking: "adaptive",
     category: "library",
     enabled: true,
   },
   {
-    id: "writer",
-    name: "Writer",
-    provider: "Anthropic",
-    model: "claude-opus-4-8",
-    description: "Redacao, emails, documentos, conteudo",
-    tools: ["Read"],
-    effort: "max",
+    id: "browser",
+    name: "Browser",
+    badge: "Antigravity",
+    model: "antigravity-acp",
+    description:
+      "Automação via Chrome DevTools para testar fluxos visuais, rotas locais e aplicações web renderizadas no navegador.",
+    tools: ["Navigate", "Click", "Inspect"],
+    effort: "medium",
+    thinking: "adaptive",
+    category: "library",
+    enabled: true,
+  },
+  {
+    id: "ai-architect",
+    name: "AI Architect",
+    badge: "Vercel",
+    model: "gemini-hydrogen",
+    description:
+      "Especialista em arquitetura de aplicações de IA, padrões de agentes, fluxos duráveis e integração com servidores MCP.",
+    tools: ["Read", "SearchDocs"],
+    effort: "high",
     thinking: "enabled",
+    category: "library",
+    enabled: true,
+  },
+  {
+    id: "deployment-expert",
+    name: "Deployment Expert",
+    badge: "Vercel",
+    model: "gemini-hydrogen",
+    description:
+      "Especialista em pipelines de deploy, variáveis de ambiente, preview URLs, promoções e rollbacks na Vercel.",
+    tools: ["Read", "CLI"],
+    effort: "medium",
+    thinking: "adaptive",
+    category: "library",
+    enabled: true,
+  },
+  {
+    id: "performance-optimizer",
+    name: "Performance Optimizer",
+    badge: "Vercel",
+    model: "gemini-hydrogen",
+    description:
+      "Otimização de Core Web Vitals, estratégias de renderização, cache, bundle size e carregamento em Next.js.",
+    tools: ["Read", "Profile"],
+    effort: "medium",
+    thinking: "adaptive",
     category: "library",
     enabled: true,
   },
@@ -108,18 +136,29 @@ const INITIAL_AGENTS: SubAgentItem[] = [
 
 type TabKey = "all" | "workflow" | "library";
 
-const TABS: { key: TabKey; label: string; count: number }[] = [
-  { key: "all", label: "Todos", count: 129 },
-  { key: "workflow", label: "Workflow", count: 68 },
-  { key: "library", label: "Biblioteca", count: 61 },
-];
-
 export function SubAgentsView() {
   const [agents, setAgents] = useState<SubAgentItem[]>(INITIAL_AGENTS);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedModel, setSelectedModel] = useState("all");
   const [activeTab, setActiveTab] = useState<TabKey>("all");
   const [isSyncing, setIsSyncing] = useState(false);
+
+  const tabs = useMemo(
+    () => [
+      { key: "all" as TabKey, label: "Todos", count: agents.length },
+      {
+        key: "workflow" as TabKey,
+        label: "Workflow",
+        count: agents.filter((agent) => agent.category === "workflow").length,
+      },
+      {
+        key: "library" as TabKey,
+        label: "Biblioteca",
+        count: agents.filter((agent) => agent.category === "library").length,
+      },
+    ],
+    [agents]
+  );
 
   const availableModels = useMemo(() => {
     const unique = Array.from(new Set(agents.map((agent) => agent.model)));
@@ -235,7 +274,7 @@ export function SubAgentsView() {
 
         {/* Tabs */}
         <div className="mt-5 flex items-center gap-6 border-b border-[#242424]">
-          {TABS.map((tab) => {
+          {tabs.map((tab) => {
             const isActive = activeTab === tab.key;
             return (
               <button
@@ -290,7 +329,7 @@ export function SubAgentsView() {
                           {agent.name}
                         </h2>
                         <span className="rounded-md bg-[#d97706] px-2 py-0.5 text-[11px] font-semibold leading-tight text-white">
-                          {agent.provider}
+                          {agent.badge}
                         </span>
                       </div>
                       <p className="mt-0.5 font-mono text-xs text-[#737373]">

@@ -33,34 +33,38 @@ export interface NewPipelineModalProps {
 
 const PIPELINE_OPTIONS: PipelineOption[] = [
   {
-    id: "development-pipeline",
-    title: "Development Pipeline",
-    description: "Discovery, PRD, SPEC e implementação de produto.",
+    id: "container-acp-task",
+    title: "Tarefa no Contêiner (ACP)",
+    description:
+      "Executa o agente agy em cópia isolada no Docker com revisão de diff no Guard.",
     icon: "branch",
   },
   {
-    id: "development-2",
-    title: "Development 2.0",
-    description: "Inclui Open Design antes das decisões técnicas.",
+    id: "fullstack-mvp-feature",
+    title: "Feature Fullstack (MVP)",
+    description:
+      "Schema Prisma, RLS, Zod, Server Action, UI e testes unitários no Vitest.",
     icon: "fork",
   },
   {
-    id: "security-audit",
-    title: "Security Audit",
-    description: "Auditoria multi-agente de segurança e qualidade.",
+    id: "security-audit-rules",
+    title: "Auditoria de Segurança (Regras 01–11)",
+    description:
+      "Verifica isolamento, Guard em falha fechada, Redator, Vault e limite de 500 linhas.",
     icon: "shield",
   },
   {
-    id: "feature-pipeline",
-    title: "Feature Pipeline",
-    description: "Adicionar uma feature a um projeto/repositório existente.",
+    id: "vitest-test-suite",
+    title: "Suíte de Testes (Vitest)",
+    description:
+      "Gera e valida testes determinísticos para Guard, limites, custos e schemas.",
     icon: "code",
   },
   {
-    id: "architecture-review",
-    title: "Architecture Review",
+    id: "modular-refactoring",
+    title: "Refatoração Modular",
     description:
-      "Mapeia arquitetura, escolhe alvo, fecha decisões e gera SPEC implementável.",
+      "Extrai módulos para domain/application/infrastructure respeitando Portas e Adaptadores.",
     icon: "network",
   },
 ];
@@ -90,8 +94,8 @@ export function NewPipelineModal({
 }: NewPipelineModalProps) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedType, setSelectedType] = useState<string>("");
-  const [pipelineName, setPipelineName] = useState<string>("Smith2");
-  const [repoPath, setRepoPath] = useState<string>("/Users/dev/agent-smith");
+  const [pipelineName, setPipelineName] = useState<string>("Negan MVP");
+  const [repoPath, setRepoPath] = useState<string>("C:\\Users\\...\\Negan");
 
   if (!isOpen) return null;
 
@@ -115,8 +119,8 @@ export function NewPipelineModal({
     }
     onCreatePipeline?.({
       type: selectedType,
-      name: pipelineName.trim() || "Novo Pipeline",
-      repoPath: repoPath.trim() || "/Users/dev/projeto",
+      name: pipelineName.trim() || "Nova Execução",
+      repoPath: repoPath.trim() || "C:\\Users\\...\\Negan",
     });
     onClose();
   }
@@ -223,7 +227,7 @@ export function NewPipelineModal({
                   type="text"
                   value={pipelineName}
                   onChange={(e) => setPipelineName(e.target.value)}
-                  placeholder="Ex.: Smith2"
+                  placeholder="Ex.: Negan MVP"
                   className="w-full px-3.5 py-2.5 rounded-lg bg-[#181818] border border-[#2e2e2e] text-sm text-white placeholder-[#555] focus:outline-none focus:border-[#e58a08]"
                 />
               </div>
@@ -237,7 +241,7 @@ export function NewPipelineModal({
                     type="text"
                     value={repoPath}
                     onChange={(e) => setRepoPath(e.target.value)}
-                    placeholder="/Users/dev/meu-projeto"
+                    placeholder="C:\Users\...\Negan"
                     className="w-full pl-9 pr-3.5 py-2.5 rounded-lg bg-[#181818] border border-[#2e2e2e] text-sm font-mono text-white placeholder-[#555] focus:outline-none focus:border-[#e58a08]"
                   />
                 </div>

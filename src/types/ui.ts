@@ -5,6 +5,7 @@ import type { NavigationIconName } from "@/components/ui/navigation-icon";
 export type ViewId =
   | "chat"
   | "subagents"
+  | "skills"
   | "mcp"
   | "conhecimento"
   | "pipeline"
@@ -42,9 +43,9 @@ export interface NavItem {
 export const SIDEBAR_NAV_ITEMS: NavItem[] = [
   { id: "chat", viewId: "chat", icon: "chat", label: "Chat" },
   { id: "subagents", viewId: "subagents", icon: "subagents", label: "SubAgents" },
-  { id: "skills", viewId: "soon", icon: "skills", label: "Skills", soonPhase: "Fase 2" },
+  { id: "skills", viewId: "skills", icon: "skills", label: "Skills" },
   { id: "mcp", viewId: "mcp", icon: "mcp", label: "MCP Servers" },
-  { id: "scheduler", viewId: "soon", icon: "scheduler", label: "Scheduler", badge: "446", soonPhase: "Fase 2" },
+  { id: "scheduler", viewId: "soon", icon: "scheduler", label: "Scheduler", soonPhase: "Fase 2" },
   { id: "canais", viewId: "soon", icon: "canais", label: "Canais", soonPhase: "Fase 2" },
   { id: "conhecimento", viewId: "conhecimento", icon: "conhecimento", label: "Conhecimento" },
   { id: "pipeline", viewId: "pipeline", icon: "pipeline", label: "Pipeline" },
@@ -70,6 +71,7 @@ export const SOON_ITEMS: SoonItem[] = [
 export const VIEW_TITLES: Record<Exclude<ViewId, "soon">, string> = {
   chat: "Chat",
   subagents: "SubAgents",
+  skills: "Skills",
   mcp: "MCP Servers",
   conhecimento: "Conhecimento",
   pipeline: "Pipeline",

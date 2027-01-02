@@ -22,14 +22,14 @@ import {
 } from "lucide-react";
 import { NewPipelineModal, type NewPipelinePayload } from "./new-pipeline-modal";
 
-type PipelineTab = "chat" | "sprints" | "metrics";
+type PipelineTab = "chat" | "executions" | "metrics";
 type StageMode = "AUTO" | "CONVERSA" | "LOOP";
 
 interface PipelineStage {
   number: number;
   shortName: string;
   fullName: string;
-  group: "REVIEW" | "EVIDENCE" | "DECISION" | "SPEC" | "EXECUTION";
+  group: "ESCOPO" | "ISOLAMENTO" | "EXECUÇÃO" | "VALIDAÇÃO" | "APLICAR";
   mode: StageMode;
   cost: number;
   duration: string;
@@ -37,7 +37,7 @@ interface PipelineStage {
   barColor: string;
 }
 
-interface SprintItem {
+interface ExecutionItem {
   id: string;
   title: string;
   tasks: string;
@@ -55,34 +55,32 @@ interface ChatLogItem {
 }
 
 const STAGES: PipelineStage[] = [
-  { number: 1, shortName: "Map", fullName: "Mapeamento", group: "REVIEW", mode: "AUTO", cost: 1.234, duration: "6m 12s", model: "opus", barColor: "bg-[#6366f1]" },
-  { number: 2, shortName: "Target", fullName: "Triagem", group: "REVIEW", mode: "CONVERSA", cost: 1.514, duration: "8m 40s", model: "opus", barColor: "bg-[#8b5cf6]" },
-  { number: 3, shortName: "Diag", fullName: "Diagnóstico", group: "EVIDENCE", mode: "AUTO", cost: 0.81, duration: "4m 18s", model: "opus", barColor: "bg-[#a78bfa]" },
-  { number: 4, shortName: "Decide", fullName: "Entrevista", group: "DECISION", mode: "CONVERSA", cost: 1.235, duration: "7m 05s", model: "opus", barColor: "bg-[#7c3aed]" },
-  { number: 5, shortName: "Spec", fullName: "Spec Generator", group: "SPEC", mode: "AUTO", cost: 0.834, duration: "5m 22s", model: "opus", barColor: "bg-[#38bdf8]" },
-  { number: 6, shortName: "Val", fullName: "Spec Validator", group: "SPEC", mode: "CONVERSA", cost: 1.314, duration: "9m 11s", model: "opus", barColor: "bg-[#4ade80]" },
-  { number: 7, shortName: "Enrich", fullName: "Spec Enricher", group: "SPEC", mode: "CONVERSA", cost: 7.392, duration: "16m 47s", model: "opus", barColor: "bg-[#22c55e]" },
-  { number: 8, shortName: "Plan", fullName: "Planner", group: "SPEC", mode: "AUTO", cost: 0.767, duration: "4m 55s", model: "opus", barColor: "bg-[#f59e0b]" },
-  { number: 9, shortName: "SVal", fullName: "Sprint Validator", group: "SPEC", mode: "CONVERSA", cost: 4.475, duration: "14m 30s", model: "opus", barColor: "bg-[#d97706]" },
-  { number: 10, shortName: "Code", fullName: "Coder", group: "EXECUTION", mode: "LOOP", cost: 21.394, duration: "1h 08m", model: "opus", barColor: "bg-[#f97316]" },
-  { number: 11, shortName: "Eval", fullName: "Evaluator", group: "EXECUTION", mode: "LOOP", cost: 0.141, duration: "3m 12s", model: "zai", barColor: "bg-[#3b82f6]" },
+  { number: 1, shortName: "Req", fullName: "Requisitos RF01–RF27", group: "ESCOPO", mode: "CONVERSA", cost: 0.012, duration: "18s", model: "agy", barColor: "bg-[#6366f1]" },
+  { number: 2, shortName: "Plan", fullName: "Planejamento", group: "ESCOPO", mode: "CONVERSA", cost: 0.018, duration: "24s", model: "agy", barColor: "bg-[#8b5cf6]" },
+  { number: 3, shortName: "Copy", fullName: "Cópia de Trabalho", group: "ISOLAMENTO", mode: "AUTO", cost: 0.004, duration: "6s", model: "agy", barColor: "bg-[#a78bfa]" },
+  { number: 4, shortName: "Vault", fullName: "Credenciais", group: "ISOLAMENTO", mode: "AUTO", cost: 0.002, duration: "3s", model: "agy", barColor: "bg-[#7c3aed]" },
+  { number: 5, shortName: "Docker", fullName: "Contêiner Endurecido", group: "ISOLAMENTO", mode: "AUTO", cost: 0.006, duration: "14s", model: "agy", barColor: "bg-[#38bdf8]" },
+  { number: 6, shortName: "ACP", fullName: "Adaptador agy", group: "EXECUÇÃO", mode: "LOOP", cost: 0.074, duration: "1m 42s", model: "agy", barColor: "bg-[#f97316]" },
+  { number: 7, shortName: "Redact", fullName: "Redator", group: "EXECUÇÃO", mode: "AUTO", cost: 0.005, duration: "5s", model: "agy", barColor: "bg-[#4ade80]" },
+  { number: 8, shortName: "Diff", fullName: "Geração de Diff", group: "EXECUÇÃO", mode: "AUTO", cost: 0.011, duration: "12s", model: "agy", barColor: "bg-[#22c55e]" },
+  { number: 9, shortName: "Guard", fullName: "Validação Falha Fechada", group: "VALIDAÇÃO", mode: "AUTO", cost: 0.014, duration: "16s", model: "agy", barColor: "bg-[#f59e0b]" },
+  { number: 10, shortName: "Review", fullName: "Code Review / Vitest", group: "VALIDAÇÃO", mode: "LOOP", cost: 0.029, duration: "48s", model: "agy", barColor: "bg-[#3b82f6]" },
+  { number: 11, shortName: "Apply", fullName: "Aplicação Atômica", group: "APLICAR", mode: "CONVERSA", cost: 0.009, duration: "10s", model: "agy", barColor: "bg-[#10b981]" },
 ];
 
-const SPRINTS: SprintItem[] = [
-  { id: "S1", title: "Fundação de Domínio e Contratos", tasks: "6/6 tarefas", duration: "12m 10s", cost: "$2.840", status: "concluído" },
-  { id: "S2", title: "Camada de Portas e Adaptadores", tasks: "5/5 tarefas", duration: "15m 42s", cost: "$3.610", status: "concluído" },
-  { id: "S3", title: "Guard e Isolamento de Caminhos", tasks: "7/7 tarefas", duration: "18m 05s", cost: "$4.120", status: "concluído" },
-  { id: "S4", title: "Motor ACP e Sandbox Docker", tasks: "4/4 tarefas", duration: "14m 28s", cost: "$3.190", status: "concluído" },
-  { id: "S5", title: "Integração de Diff e Aprovação", tasks: "6/6 tarefas", duration: "11m 50s", cost: "$2.950", status: "concluído" },
-  { id: "S6", title: "Métricas, Logs e Redator", tasks: "5/5 tarefas", duration: "10m 15s", cost: "$2.480", status: "concluído" },
-  { id: "S7", title: "Validação Final e Testes Unitários", tasks: "8/8 tarefas", duration: "13m 30s", cost: "$2.204", status: "concluído" },
+const EXECUTIONS: ExecutionItem[] = [
+  { id: "E1", title: "Etapa A · Fundação, Auth.js e Prisma", tasks: "6/6 tarefas", duration: "42s", cost: "$0.032", status: "concluído" },
+  { id: "E2", title: "Etapa B1 · Portas, Limites e Redator", tasks: "8/8 tarefas", duration: "48s", cost: "$0.036", status: "concluído" },
+  { id: "E3", title: "Etapa B2 · Guard em Falha Fechada", tasks: "9/9 tarefas", duration: "54s", cost: "$0.041", status: "concluído" },
+  { id: "E4", title: "Etapa B3 · Contêiner Docker e ACP", tasks: "7/7 tarefas", duration: "1m 02s", cost: "$0.044", status: "concluído" },
+  { id: "E5", title: "UI · Revisão de Diff e Métricas", tasks: "12/12 tarefas", duration: "52s", cost: "$0.031", status: "concluído" },
 ];
 
 const INITIAL_CHAT_LOGS: ChatLogItem[] = [
-  { id: "c1", role: "system", phase: "Fase 1 · Map", time: "14:02", content: "Mapeamento estrutural concluído em /Users/.../agent-smith. 42 módulos indexados." },
-  { id: "c2", role: "agent", phase: "Fase 7 · Enrich", time: "14:48", content: "SPEC enriquecida com contratos de borda, tratamento de erro { code, cause, action } e critérios de aceite." },
-  { id: "c3", role: "agent", phase: "Fase 10 · Coder", time: "16:04", content: "7 sprints executados em loop controlado. Todos os diffs aprovados no Guard sem violações." },
-  { id: "c4", role: "system", phase: "Fase 11 · Eval", time: "16:31", content: "Avaliação final concluída: 23/23 fases aprovadas (100% Pass Rate)." },
+  { id: "c1", role: "system", phase: "Etapa 3 · Copy", time: "14:02", content: "Cópia de trabalho isolada criada em área temporária. Arquivos .env, *.pem e *.key excluídos." },
+  { id: "c2", role: "agent", phase: "Etapa 6 · ACP", time: "14:03", content: "Agente agy executado em contêiner não-root (--cap-drop=ALL, raiz somente leitura) via adaptador ACP." },
+  { id: "c3", role: "system", phase: "Etapa 9 · Guard", time: "14:05", content: "Guard validou todos os caminhos sem links simbólicos ou path traversal. 0 violações registradas." },
+  { id: "c4", role: "system", phase: "Etapa 10 · Review", time: "14:06", content: "Suíte Vitest concluída: 42/42 testes aprovados (100% Pass Rate). Pronto para aplicação atômica." },
 ];
 
 const MODE_BADGE_STYLES: Record<StageMode, string> = {
@@ -100,17 +98,17 @@ const STAGE_LEGEND = [
 ];
 
 const KPI_CARDS = [
-  { label: "CUSTO TOTAL", value: "$41.111", sub: "Cloud: $40.969 / Z.ai: $0.141", icon: DollarSign, highlight: false },
-  { label: "DURAÇÃO TOTAL", value: "2h 29min", sub: "", icon: Clock, highlight: false },
-  { label: "TOTAL ROUNDS", value: "14", sub: "14 execuções de loop", icon: RefreshCw, highlight: false },
-  { label: "PASS RATE", value: "100%", sub: "23/23 fases", icon: TrendingUp, highlight: true },
-  { label: "TOTAL TOKENS", value: "29.40M", sub: "In: 28.87M / Out: 528.5K", icon: Cpu, highlight: false },
-  { label: "API REQUESTS", value: "546", sub: "799 tool uses", icon: Activity, highlight: false },
+  { label: "CUSTO TOTAL", value: "$0.184", sub: "agy via ACP / Contêiner local", icon: DollarSign, highlight: false },
+  { label: "DURAÇÃO TOTAL", value: "4m 18s", sub: "11 etapas isoladas", icon: Clock, highlight: false },
+  { label: "VIOLAÇÕES GUARD", value: "0", sub: "Falha fechada ativa", icon: RefreshCw, highlight: true },
+  { label: "PASS RATE", value: "100%", sub: "42/42 testes", icon: TrendingUp, highlight: true },
+  { label: "TOTAL TOKENS", value: "148.2K", sub: "In: 118.4K / Out: 29.8K", icon: Cpu, highlight: false },
+  { label: "EVENTOS ACP", value: "38", sub: "Redator: 100% filtrado", icon: Activity, highlight: false },
 ];
 
 const PIPELINE_TABS: { id: PipelineTab; label: string; icon: typeof MessageSquare }[] = [
   { id: "chat", label: "Chat", icon: MessageSquare },
-  { id: "sprints", label: "Sprints", icon: GitBranch },
+  { id: "executions", label: "Execuções", icon: GitBranch },
   { id: "metrics", label: "Métricas", icon: BarChart3 },
 ];
 
@@ -118,8 +116,8 @@ export function PipelineView() {
   const [activeTab, setActiveTab] = useState<PipelineTab>("metrics");
   const [selectedStageNum, setSelectedStageNum] = useState<number | null>(null);
   const [isNewModalOpen, setIsNewModalOpen] = useState(false);
-  const [pipelineName, setPipelineName] = useState("Smith2");
-  const [repoPath, setRepoPath] = useState("/Users/macbook2015/Desktop/agent-smith-...");
+  const [pipelineName, setPipelineName] = useState("Negan MVP");
+  const [repoPath, setRepoPath] = useState("C:\\Users\\...\\Negan");
   const [chatInput, setChatInput] = useState("");
   const [chatMessages, setChatMessages] = useState<ChatLogItem[]>(INITIAL_CHAT_LOGS);
 
@@ -158,11 +156,11 @@ export function PipelineView() {
         <div className="min-w-[820px]">
           {/* Group labels */}
           <div className="grid grid-cols-11 text-[10px] font-semibold tracking-wider uppercase text-[#666666] mb-1.5">
-            <div className="col-span-2 text-center">REVIEW</div>
-            <div className="col-span-1 text-center">EVIDENCE</div>
-            <div className="col-span-1 text-center">DECISION</div>
-            <div className="col-span-5 text-center">SPEC</div>
-            <div className="col-span-2 text-center">EXECUTION</div>
+            <div className="col-span-2 text-center">ESCOPO</div>
+            <div className="col-span-3 text-center">ISOLAMENTO</div>
+            <div className="col-span-3 text-center">EXECUÇÃO</div>
+            <div className="col-span-2 text-center">VALIDAÇÃO</div>
+            <div className="col-span-1 text-center">APLICAR</div>
           </div>
 
           {/* Connected numbered stages */}
@@ -188,16 +186,16 @@ export function PipelineView() {
             })}
           </div>
 
-          {/* Sprint badges row */}
+          {/* Execution badges row */}
           <div className="flex items-center gap-1.5 mt-2.5">
-            {SPRINTS.map((sprint) => (
+            {EXECUTIONS.map((execution) => (
               <button
-                key={sprint.id}
+                key={execution.id}
                 type="button"
-                onClick={() => setActiveTab("sprints")}
+                onClick={() => setActiveTab("executions")}
                 className="px-2.5 py-1 rounded border border-[#1f3d28] bg-[#0f2416] hover:border-[#22c55e]/60 text-[#4ade80] text-[11px] font-mono flex flex-col items-center leading-tight transition-colors cursor-pointer"
               >
-                <span>{sprint.id}</span>
+                <span>{execution.id}</span>
                 <Check className="w-2.5 h-2.5 text-[#22c55e] mt-0.5" />
               </button>
             ))}
@@ -228,10 +226,10 @@ export function PipelineView() {
               </span>
               <span className="text-xs text-[#999999] flex items-center gap-1 font-mono">
                 <Clock className="w-3.5 h-3.5" />
-                {selectedStage.number === 7 ? "16m 47s" : selectedStage.duration}
+                {selectedStage.duration}
               </span>
               <span className="text-xs font-mono text-[#e5e5e5]">
-                ${selectedStage.number === 7 ? "12.727" : selectedStage.cost.toFixed(3)}
+                ${selectedStage.cost.toFixed(3)}
               </span>
               <button
                 type="button"
@@ -271,7 +269,7 @@ export function PipelineView() {
             <div className="text-sm font-semibold text-white leading-tight">
               {pipelineName}
             </div>
-            <div className="text-xs text-[#777777]">Pipeline concluído</div>
+            <div className="text-xs text-[#777777]">Ciclo de execução isolada</div>
           </div>
         </div>
 
@@ -361,7 +359,7 @@ export function PipelineView() {
                 CUSTO POR ETAPA
               </div>
               <p className="text-xs text-[#777777] mt-0.5 mb-5">
-                Quanto custou cada etapa do architecture review (Map, Triage, Diagnóstico, Decisão, Spec, Plan, Code, Eval)
+                Quanto custou cada etapa do ciclo isolado (Req, Plan, Copy, Vault, Docker, ACP, Redact, Diff, Guard, Review, Apply)
               </p>
 
               <div className="space-y-2.5">
@@ -418,29 +416,29 @@ export function PipelineView() {
           </div>
         )}
 
-        {activeTab === "sprints" && (
+        {activeTab === "executions" && (
           <div className="max-w-5xl mx-auto space-y-4">
             <div>
               <h2 className="text-lg font-semibold text-white">
-                Sprints de Execução
+                Marcos de Execução do MVP
               </h2>
               <p className="text-xs text-[#777777] mt-0.5">
-                7 sprints concluídos na fase de implementação.
+                5 etapas concluídas com isolamento Docker, Guard em falha fechada e testes no Vitest.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {SPRINTS.map((sprint) => (
-                <div key={sprint.id} className="bg-[#141414] border border-[#242424] rounded-xl p-4 flex items-center justify-between gap-4">
+              {EXECUTIONS.map((execution) => (
+                <div key={execution.id} className="bg-[#141414] border border-[#242424] rounded-xl p-4 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="px-2.5 py-1 rounded bg-[#0f2416] border border-[#1f3d28] text-[#4ade80] text-xs font-mono shrink-0">{sprint.id}</span>
+                    <span className="px-2.5 py-1 rounded bg-[#0f2416] border border-[#1f3d28] text-[#4ade80] text-xs font-mono shrink-0">{execution.id}</span>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-white truncate">{sprint.title}</div>
-                      <div className="text-xs text-[#777777] mt-0.5">{sprint.tasks} · {sprint.duration}</div>
+                      <div className="text-sm font-medium text-white truncate">{execution.title}</div>
+                      <div className="text-xs text-[#777777] mt-0.5">{execution.tasks} · {execution.duration}</div>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-xs font-mono text-[#e5e5e5]">{sprint.cost}</div>
-                    <div className="text-[11px] text-[#22c55e] mt-0.5">{sprint.status}</div>
+                    <div className="text-xs font-mono text-[#e5e5e5]">{execution.cost}</div>
+                    <div className="text-[11px] text-[#22c55e] mt-0.5">{execution.status}</div>
                   </div>
                 </div>
               ))}

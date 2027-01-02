@@ -18,6 +18,7 @@ import { LogsView } from "@/components/logs/logs-view";
 import { McpServersView } from "@/components/mcp/mcp-servers-view";
 import { PipelineView } from "@/components/pipeline/pipeline-view";
 import { SettingsView } from "@/components/settings/settings-view";
+import { SkillsView } from "@/components/skills/skills-view";
 import { SubAgentsView } from "@/components/subagents/subagents-view";
 import { SoonView } from "@/components/ui/soon-view";
 import { VaultView } from "@/components/vault/vault-view";
@@ -182,6 +183,8 @@ export function NeganShell({
         )}
 
         {activeView === "subagents" && <SubAgentsView />}
+
+        {activeView === "skills" && <SkillsView />}
 
         {activeView === "mcp" && <McpServersView />}
 

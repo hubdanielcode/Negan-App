@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AudioLines, ChevronUp, Cpu, EyeOff, Folder, GitBranch, GitFork, Mic, Paperclip, Send, Square, Zap } from "lucide-react";
+import { AudioLines, ChevronUp, Cpu, Folder, GitBranch, GitFork, Mic, Paperclip, Send, ShieldCheck, Square, Zap } from "lucide-react";
 import { ModelSelectorPopover, PROVIDER_MODELS } from "@/components/chat/model-selector-popover";
-import { SOON_ITEMS, type ExecutionState, type SoonItem, type ViewId } from "@/types/ui";
+import { type ExecutionState, type SoonItem, type ViewId } from "@/types/ui";
 
 /* - Tipos - */
 
@@ -30,11 +30,8 @@ export function ChatComposer({
   onNavigateSoon,
   onSelectView,
 }: ChatComposerProps) {
-  const [selectedModelId, setSelectedModelId] = useState("claude-opus-5");
+  const [selectedModelId, setSelectedModelId] = useState("agy-hydrogen-medium");
   const [isModelPopoverOpen, setIsModelPopoverOpen] = useState(false);
-  const [bypassPermissions, setBypassPermissions] = useState(true);
-  const [telegramEnabled, setTelegramEnabled] = useState(true);
-  const [swarmEnabled, setSwarmEnabled] = useState(false);
 
   const selectedModel = useMemo(() => {
     for (const provider of PROVIDER_MODELS) {
@@ -109,37 +106,23 @@ export function ChatComposer({
 
         <div className="composer-bottom-bar">
           <div className="composer-chips">
-            <button
-              className={`composer-chip ${bypassPermissions ? "amber" : ""}`}
-              type="button"
-              onClick={() => setBypassPermissions((prev) => !prev)}
-            >
-              <EyeOff size={12} strokeWidth={2} />
-              <span>Ignorar permissões</span>
-            </button>
+            <span className="composer-chip amber" title="Toda escrita passa pelo Guard em falha fechada">
+              <ShieldCheck size={12} strokeWidth={2} />
+              <span>Guard ativo</span>
+            </span>
 
             <button
-              className={`composer-chip ${telegramEnabled ? "blue" : ""}`}
+              className="composer-chip"
               type="button"
-              onClick={() => setTelegramEnabled((prev) => !prev)}
-            >
-              <Send size={12} strokeWidth={2} />
-              <span>Telegram</span>
-            </button>
-
-            <button
-              className={`composer-chip ${swarmEnabled ? "amber" : ""}`}
-              type="button"
-              title="Swarm"
-              onClick={() => setSwarmEnabled((prev) => !prev)}
+              onClick={() => onSelectView?.("subagents")}
             >
               <GitFork size={12} strokeWidth={1.75} />
-              <span>Swarm</span>
+              <span>SubAgents</span>
             </button>
 
             <button className="composer-chip" type="button" onClick={onOpenProjectModal}>
               <Folder size={12} strokeWidth={1.75} />
-              <span>Repo</span>
+              <span>Projeto</span>
             </button>
 
             <button
@@ -154,10 +137,10 @@ export function ChatComposer({
             <button
               className="composer-chip"
               type="button"
-              onClick={() => onNavigateSoon(SOON_ITEMS.find((item) => item.id === "workflows") || SOON_ITEMS[0])}
+              onClick={() => onSelectView?.("skills")}
             >
               <Zap size={12} strokeWidth={1.75} />
-              <span>Workflows</span>
+              <span>Skills</span>
             </button>
           </div>
 

@@ -1,8 +1,71 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import {
+  getSettingsAction,
+  saveSensitivePatternsAction,
+  saveSettingsLimitsAction,
+} from "@/modules/execution/presentation/operations-actions";
+
 /* - Tela de Configurações - */
 
 export function SettingsView() {
+  const [agentName, setAgentName] = useState("Negan Coder");
+  const [maxTokens, setMaxTokens] = useState("100000");
+  const [sensitivePatterns, setSensitivePatterns] = useState(".env\n.env.*\n**/*.pem\n**/*.key\nsecrets/**");
+  const [savingLimits, setSavingLimits] = useState(false);
+  const [savingPatterns, setSavingPatterns] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      const result = await getSettingsAction();
+      if (!active || !result.ok) return;
+      setAgentName(result.value.agentName);
+      setMaxTokens(String(result.value.maxTokens));
+      setSensitivePatterns(result.value.sensitivePatterns);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handleSaveLimits() {
+    setSavingLimits(true);
+    setFeedback(null);
+    setErrorMessage(null);
+    const parsedMax = Number.parseInt(maxTokens, 10);
+    const result = await saveSettingsLimitsAction({
+      agentName,
+      maxTokens: Number.isFinite(parsedMax) ? parsedMax : 100_000,
+    });
+    setSavingLimits(false);
+
+    if (!result.ok) {
+      setErrorMessage(`[${result.error.code}] ${result.error.cause}`);
+      return;
+    }
+
+    setFeedback("Limites do agente salvos no banco.");
+  }
+
+  async function handleSavePatterns() {
+    setSavingPatterns(true);
+    setFeedback(null);
+    setErrorMessage(null);
+    const result = await saveSensitivePatternsAction({ patterns: sensitivePatterns });
+    setSavingPatterns(false);
+
+    if (!result.ok) {
+      setErrorMessage(`[${result.error.code}] ${result.error.cause}`);
+      return;
+    }
+
+    setFeedback("Lista de arquivos sensíveis atualizada.");
+  }
+
   return (
     <section className="view-container">
       <div className="page-scroll">
@@ -13,6 +76,9 @@ export function SettingsView() {
               <p>Agente, limites de segurança, arquivos sensíveis, extensões e senha de acesso.</p>
             </div>
           </div>
+
+          {feedback && <div className="alert alert-success">{feedback}</div>}
+          {errorMessage && <div className="alert alert-error">{errorMessage}</div>}
 
           <div className="settings-grid">
             <div className="panel-card">
@@ -25,7 +91,8 @@ export function SettingsView() {
                 <input
                   id="configuration-agent-name"
                   className="input"
-                  defaultValue="Negan Coder"
+                  value={agentName}
+                  onChange={(e) => setAgentName(e.target.value)}
                 />
               </div>
 
@@ -34,15 +101,18 @@ export function SettingsView() {
                 <input
                   id="configuration-max-tokens"
                   className="input mono"
-                  defaultValue="100000"
+                  value={maxTokens}
+                  onChange={(e) => setMaxTokens(e.target.value)}
                 />
               </div>
 
               <button
                 className="button button-primary button-small"
                 type="button"
+                disabled={savingLimits}
+                onClick={() => void handleSaveLimits()}
               >
-                Salvar limites
+                {savingLimits ? "Salvando..." : "Salvar limites"}
               </button>
             </div>
 
@@ -57,15 +127,18 @@ export function SettingsView() {
                   id="configuration-sensitive"
                   className="textarea mono"
                   rows={4}
-                  defaultValue={".env\n.env.*\n**/*.pem\n**/*.key\nsecrets/**"}
+                  value={sensitivePatterns}
+                  onChange={(e) => setSensitivePatterns(e.target.value)}
                 />
               </div>
 
               <button
                 className="button button-small"
                 type="button"
+                disabled={savingPatterns}
+                onClick={() => void handleSavePatterns()}
               >
-                Atualizar lista
+                {savingPatterns ? "Atualizando..." : "Atualizar lista"}
               </button>
             </div>
           </div>

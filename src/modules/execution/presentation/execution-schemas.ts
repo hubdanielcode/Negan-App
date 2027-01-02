@@ -20,6 +20,41 @@ export const executionLimitsSchema = z.object({
 
 export type ExecutionLimitsInput = z.infer<typeof executionLimitsSchema>;
 
+export const startExecutionInputSchema = z.object({
+  projectId: z.string().trim().min(1, "Selecione um projeto antes de executar."),
+  prompt: z.string().trim().min(1, "Descreva a tarefa para o agente.").max(12000),
+});
+
+export const approveExecutionInputSchema = z.object({
+  executionId: z.string().trim().min(1),
+  highRiskConfirmed: z.boolean(),
+});
+
+export const rejectExecutionInputSchema = z.object({
+  executionId: z.string().trim().min(1),
+  comment: z.string().trim().max(2000).optional(),
+});
+
+export interface ExecutionDiffFileDto {
+  readonly relativePath: string;
+  readonly kind: "created" | "modified" | "deleted";
+  readonly oldContent: string | null;
+  readonly newContent: string | null;
+  readonly isBinary: boolean;
+  readonly isHighRisk: boolean;
+}
+
+export interface ExecutionRunDto {
+  readonly executionId: string;
+  readonly status: "AWAITING_APPROVAL" | "CANCELLED" | "FAILED";
+  readonly messages: readonly string[];
+  readonly diffFiles: readonly ExecutionDiffFileDto[];
+  readonly highRiskPaths: readonly string[];
+  readonly totalTokens: number | null;
+  readonly costUsd: number | null;
+  readonly stopReason: string;
+}
+
 export function parseTokenUsageInput(raw: unknown): Result<TokenUsage> {
   const parsed = tokenUsageSchema.safeParse(raw);
 

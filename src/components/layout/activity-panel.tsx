@@ -5,7 +5,19 @@ import type { ExecutionState } from "@/types/ui";
 
 /* - Painel Lateral de Atividade - */
 
-export function ActivityPanel({ executionState, onClose }: { executionState: ExecutionState; onClose: () => void }) {
+interface ActivityPanelProps {
+  executionState: ExecutionState;
+  totalTokens?: number | null;
+  costUsd?: number | null;
+  onClose: () => void;
+}
+
+export function ActivityPanel({
+  executionState,
+  totalTokens = null,
+  costUsd = null,
+  onClose,
+}: ActivityPanelProps) {
   return (
     <aside
       className="activity-panel"
@@ -68,9 +80,13 @@ export function ActivityPanel({ executionState, onClose }: { executionState: Exe
             <div className="activity-metric-card">
               <span className="metric-label">Consumo da execução</span>
 
-              <span className="metric-value">$0.042</span>
+              <span className="metric-value">
+                {costUsd !== null ? `$${costUsd.toFixed(4)}` : "$0.0000"}
+              </span>
 
-              <span style={{ fontSize: 12, color: "var(--text-secondary)" }}>14.200 tokens (in: 11.8k / out: 2.4k)</span>
+              <span style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                {totalTokens !== null ? `${totalTokens.toLocaleString("pt-BR")} tokens` : "Aguardando telemetria ACP"}
+              </span>
             </div>
 
             <div className="activity-metric-card">

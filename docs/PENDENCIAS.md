@@ -39,7 +39,8 @@ Itens apontados na revisão das fases 01, 02 e 03. Os da seção 1 foram aplicad
 - **Supabase:** **Validado (01/01/2027)** — `prisma db push` (Session Pooler porta 5432) e runtime `pg` (Transaction Pooler porta 6543) validados com TLS estrito (`rejectUnauthorized: true` + `src/prisma/prod-ca-2021.crt`) e `rls-lockdown.sql`.
 - **Google OAuth:** **Validado (01/01/2027)** — implementado e validado no Electron via navegador do sistema (loopback `127.0.0.1` + PKCE `S256`).
 - **Cofre:** a sessão do `agy` provavelmente é um conjunto de arquivos. Definir o empacotamento cifrado e conferir limites do Credential Manager do Windows.
-- **Docker no Windows:** medir memória (WSL2, contêiner, editor e Electron juntos) e a velocidade da cópia de trabalho em bind mount.
+- **Docker no Windows:** medir memória (WSL2, contêiner, editor e Electron juntos) e a velocidade da cópia de trabalho em bind mount *(daemon Docker Desktop não estava ativo na checagem de 01/01/2027 — pendente validação com daemon ligado)*.
+- **Fluxo completo do MVP (Etapa 1–4):** **Validado em disco (01/01/2027)** — `runExecution` + `computeWorkspaceDiff` + `approveExecution` + `NodeFileAdapter` validados em `mvp-flow-integration.test.ts` (exclusão de `.env`, aplicação atômica e bloqueio por conflito no host). Playwright E2E aguarda aprovação para instalar `@playwright/test`.
 - **Banco:** unicidade em `event(execution_id, seq)`; RF25 garantido por índice único parcial ou lock local; `status` como enum e `payload` como `jsonb`.
 - **Histórico:** definir o que se guarda do texto da tarefa e das respostas (pode conter segredos além de credenciais) e como recuperar acesso se Google e senha falharem.
 - **Arquivo modificado durante a execução:** **Decidido (01/01/2027)** — se o desenvolvedor editar o projeto real enquanto o agente roda na cópia, o Guard compara contra o estado atual e entrega **um diff único consolidado** para aprovação tudo-ou-nada (nada é aplicado sem aprovação).

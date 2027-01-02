@@ -2,7 +2,13 @@
 
 /* - Modal de Confirmação de Alto Risco - */
 
-export function HighRiskModal({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
+interface HighRiskModalProps {
+  highRiskPaths?: readonly string[];
+  onCancel: () => void;
+  onConfirm: () => void;
+}
+
+export function HighRiskModal({ highRiskPaths = ["package.json"], onCancel, onConfirm }: HighRiskModalProps) {
   return (
     <div
       className="modal-backdrop"
@@ -14,8 +20,9 @@ export function HighRiskModal({ onCancel, onConfirm }: { onCancel: () => void; o
 
         <div className="alert alert-error">
           <span>
-            O diff altera <span className="mono">package.json</span> (scripts de execução). Após aprovado, esse arquivo rodará fora do contêiner na
-            sua máquina.
+            O diff altera{" "}
+            <span className="mono">{highRiskPaths.join(", ")}</span>. Após aprovado, esses arquivos podem afetar scripts, dependências ou ambiente fora do
+            contêiner na sua máquina.
           </span>
         </div>
 

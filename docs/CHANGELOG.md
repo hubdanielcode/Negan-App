@@ -6,6 +6,10 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 
 | Data/Hora (UTC-3) | Tipo | Escopo | Resumo | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 01/01/2027 22:45 | `test` | `execution,guard,docs` | Etapa 4 do MVP + Code Review independente `APROVADO`: teste de integração em disco (`mvp-flow-integration.test.ts`, 52 testes) e atualização de `docs/PENDENCIAS.md` | Concluído |
+| 01/01/2027 22:42 | `feat` | `execution,vault,ui` | Etapa 3 do MVP: `VaultView`, `LogsView`, `CodeburnView` e `SettingsView` ligados ao `WindowsCredentialVault` e PostgreSQL (50 testes) | Concluído |
+| 01/01/2027 22:28 | `feat` | `execution,ui` | Etapa 2 do MVP: Server Actions (`startExecutionAction`, `approveExecutionAction`, `rejectExecutionAction`), `workspace-diff` e ligação ao `ChatView` / `DiffCard` / `HighRiskModal` | Concluído |
+| 01/01/2027 22:22 | `feat` | `execution,guard` | Etapa 1 do MVP: orquestrador `runExecution`, `approveExecution` e `rejectExecution` (50 testes) | Concluído |
 | 01/01/2027 22:14 | `feat` | `ui` | Substituição dos dados das referências pelos dados reais do Negan (`SkillsView`, `SubAgents`, `MCP`, `Conhecimento`, `Pipeline` e `ModelSelector`) | Concluído |
 | 01/01/2027 22:04 | `feat` | `ui` | Telas pixel-perfect das referências (`SubAgents`, `MCP`, `Conhecimento`, `Pipeline`, `Cérebro`, `ModelSelector`, `Sidebar` e `ActivityPanel`) | Concluído |
 | 01/01/2027 20:53 | `feat` | `vault,execution` | Etapa B (3/3): `WindowsCredentialVault` (`VaultPort`), `DockerSandboxAdapter` (`SandboxPort`) e `AcpProviderAdapter` (`ProviderPort` com Zod + Redator) (42 testes) | Concluído |
@@ -31,6 +35,50 @@ Registro cronológico (mais recente no topo) das alterações do projeto para re
 ---
 
 ## Histórico de Alterações
+
+### [2027-01-01 22:45 UTC-3] Etapa 4 (Integração MVP) e Code Review Independente (`test` · `execution,guard,docs`)
+
+- **O quê:** Validado o ciclo ponta a ponta do MVP em disco (`NodeFileAdapter` + `runExecution` + `computeWorkspaceDiff` + `approveExecution`), atualizado `docs/PENDENCIAS.md` e concluído o `code-review` independente com parecer `APROVADO`.
+- **Quando:** 01/01/2027 às 22:45 (UTC-3).
+- **Como:**
+  - `src/modules/execution/__tests__/mvp-flow-integration.test.ts` *(criado)* — 2 testes de integração em disco real (`os.tmpdir()`): cópia isolada excluindo `.env`, cálculo de diff, aplicação atômica via Guard e bloqueio por conflito quando o arquivo real é alterado durante a execução.
+  - `docs/PENDENCIAS.md` *(alterado)* — registrado status do fluxo MVP validado em disco, checagem do Docker Desktop (daemon não ativo no ambiente no momento) e pendência de aprovação para `@playwright/test`.
+  - Code Review independente (`research`) executado sobre todos os arquivos das Etapas 1–4 contra as Regras 01–10 e `GEMINI.md` → `APROVADO`.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (16 arquivos / 52 testes passando).
+- **Retomada:** Ligar o Docker Desktop para medição real de contêiner no Windows e decidir sobre instalação de `@playwright/test` para E2E de browser.
+
+### [2027-01-01 22:42 UTC-3] Telas Operacionais Ligadas aos Dados Reais (`feat` · `execution,vault,ui`)
+
+- **O quê:** Concluída a Etapa 3 conectando `VaultView`, `LogsView`, `CodeburnView` e `SettingsView` ao `WindowsCredentialVault` e ao PostgreSQL via Prisma (com `CodeView` já integrado à bridge `window.neganDesktop`).
+- **Quando:** 01/01/2027 às 22:42 (UTC-3).
+- **Como:**
+  - `src/modules/execution/infrastructure/prisma-operations-repository.ts` *(criado)* — consultas isoladas por `ownerId` para logs de execução, agregação de custos/tokens do Codeburn e leitura/gravação de `AgentConfig` e `Setting`.
+  - `src/modules/execution/presentation/operations-actions.ts` *(criado)* — Server Actions autenticadas e validadas com Zod (`listLogsAction`, `getCodeburnAction`, `getVaultStatusAction`, `saveVaultCredentialAction`, `removeVaultCredentialAction`, `getSettingsAction`, `saveSettingsLimitsAction`, `saveSensitivePatternsAction`).
+  - `src/components/vault/vault-view.tsx`, `src/components/logs/logs-view.tsx`, `src/components/codeburn/codeburn-view.tsx` e `src/components/settings/settings-view.tsx` *(alterados)* — removidos dados fictícios; exibição de status real do Cofre (sem retornar segredos ao cliente), histórico e métricas reais do banco e persistência de limites/padrões sensíveis.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (15 arquivos / 50 testes passando).
+- **Retomada:** Próximo passo é a Etapa 4 (validação com Docker Desktop + Playwright E2E e fechamento de `docs/PENDENCIAS.md`).
+
+### [2027-01-01 22:28 UTC-3] Server Actions de Execução e Ligação à UI (`feat` · `execution,ui`)
+
+- **O quê:** Concluída a Etapa 2 ligando o fluxo de pedir tarefa, revisar diff real, confirmar alto risco e aprovar/rejeitar no `ChatView` ao orquestrador e ao Guard no servidor.
+- **Quando:** 01/01/2027 às 22:28 (UTC-3).
+- **Como:**
+  - `src/modules/execution/infrastructure/workspace-diff.ts` *(criado)* — calcula `FileDiffEntry[]` entre projeto real e cópia isolada (`node:fs/promises`), gerencia estado pendente por `userId:executionId` no servidor e limpa pastas temporárias.
+  - `src/modules/execution/presentation/execution-schemas.ts` e `src/modules/execution/presentation/execution-actions.ts` *(alterado/criado)* — `startExecutionAction`, `approveExecutionAction` e `rejectExecutionAction` com `auth()`, Zod, validação de posse no Prisma e tratamento `{ code, cause, action }`.
+  - `src/components/chat/diff-card.tsx`, `src/components/chat/high-risk-modal.tsx`, `src/components/chat/chat-view.tsx`, `src/components/layout/activity-panel.tsx` e `src/components/layout/negan-shell.tsx` *(alterados)* — exibição de diff real, alerta dinâmico de alto risco, telemetria de custo/tokens e bloqueio seguro quando nenhum projeto está selecionado ou o Guard nega.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (15 arquivos / 50 testes passando).
+- **Retomada:** Próximo passo é a Etapa 3 (ligar `VaultView`, `LogsView`, `CodeburnView`, `SettingsView` e `CodeView` aos dados reais).
+
+### [2027-01-01 22:22 UTC-3] Orquestrador de Execução e Aprovação Guard (`feat` · `execution,guard`)
+
+- **O quê:** Implementada a Etapa 1 do fluxo ponta a ponta do MVP com os casos de uso `runExecution`, `approveExecution` e `rejectExecution` acoplados exclusivamente às Portas (`FilePort`, `SandboxPort`, `ProviderPort`, `StoragePort`).
+- **Quando:** 01/01/2027 às 22:22 (UTC-3).
+- **Como:**
+  - `src/modules/execution/application/run-execution.ts` *(criado)* — cria execução no `StoragePort`, filtra arquivos sensíveis/symlinks via `filterWorkspaceCopyEntries`, gera hashes de baseline, copia para `workCopyPath`, inicia contêiner Docker via `SandboxPort` (com `stop()` garantido em `finally`), executa `ProviderPort` redigindo eventos via `redactAgentOutput`, calcula custo/limites e finaliza em `AWAITING_APPROVAL`, `CANCELLED` ou `FAILED`.
+  - `src/modules/execution/application/approve-execution.ts` *(criado)* — exige segunda confirmação para caminhos de alto risco (`isHighRiskDiffPath`), valida integridade via Guard (`verifyDiffBeforeApply`), aplica diff atomicamente (`applyDiffAtomically`) e implementa `rejectExecution` com comentário redigido.
+  - `src/modules/execution/__tests__/run-execution.test.ts` e `src/modules/execution/__tests__/approve-execution.test.ts` *(criados)* — 8 testes unitários determinísticos com fakes das Portas.
+- **Resultado:** `Concluído` — `pre-commit-check.ps1` (`ALL CHECKS PASSED`), `npm run typecheck` OK, `npm test` OK (15 arquivos / 50 testes passando).
+- **Retomada:** Próximo passo é a Etapa 2 (Server Actions de execução/aprovação + ligação ao `ChatView` / `DiffCard` / `HighRiskModal`).
 
 ### [2027-01-01 22:14 UTC-3] Alinhamento das views aos dados reais do Negan (`feat` · `ui`)
 

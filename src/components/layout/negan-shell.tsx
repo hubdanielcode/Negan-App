@@ -4,7 +4,14 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoginScreen } from "@/components/auth/login-screen";
 import { logoutAction } from "@/modules/auth/presentation/auth-actions";
+import {
+  approveExecutionAction,
+  rejectExecutionAction,
+  startExecutionAction,
+} from "@/modules/execution/presentation/execution-actions";
+import type { ExecutionRunDto } from "@/modules/execution/presentation/execution-schemas";
 import type { ProjectSummaryDto } from "@/modules/execution/presentation/project-schemas";
+import type { AppErrorPayload } from "@/shared/errors";
 import { BrainView } from "@/components/brain/brain-view";
 import { ChatView } from "@/components/chat/chat-view";
 import { HighRiskModal } from "@/components/chat/high-risk-modal";
@@ -57,6 +64,10 @@ export function NeganShell({
 
   const [composerText, setComposerText] = useState("");
   const [extraMessages, setExtraMessages] = useState<string[]>([]);
+  const [agentReplies, setAgentReplies] = useState<string[]>([]);
+  const [liveRun, setLiveRun] = useState<ExecutionRunDto | null>(null);
+  const [chatError, setChatError] = useState<AppErrorPayload | null>(null);
+  const [isSubmittingDecision, setIsSubmittingDecision] = useState(false);
 
   /* - Estado de Editor, Cofre e Modais - */
 
@@ -95,17 +106,96 @@ export function NeganShell({
   const topbarTitle =
     activeView === "chat" && selectedProject ? `${baseTitle} · ${selectedProject.name}` : baseTitle;
 
-  const handleSendTask = () => {
+  const handleSendTask = async () => {
     const trimmed = composerText.trim();
 
-    if (!trimmed) {
+    if (!trimmed || executionState === "running") {
       return;
     }
 
     setIsWelcomeChat(false);
+    setChatError(null);
     setExtraMessages((previousMessages) => [...previousMessages, trimmed]);
     setComposerText("");
+
+    if (!selectedProject) {
+      setChatError({
+        code: "NO_PROJECT_SELECTED",
+        cause: "Nenhum projeto selecionado.",
+        action: "Clique em Projeto na barra lateral para selecionar ou cadastrar uma pasta.",
+      });
+      setExecutionState("idle");
+      return;
+    }
+
     setExecutionState("running");
+    setDiffDecision("pending");
+    setLiveRun(null);
+
+    const result = await startExecutionAction({
+      projectId: selectedProject.id,
+      prompt: trimmed,
+    });
+
+    if (!result.ok) {
+      setChatError(result.error);
+      setExecutionState("idle");
+      return;
+    }
+
+    setLiveRun(result.value);
+    setAgentReplies((prev) => [
+      ...prev,
+      result.value.messages.join("\n\n") || `Execução finalizada (${result.value.stopReason}).`,
+    ]);
+    setExecutionState(result.value.status === "AWAITING_APPROVAL" ? "awaiting" : "idle");
+  };
+
+  const executeApprove = async (highRiskConfirmed: boolean) => {
+    if (!liveRun) {
+      setDiffDecision("approved");
+      setExecutionState("idle");
+      return;
+    }
+
+    setIsSubmittingDecision(true);
+    setChatError(null);
+    const result = await approveExecutionAction({
+      executionId: liveRun.executionId,
+      highRiskConfirmed,
+    });
+    setIsSubmittingDecision(false);
+
+    if (!result.ok) {
+      setChatError(result.error);
+      return;
+    }
+
+    if (!result.value.applied) {
+      setChatError({
+        code: "GUARD_DENIED",
+        cause: `O Guard bloqueou a aplicação (${result.value.reason ?? "CONFLICT"}).`,
+        action: "Revise os arquivos modificados no projeto real e execute novamente.",
+      });
+      return;
+    }
+
+    setDiffDecision("approved");
+    setExecutionState("idle");
+  };
+
+  const handleReject = async () => {
+    const comment = rejectComment.trim();
+    setSubmittedRejectComment(comment);
+
+    if (liveRun) {
+      setIsSubmittingDecision(true);
+      await rejectExecutionAction({ executionId: liveRun.executionId, comment });
+      setIsSubmittingDecision(false);
+    }
+
+    setDiffDecision("rejected");
+    setExecutionState("idle");
   };
 
   return (
@@ -124,10 +214,20 @@ export function NeganShell({
           setActiveView("chat");
           setIsWelcomeChat(true);
           setExecutionState("idle");
+          setExtraMessages([]);
+          setAgentReplies([]);
+          setLiveRun(null);
+          setChatError(null);
+          setDiffDecision("pending");
         }}
         onSelectRecentChat={(welcome) => {
           setActiveView("chat");
           setIsWelcomeChat(welcome);
+          setExtraMessages([]);
+          setAgentReplies([]);
+          setLiveRun(null);
+          setChatError(null);
+          setDiffDecision("pending");
         }}
         onOpenProjectModal={() => setShowProjectModal(true)}
         onLogout={async () => {
@@ -159,6 +259,10 @@ export function NeganShell({
             isWelcomeChat={isWelcomeChat}
             executionState={executionState}
             diffDecision={diffDecision}
+            liveDiffFiles={liveRun?.diffFiles ?? null}
+            agentReplies={agentReplies}
+            chatError={chatError}
+            isSubmittingDecision={isSubmittingDecision}
             rejectComment={rejectComment}
             submittedRejectComment={submittedRejectComment}
             composerText={composerText}
@@ -167,12 +271,14 @@ export function NeganShell({
             onSendTask={handleSendTask}
             onInterrupt={() => setExecutionState("idle")}
             onRejectCommentChange={setRejectComment}
-            onRejectDiff={() => {
-              setSubmittedRejectComment(rejectComment.trim());
-              setDiffDecision("rejected");
-              setExecutionState("idle");
+            onRejectDiff={handleReject}
+            onRequestApproveDiff={() => {
+              if (!liveRun || liveRun.highRiskPaths.length > 0) {
+                setShowHighRiskModal(true);
+              } else {
+                void executeApprove(false);
+              }
             }}
-            onRequestApproveDiff={() => setShowHighRiskModal(true)}
             onOpenProjectModal={() => setShowProjectModal(true)}
             onNavigateSoon={(item) => {
               setSoonTarget(item);
@@ -225,17 +331,19 @@ export function NeganShell({
       {showActivity && (
         <ActivityPanel
           executionState={executionState}
+          totalTokens={liveRun?.totalTokens ?? null}
+          costUsd={liveRun?.costUsd ?? null}
           onClose={() => setShowActivity(false)}
         />
       )}
 
       {showHighRiskModal && (
         <HighRiskModal
+          highRiskPaths={liveRun?.highRiskPaths}
           onCancel={() => setShowHighRiskModal(false)}
           onConfirm={() => {
             setShowHighRiskModal(false);
-            setDiffDecision("approved");
-            setExecutionState("idle");
+            void executeApprove(true);
           }}
         />
       )}
